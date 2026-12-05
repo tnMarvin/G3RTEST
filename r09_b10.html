@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 10 題 (Q10) 解析・廣用試紙彩虹光譜與酸鹼強弱判別 - 國中自然科單元測驗</title>
+  <!--
+    功能：國中理化【廣用試紙彩虹光譜色階、生活溶液酸鹼性與強弱判別】單題互動教學看板 (Q10)
+    代碼產生日期與時間：2026-12-04 22:05
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    [contenteditable="true"] {
+      outline: 2px dashed #38bdf8 !important;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(56, 189, 248, 0.08) !important;
+      cursor: text;
+    }
+    .option-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.15) !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transform: translateX(6px);
+    }
+    .strip-transition {
+      transition: fill 0.4s ease, stroke 0.4s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- 頂部功能導航列 -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50 px-5 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- 左側題號與單元資訊 -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-all shadow-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>返回入口網</span>
+        </a>
+        <div class="h-5 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-black font-mono-code tracking-wider uppercase">Q10</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">國中理化・酸鹼指示劑與pH值</span>
+          <h1 class="text-sm md:text-base font-bold text-white hidden sm:inline" editable="true">第 10 題：廣用試紙顏色與鹼性強弱判別</h1>
+        </div>
+      </div>
+
+      <!-- 右側工具區 -->
+      <div class="flex items-center gap-2">
+        <!-- 編輯模式切換 -->
+        <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-amber-400 font-medium transition-colors">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span id="editBtnText">編輯內容</span>
+        </button>
+
+        <!-- 一鍵儲存匯出全新 HTML -->
+        <button onclick="exportUpdatedHTML('q10.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+          <i class="fa-solid fa-download"></i>
+          <span>匯出 q10.html</span>
+        </button>
+
+        <!-- 防劇透遮蔽開關 -->
+        <button id="maskToggleBtn" onclick="toggleSpoilerMask()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="防劇透：遮蔽選項與正解">
+          <i id="maskIcon" class="fa-solid fa-eye-slash text-sky-400"></i>
+          <span id="maskText" class="hidden md:inline">防劇透</span>
+        </button>
+
+        <!-- 黑板投影/講義白底切換 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="切換黑板/白底模式">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主教學區：左側原題與檢驗沙盒，右側大字號選項聚焦 -->
+  <main class="max-w-7xl w-full mx-auto p-4 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側欄位：題目本文與實驗視覺沙盒 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 試題卡片 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Question Content</span>
+          </div>
+          <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(A)</span>
+        </div>
+
+        <!-- 題幹文字 -->
+        <div class="space-y-3">
+          <p class="text-base md:text-lg font-bold leading-relaxed text-slate-100" editable="true">
+            10. 小華使用廣用試紙測試家中常見溶液的酸鹼性，並將廣用試紙測試後的顏色，記錄於下表中，由此表判斷，哪一溶液的<span class="text-brand-400 underline underline-offset-4 decoration-brand-500 decoration-2 font-bold">鹼性最強</span>？
+          </p>
+
+          <!-- 題幹數據表格 -->
+          <div class="overflow-x-auto rounded-xl border border-slate-700/80 bg-slate-950 shadow-inner">
+            <table class="w-full text-center text-xs md:text-sm">
+              <thead class="bg-slate-800/90 text-slate-300 font-bold border-b border-slate-700">
+                <tr>
+                  <th class="py-2.5 px-3 text-left">溶液</th>
+                  <th class="py-2.5 px-2">肥皂水</th>
+                  <th class="py-2.5 px-2">果汁</th>
+                  <th class="py-2.5 px-2">純水</th>
+                  <th class="py-2.5 px-2">食鹽水</th>
+                  <th class="py-2.5 px-2">洗碗精</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-200">
+                <tr>
+                  <td class="py-2.5 px-3 text-left font-bold text-slate-400 bg-slate-900/50">廣用試紙顏色</td>
+                  <td class="py-2.5 px-2 font-black text-blue-400">藍色</td>
+                  <td class="py-2.5 px-2 font-black text-rose-400">紅色</td>
+                  <td class="py-2.5 px-2 font-black text-emerald-400">綠色</td>
+                  <td class="py-2.5 px-2 font-black text-emerald-400">綠色</td>
+                  <td class="py-2.5 px-2 font-black text-cyan-400">藍綠色</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 四大選項按鈕組 -->
+        <div class="mt-5 space-y-2.5" id="optionsContainer">
+          
+          <!-- 選項 A (正解) -->
+          <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">A</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (A) 肥皂水
+              </div>
+            </div>
+            <span class="text-xs font-mono text-brand-400 px-1.5 py-0.5 rounded border border-brand-500/40 hidden sm:inline">[正解]</span>
+          </button>
+
+          <!-- 選項 B -->
+          <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-red-500 group-hover:text-white transition-colors shrink-0">B</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (B) 果汁
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[B]</span>
+          </button>
+
+          <!-- 選項 C -->
+          <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-emerald-500 group-hover:text-white transition-colors shrink-0">C</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (C) 食鹽水
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[C]</span>
+          </button>
+
+          <!-- 選項 D (常見誘答陷阱) -->
+          <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">D</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (D) 洗碗精
+              </div>
+            </div>
+            <span class="text-xs font-mono text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/40 hidden sm:inline">[常見陷阱]</span>
+          </button>
+
+        </div>
+
+        <!-- 快速重設回關鍵解析按鈕 -->
+        <button onclick="showKeyAnalysis()" class="mt-4 w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-xs text-sky-400 font-medium flex items-center justify-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-compass"></i>
+          <span>回到「關鍵解析」核心總覽 [Esc]</span>
+        </button>
+      </section>
+
+      <!-- 微觀實驗視覺模擬器：廣用試紙彩虹光譜實測沙盒 (嚴格依 A -> B -> C -> D 排列) -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-droplet text-brand-400"></i>
+            <span class="text-xs font-bold text-slate-300">廣用試紙呈色比對沙盒</span>
+          </div>
+          <!-- 溶液樣品切換鈕：嚴格依 A -> B -> C -> D 順序排列 -->
+          <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="simBtnA" onclick="testSample('A')" class="px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all">
+              🧼 肥皂水 (A)
+            </button>
+            <button id="simBtnB" onclick="testSample('B')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🧃 果汁 (B)
+            </button>
+            <button id="simBtnC" onclick="testSample('C')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🧂 食鹽水 (C)
+            </button>
+            <button id="simBtnD" onclick="testSample('D')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🧴 洗碗精 (D)
+            </button>
+          </div>
+        </div>
+
+        <!-- 畫布容器 -->
+        <div class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center">
+          
+          <svg id="spectrumSvg" class="w-full h-full" viewBox="0 0 400 220">
+            <!-- 上方彩虹光譜色階尺 -->
+            <g transform="translate(40, 20)">
+              <text x="0" y="-5" fill="#f87171" font-size="9" font-weight="bold">酸性強 (紅)</text>
+              <text x="160" y="-5" fill="#4ade80" font-size="9" font-weight="bold" text-anchor="middle">中性 (綠)</text>
+              <text x="320" y="-5" fill="#60a5fa" font-size="9" font-weight="bold" text-anchor="end">鹼性強 (藍紫)</text>
+
+              <!-- 彩虹漸層條 -->
+              <defs>
+                <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="25%" stop-color="#f59e0b" />
+                  <stop offset="50%" stop-color="#22c55e" />
+                  <stop offset="75%" stop-color="#06b6d4" />
+                  <stop offset="90%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="2" width="320" height="14" rx="4" fill="url(#rainbowGrad)" stroke="#475569" stroke-width="1"/>
+              
+              <!-- 光譜游標指針 (動態定位) -->
+              <polygon id="spectrumPointer" points="275,20 280,28 270,28" fill="#38bdf8" class="transition-all duration-300"/>
+              <text id="pointerLabel" x="275" y="40" fill="#38bdf8" font-size="9" font-weight="bold" text-anchor="middle" class="transition-all duration-300">肥皂水 (藍色)</text>
+            </g>
+
+            <!-- 下方燒杯與浸入試紙 -->
+            <!-- 燒杯輪廓 -->
+            <path d="M 140 75 L 140 170 Q 140 180 150 180 L 250 180 Q 260 180 260 170 L 260 75" fill="none" stroke="#64748b" stroke-width="2.5"/>
+            <!-- 溶液體積 -->
+            <path d="M 142 105 L 258 105 L 258 178 L 142 178 Z" fill="rgba(30, 41, 59, 0.4)"/>
+
+            <!-- 廣用試紙條 (上半截黃乾，下半截浸泡變色) -->
+            <rect x="188" y="65" width="24" height="45" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
+            <rect id="testStripWet" x="188" y="105" width="24" height="65" rx="2" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5" class="strip-transition"/>
+            <text x="200" y="90" fill="#854d0e" font-size="8" font-weight="bold" text-anchor="middle">乾燥段</text>
+            <text id="stripColorText" x="200" y="142" fill="#ffffff" font-size="9.5" font-weight="black" text-anchor="middle">藍色</text>
+
+            <!-- 溶液資訊氣泡 (左側) -->
+            <g transform="translate(30, 95)">
+              <rect x="0" y="0" width="95" height="50" rx="6" fill="#0f172a" stroke="#334155"/>
+              <text id="solNameText" x="47" y="18" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">肥皂水</text>
+              <text id="solColorText" x="47" y="32" fill="#60a5fa" font-size="9.5" text-anchor="middle">試紙呈：藍色</text>
+              <text id="solPropText" x="47" y="44" fill="#4ade80" font-size="8.5" font-weight="bold" text-anchor="middle">鹼性最強 ✔️</text>
+            </g>
+
+            <!-- 底部即時判定條 -->
+            <rect x="40" y="194" width="320" height="20" rx="4" id="simResultBox" fill="#064e3b"/>
+            <text x="200" y="208" id="simResultText" fill="#6ee7b7" font-size="10.5" font-weight="bold" text-anchor="middle">
+              ✅ 正解！肥皂水呈藍色，最靠近紫色鹼性強端，鹼性最強！
+            </text>
+          </svg>
+
+        </div>
+
+        <!-- 模擬器解說條 -->
+        <div class="mt-2 text-xs text-slate-400 flex items-center justify-between px-1">
+          <span id="simDescText">💡 點選上方溶液樣品，觀察光譜指針移動與試紙顏色變化</span>
+          <span class="text-brand-400 font-mono text-[11px]">口訣：紅橙黃綠藍靛紫，右邊鹼性強</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右側欄位：大字號單一選項深度診斷 / 關鍵解析主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative min-h-[580px] flex flex-col justify-between">
+        
+        <!-- 頂部標籤狀態 -->
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
+            <div class="flex items-center gap-3">
+              <span id="stageBadge" class="px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                關鍵解析
+              </span>
+              <span id="stageSubtitle" class="text-xs text-slate-400 font-medium">
+                點擊左側選項查看「大字號深度診斷與迷思拆解」
+              </span>
+            </div>
+            <button onclick="showKeyAnalysis()" class="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> 重設視圖
+            </button>
+          </div>
+
+          <!-- 動態置換內容舞台容器 -->
+          <div id="stageContent" class="space-y-6">
+            
+            <!-- 預設顯示：關鍵解析 -->
+            <div id="view-key-analysis" class="space-y-6">
+              
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 text-2xl shrink-0">
+                  <i class="fa-solid fa-rainbow"></i>
+                </div>
+                <div>
+                  <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight" editable="true">
+                    廣用試紙「彩虹光譜與酸鹼強弱」核心思維
+                  </h2>
+                  <p class="text-base text-slate-400 mt-1" editable="true">
+                    廣用試紙是混合多種指示劑調製而成，顏色隨 pH 值呈彩虹般的連續變化：
+                  </p>
+                </div>
+              </div>
+
+              <!-- 三大核心觀念拆解牌卡 -->
+              <div class="grid grid-cols-1 gap-3.5 pt-2">
+                
+                <!-- 牌卡 1 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-sky-600/30 text-sky-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">1</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-sky-300" editable="true">彩虹色系排列規律（紅 ➔ 綠 ➔ 紫）</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      • <strong>酸性端（pH &lt; 7）：</strong>紅（強酸）➔ 橙 ➔ 黃（弱酸）。<br>
+                      • <strong>中性點（pH = 7）：</strong>綠色（純水、食鹽水）。<br>
+                      • <strong>鹼性端（pH &gt; 7）：</strong>藍綠（弱鹼）➔ 藍 ➔ 靛 ➔ 紫（強鹼）。
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 牌卡 2 -->
+                <div class="p-3.5 rounded-xl bg-brand-950/20 border border-brand-500/40 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-brand-600/30 text-brand-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">2</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-brand-300" editable="true">題目給定溶液的光譜定位快篩</h3>
+                    <p class="text-sm md:text-base text-slate-200 mt-0.5 leading-relaxed" editable="true">
+                      將題目中五種溶液依光譜由酸排到鹼：<br>
+                      <span class="text-rose-400 font-bold">果汁（紅）</span> &lt; <span class="text-emerald-400 font-bold">純水/食鹽水（綠）</span> &lt; <span class="text-cyan-400 font-bold">洗碗精（藍綠）</span> &lt; <span class="text-blue-400 font-bold">肥皂水（藍）</span><br>
+                      👉 最偏向藍色鹼性強端的正是<strong>「肥皂水」</strong>，秒殺選 <strong class="text-white underline decoration-brand-500 underline-offset-4">(A)</strong>！
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 牌卡 3 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-amber-600/30 text-amber-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">3</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-amber-300" editable="true">防呆提醒：洗碗精 vs 肥皂水</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      洗碗精呈「藍綠色」，顏色剛跨過綠色（中性），屬於弱鹼性；肥皂水呈「藍色」，比藍綠色更深更偏向鹼性端，因此肥皂水鹼性更強！
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 課堂引導提示 -->
+              <div class="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/60 text-xs md:text-sm text-slate-400 flex items-center justify-between">
+                <span>👉 請點選左側 <strong>(A)、(B)、(C)、(D)</strong> 進入個別選項的超大字號深度剖析！</span>
+                <span class="font-mono text-slate-500">快捷鍵：A / B / C / D / Esc</span>
+              </div>
+
+            </div>
+
+            <!-- 選項 A 專屬診斷 (正解) -->
+            <div id="view-opt-A" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">A</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">肥皂水？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">呈藍色，在所有測試溶液中鹼性最強</p>
+                </div>
+              </div>
+
+              <!-- 核心科學論證 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-brand-950/20 border border-brand-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check"></i> 鹼性最強判定依據
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-brand-200 leading-relaxed" editable="true">
+                  肥皂水使廣用試紙呈現「藍色」，在表中所有溶液中最靠近鹼性強端！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-200">
+                  <p>• 廣用試紙在鹼性環境中，隨鹼性增強顏色由<strong>「綠 ➔ 藍綠 ➔ 藍 ➔ 靛 ➔ 紫」</strong>變化。</p>
+                  <p>• 表中具鹼性的僅有洗碗精（藍綠色）與肥皂水（藍色）。</p>
+                  <p>• 藍色比藍綠色更偏向紫色強鹼端，因此<strong>肥皂水鹼性最強</strong>，<strong class="text-brand-400 font-bold underline decoration-brand-500 underline-offset-4">正解秒選 (A)！</strong></p>
+                </div>
+              </div>
+
+              <!-- 生活常識補充 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-soap"></i> 生活化學小百科
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  肥皂是由強鹼（NaOH）與油脂皂化製成，溶於水會水解產生 OH⁻，一般肥皂水的 pH 值約在 9~10 之間，是家庭常見清潔液體中鹼性較高者。
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 B 專屬診斷 -->
+            <div id="view-opt-B" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">果汁？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 酸鹼顛倒</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">呈紅色，為酸性溶液，絕非鹼性</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-red-200 leading-relaxed" editable="true">
+                  果汁使試紙呈紅色，代表它是「酸性溶液」（pH 數值小），根本不是鹼性！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 果汁富含有機酸（檸檬酸、蘋果酸等），pH 約 3~4。</p>
+                  <p>• 題目明確問「哪一溶液鹼性最強」，果汁是「酸性最強」，方向完全相反，(B) 錯！</p>
+                </div>
+              </div>
+
+              <!-- 審題提醒 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-bell"></i> 審題防呆
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  同學一定要看清題目是問「酸性最強」還是「鹼性最強」，不可看到最鮮豔的紅色就直覺抓來當答案！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 C 專屬診斷 -->
+            <div id="view-opt-C" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">C</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">食鹽水？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600">❌ 呈中性</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">呈綠色代表中性，無鹼性</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-info"></i> 中性指標判讀
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-slate-200 leading-relaxed" editable="true">
+                  食鹽水使廣用試紙呈綠色，代表它是「中性溶液（pH = 7）」，不具鹼性！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 食鹽（NaCl）為強酸強鹼中和之正鹽，在水中不水解，維持電中性與 pH=7。</p>
+                  <p>• 中性溶液不屬於鹼性，當然不可能是鹼性最強，(C) 錯！</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 選項 D 專屬診斷 (常見誘答陷阱) -->
+            <div id="view-opt-D" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">D</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">洗碗精？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">⚠️ 【常見】誘答陷阱</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">呈藍綠色僅為弱鹼性，鹼性弱於肥皂水</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 藍綠色 vs 藍色的強弱辨析
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-amber-200 leading-relaxed" editable="true">
+                  洗碗精呈「藍綠色」，表示它剛過中性綠，只是「弱鹼性」，鹼性比藍色的肥皂水弱！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 廣用試紙的色光順序：綠（中性 7）➔ <strong>藍綠（微鹼 7.5~8）</strong> ➔ <strong>藍（鹼性 9~10）</strong> ➔ 紫（強鹼 11~14）。</p>
+                  <p>• 藍綠色介於綠與藍之間，鹼性雖然大於純水，但明顯弱於深藍色的肥皂水。</p>
+                  <p>• 題目要求選「最強」，故 (D) 錯誤！</p>
+                </div>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-brain"></i> 學生【常見】直覺盲點
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  部分同學看到「洗碗精能去油污」，就直覺認定洗碗精一定是「超強鹼性」；但現代洗碗精為了保護雙手皮膚，多設計為中性或微弱鹼性（藍綠色），不可憑直覺臆測生活用品強度！
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 底部快捷按鈕組 -->
+        <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">快速切換：</span>
+            <button onclick="selectOption('A')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-brand-400 font-mono-code font-bold">A (正解)</button>
+            <button onclick="selectOption('B')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">B</button>
+            <button onclick="selectOption('C')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">C</button>
+            <button onclick="selectOption('D')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-amber-400 font-mono-code font-bold">D (陷阱)</button>
+          </div>
+          <div class="text-xs text-slate-500 font-mono">
+            Focus: <span id="currentFocusIndicator" class="text-brand-400 font-bold">KEY-ANALYSIS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 底部版權 -->
+  <footer class="border-t border-slate-800 py-3 text-center text-xs text-slate-500 bg-slate-950">
+    <p>國中自然科互動解析系統 ｜ 零伺服器靜態架構 ｜ 支援 GitHub Pages 自動同步探針</p>
+  </footer>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    /**
+     * 狀態管理
+     */
+    let isEditMode = false;
+    let isSpoilerMasked = false;
+    let currentOption = null;
+
+    // 音效合成器 (Web Audio API 零依賴，純離線運作)
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          gain.gain.linearRampToValueAtTime(146.83, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // 音效失敗時靜默忽略
+      }
+    }
+
+    /**
+     * 選項點擊切換與聚焦邏輯
+     */
+    function selectOption(opt) {
+      currentOption = opt;
+      document.getElementById('currentFocusIndicator').textContent = `OPTION-${opt}`;
+
+      // 清除所有選項高亮樣式
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      // 隱藏所有視圖
+      document.getElementById('view-key-analysis').classList.add('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const targetBtn = document.getElementById(`btn-opt-${opt}`);
+      const stageBadge = document.getElementById('stageBadge');
+      const stageSubtitle = document.getElementById('stageSubtitle');
+
+      if (targetBtn) {
+        targetBtn.classList.add('option-active');
+      }
+
+      // 依選項設定右側內容與聯動沙盒
+      if (opt === 'A') {
+        document.getElementById('view-opt-A').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+        stageBadge.textContent = '選項 (A) 診斷';
+        stageSubtitle.textContent = '✅ 秒殺正解：肥皂水呈藍色，鹼性最強';
+        testSample('A');
+        playSound('correct');
+      } else if (opt === 'B') {
+        document.getElementById('view-opt-B').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-red-500/20 text-red-400 border border-red-500/30';
+        stageBadge.textContent = '選項 (B) 診斷';
+        stageSubtitle.textContent = '❌ 酸鹼顛倒：果汁呈紅色為酸性';
+        testSample('B');
+        playSound('wrong');
+      } else if (opt === 'C') {
+        document.getElementById('view-opt-C').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-slate-800 text-slate-300 border border-slate-700';
+        stageBadge.textContent = '選項 (C) 診斷';
+        stageSubtitle.textContent = '❌ 呈中性：食鹽水呈綠色無鹼性';
+        testSample('C');
+        playSound('wrong');
+      } else if (opt === 'D') {
+        document.getElementById('view-opt-D').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        stageBadge.textContent = '選項 (D) 診斷';
+        stageSubtitle.textContent = '⚠️ 【常見】誘答陷阱：藍綠色為微弱鹼性，弱於純藍色';
+        testSample('D');
+        playSound('wrong');
+      }
+    }
+
+    /**
+     * 重設回關鍵解析總覽 (預設載入 A 肥皂水樣品)
+     */
+    function showKeyAnalysis() {
+      currentOption = null;
+      document.getElementById('currentFocusIndicator').textContent = 'KEY-ANALYSIS';
+      
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      document.getElementById('view-key-analysis').classList.remove('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const stageBadge = document.getElementById('stageBadge');
+      stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+      stageBadge.textContent = '關鍵解析';
+      document.getElementById('stageSubtitle').textContent = '點擊左側選項查看「大字號深度診斷與迷思拆解」';
+      testSample('A');
+      playSound('click');
+    }
+
+    /**
+     * 樣品沙盒切換邏輯 (嚴格依照 A -> B -> C -> D 順序操作與高亮)
+     */
+    const SAMPLE_DATA = {
+      'A': {
+        btnId: 'simBtnA',
+        name: '肥皂水',
+        colorName: '藍色',
+        colorHex: '#2563eb',
+        strokeHex: '#1d4ed8',
+        pointerX: 275,
+        propText: '鹼性最強 ✔️',
+        resultBg: '#064e3b',
+        resultColor: '#6ee7b7',
+        resultMsg: '✅ 正解！肥皂水呈藍色，最靠近紫色鹼性強端，鹼性最強！'
+      },
+      'B': {
+        btnId: 'simBtnB',
+        name: '果汁',
+        colorName: '紅色',
+        colorHex: '#ef4444',
+        strokeHex: '#b91c1c',
+        pointerX: 30,
+        propText: '酸性最強 ❌',
+        resultBg: '#450a0a',
+        resultColor: '#fca5a5',
+        resultMsg: '❌ 錯誤！果汁呈紅色，屬於酸性（pH < 7），並非鹼性！'
+      },
+      'C': {
+        btnId: 'simBtnC',
+        name: '食鹽水',
+        colorName: '綠色',
+        colorHex: '#22c55e',
+        strokeHex: '#15803d',
+        pointerX: 160,
+        propText: '中性無鹼性 ❌',
+        resultBg: '#1e293b',
+        resultColor: '#cbd5e1',
+        resultMsg: '❌ 錯誤！食鹽水呈綠色，屬於中性溶液（pH = 7），無鹼性！'
+      },
+      'D': {
+        btnId: 'simBtnD',
+        name: '洗碗精',
+        colorName: '藍綠色',
+        colorHex: '#06b6d4',
+        strokeHex: '#0891b2',
+        pointerX: 230,
+        propText: '弱鹼性 (弱於藍) ❌',
+        resultBg: '#451a03',
+        resultColor: '#fde68a',
+        resultMsg: '⚠️ 陷阱！洗碗精呈藍綠色，僅為弱鹼性，鹼性弱於藍色的肥皂水！'
+      }
+    };
+
+    function testSample(key) {
+      const data = SAMPLE_DATA[key];
+
+      // 按鈕重設
+      ['simBtnA', 'simBtnB', 'simBtnC', 'simBtnD'].forEach(id => {
+        document.getElementById(id).className = 'px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all';
+      });
+      document.getElementById(data.btnId).className = 'px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all';
+
+      // 試紙顏色
+      const strip = document.getElementById('testStripWet');
+      strip.setAttribute('fill', data.colorHex);
+      strip.setAttribute('stroke', data.strokeHex);
+      document.getElementById('stripColorText').textContent = data.colorName;
+
+      // 光譜指針移動
+      const ptr = document.getElementById('spectrumPointer');
+      const lbl = document.getElementById('pointerLabel');
+      ptr.setAttribute('points', `${data.pointerX},20 ${data.pointerX+5},28 ${data.pointerX-5},28`);
+      ptr.setAttribute('fill', data.colorHex);
+      lbl.setAttribute('x', data.pointerX);
+      lbl.setAttribute('fill', data.colorHex);
+      lbl.textContent = `${data.name} (${data.colorName})`;
+
+      // 溶液資訊
+      document.getElementById('solNameText').textContent = data.name;
+      document.getElementById('solColorText').textContent = `試紙呈：${data.colorName}`;
+      document.getElementById('solPropText').textContent = data.propText;
+
+      // 底部結果條
+      document.getElementById('simResultBox').setAttribute('fill', data.resultBg);
+      const resText = document.getElementById('simResultText');
+      resText.setAttribute('fill', data.resultColor);
+      resText.textContent = data.resultMsg;
+    }
+
+    /**
+     * 防劇透遮蔽切換
+     */
+    function toggleSpoilerMask() {
+      isSpoilerMasked = !isSpoilerMasked;
+      const maskBtn = document.getElementById('maskToggleBtn');
+      const maskIcon = document.getElementById('maskIcon');
+      const maskText = document.getElementById('maskText');
+
+      if (isSpoilerMasked) {
+        maskBtn.classList.add('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye text-amber-400';
+        maskText.textContent = '已遮蔽';
+        showKeyAnalysis();
+      } else {
+        maskBtn.classList.remove('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye-slash text-sky-400';
+        maskText.textContent = '防劇透';
+      }
+    }
+
+    /**
+     * 編輯模式切換 (contenteditable)
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('editToggleBtn');
+      const btnText = document.getElementById('editBtnText');
+      const editables = document.querySelectorAll('[editable="true"]');
+
+      if (isEditMode) {
+        btn.classList.add('bg-amber-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '完成編輯';
+        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+      } else {
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '編輯內容';
+        editables.forEach(el => el.removeAttribute('contenteditable'));
+      }
+    }
+
+    /**
+     * 方案 B：打包匯出全新單檔 HTML (安全字串拼接，杜絕無反應)
+     */
+    function exportUpdatedHTML(filename = 'q10.html') {
+      if (isEditMode) toggleEditMode();
+      
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    /**
+     * 黑板投影 (Dark) / 講義白底 (Light) 切換
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+      }
+    }
+
+    /**
+     * 鍵盤快捷鍵監聽
+     */
+    window.addEventListener('keydown', (e) => {
+      if (isEditMode && document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') {
+        return;
+      }
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        showKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEditMode();
+      }
+    });
+  </script>
+</body>
+</html>
