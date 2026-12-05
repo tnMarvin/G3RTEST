@@ -1,0 +1,544 @@
+<!-- 功能：國中理化平時測驗 Q19 互動教學看板（酸鹼中和實質參與反應離子與沉澱區別） | 產生時間：2026-12-05 02:45 (修復模板字串跳脫問題) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - Q19</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode {
+      background-color: #121826;
+      color: #F3F4F6;
+    }
+    .light-mode {
+      background-color: #F8FAFC;
+      color: #1F2937;
+    }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .card-dark {
+      background-color: #1F293D;
+      border: 1px solid #374151;
+    }
+    .card-light {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover {
+      transform: translateX(4px);
+    }
+    .option-btn.active {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px #38BDF8;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px dashed #38BDF8;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">國中理化・酸鹼鹽</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">第 19 題：酸鹼中和的本質與參與離子</h1>
+    </div>
+    
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總攬 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" id="themeBtn" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" id="spoilerBtn" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" id="editBtn" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 題幹區塊 -->
+      <div class="card-dark p-5 rounded-2xl" id="questionCard">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2 py-0.8 rounded bg-gray-700 text-gray-300">單一選擇題</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed mb-1" id="questionText" contenteditable="false">
+          19. 硫酸(H₂SO₄)與氫氧化鋇(Ba(OH)₂)水溶液進行酸鹼中和時，實際參與反應的是下列哪兩種離子？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (A)(B)(C)(D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">A</span>
+            <span class="text-lg md:text-xl font-bold">(A) H⁺ 與 OH⁻</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">(B) H⁺ 與 Ba²⁺</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">(C) SO₄²⁻ 與 OH⁻</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
+            <span class="text-lg md:text-xl font-semibold">(D) SO₄²⁻ 與 Ba²⁺</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">最大誘答</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="card-dark p-4 rounded-2xl flex-grow flex flex-col justify-between" id="sandboxCard">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔬</span> 雙反應微觀解剖沙盒
+          </span>
+          <div class="flex gap-1.5">
+            <button onclick="switchView('neutralize')" id="viewBtnNeut" class="text-xs px-2.5 py-1 rounded bg-sky-600 text-white font-medium">看酸鹼中和</button>
+            <button onclick="switchView('precipitate')" id="viewBtnPpt" class="text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium">看沉澱反應</button>
+          </div>
+        </div>
+
+        <!-- SVG 模擬畫布 -->
+        <div class="relative w-full h-48 bg-gray-900/90 rounded-xl overflow-hidden border border-gray-700 flex items-center justify-center p-2">
+          <svg id="sandboxSvg" viewBox="0 0 400 180" class="w-full h-full">
+            <!-- 燒杯輪廓 -->
+            <rect x="70" y="20" width="260" height="145" rx="10" fill="rgba(15, 23, 42, 0.6)" stroke="#64748B" stroke-width="3" />
+            <path d="M 70 65 Q 200 60 330 65 L 330 160 Q 330 165 325 165 L 75 165 Q 70 165 70 160 Z" fill="rgba(56, 189, 248, 0.15)" />
+
+            <!-- 中和反應聚焦層 -->
+            <g id="layerNeutralize" opacity="1" transition="opacity 0.4s">
+              <!-- H+ 與 OH- 靠近結合成水 -->
+              <g transform="translate(130, 95)">
+                <circle r="18" fill="#EF4444" opacity="0.9"/>
+                <text y="5" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+              </g>
+              <text x="175" y="100" font-size="20" fill="#F87171" font-weight="black" text-anchor="middle">+</text>
+              <g transform="translate(220, 95)">
+                <circle r="18" fill="#3B82F6" opacity="0.9"/>
+                <text y="5" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">OH⁻</text>
+              </g>
+              <text x="260" y="100" font-size="18" fill="#38BDF8" font-weight="bold" text-anchor="middle">→</text>
+              <g transform="translate(300, 95)">
+                <circle r="20" fill="#10B981" opacity="0.95"/>
+                <text y="5" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H₂O</text>
+              </g>
+              <text x="200" y="45" font-size="14" fill="#38BDF8" font-weight="bold" text-anchor="middle">【酸鹼中和】本質：H⁺ + OH⁻ → H₂O</text>
+            </g>
+
+            <!-- 沉澱反應聚焦層 -->
+            <g id="layerPrecipitate" opacity="0" transition="opacity 0.4s">
+              <rect x="75" y="148" width="250" height="14" rx="4" fill="#E2E8F0" opacity="0.95"/>
+              <text x="200" y="159" font-size="11" fill="#0F172A" font-weight="bold" text-anchor="middle">白色沉澱 BaSO₄ (沉澱反應，非酸鹼中和)</text>
+              
+              <g transform="translate(140, 95)">
+                <circle r="18" fill="#8B5CF6" opacity="0.9"/>
+                <text y="5" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Ba²⁺</text>
+              </g>
+              <text x="185" y="100" font-size="20" fill="#A78BFA" font-weight="black" text-anchor="middle">+</text>
+              <g transform="translate(230, 95)">
+                <circle r="18" fill="#F59E0B" opacity="0.9"/>
+                <text y="5" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">SO₄²⁻</text>
+              </g>
+              <text x="200" y="45" font-size="14" fill="#F59E0B" font-weight="bold" text-anchor="middle">【沉澱反應】Ba²⁺ + SO₄²⁻ → BaSO₄↓</text>
+            </g>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          酸鹼中和的嚴格科學定義，唯一參與反應的離子即為 H⁺ 與 OH⁻。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="card-dark p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between" id="rightStage">
+        
+        <div id="stageContent" class="spoiler-content">
+          <!-- 預設載入關鍵解析 -->
+        </div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <div class="text-xs text-gray-400 flex items-center gap-2">
+            <span>點選左側 (A)~(D) 檢視選項剖析</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "審題第一關鍵：區分「酸鹼中和」與「沉澱反應」",
+        bodyHtml: `
+          <div class="space-y-6">
+            <!-- 核心概念定義 -->
+            <div class="p-5 rounded-xl bg-gray-800/80 border border-gray-700">
+              <h4 class="text-base font-bold text-sky-300 mb-2">酸鹼中和的嚴格定義（淨離子反應式）</h4>
+              <p class="text-2xl font-mono text-emerald-300 font-bold tracking-wide">
+                H⁺ + OH⁻ → H₂O
+              </p>
+              <p class="text-base text-gray-300 mt-2 leading-relaxed">
+                無論是哪種酸與哪種鹼，「酸鹼中和」的本質永遠是酸釋出的 <strong>H⁺</strong> 與鹼釋出的 <strong>OH⁻</strong> 結合成水分子。
+              </p>
+            </div>
+
+            <!-- 反應解剖對比 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-sky-950/30 border border-sky-500/30">
+                <span class="text-xs font-bold text-sky-400 uppercase tracking-wider block mb-1">主角一・酸鹼中和反應</span>
+                <p class="text-xl font-bold text-sky-200">H⁺ + OH⁻ → H₂O</p>
+                <p class="text-base text-gray-300 mt-1">
+                  題幹明確問的是「酸鹼中和」，實際參與者只有 <strong>H⁺ 與 OH⁻</strong>！秒選 (A)。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block mb-1">主角二・沉澱反應（副反應）</span>
+                <p class="text-xl font-bold text-amber-200">Ba²⁺ + SO₄²⁻ → BaSO₄↓</p>
+                <p class="text-base text-gray-300 mt-1">
+                  鋇離子與硫酸根結合是「沉澱反應」，<strong>不是</strong>酸鹼中和反應！不可混為一談。
+                </p>
+              </div>
+            </div>
+
+            <!-- 秒殺判斷表 -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-700 text-base">
+                <thead>
+                  <tr class="bg-gray-800 text-gray-200 font-bold">
+                    <th class="p-3 border border-gray-700">選項</th>
+                    <th class="p-3 border border-gray-700">離子組合</th>
+                    <th class="p-3 border border-gray-700">化學特性分析</th>
+                    <th class="p-3 border border-gray-700 text-center">判定結果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/20 text-emerald-300 font-bold">
+                    <td class="p-3 border border-gray-700">(A)</td>
+                    <td class="p-3 border border-gray-700">H⁺ 與 OH⁻</td>
+                    <td class="p-3 border border-gray-700">酸鹼中和唯一主角，結合成水分子</td>
+                    <td class="p-3 border border-gray-700 text-center text-emerald-400 font-black">正解</td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="p-3 border border-gray-700">(B)</td>
+                    <td class="p-3 border border-gray-700">H⁺ 與 Ba²⁺</td>
+                    <td class="p-3 border border-gray-700">皆為正離子，同性相斥不反應</td>
+                    <td class="p-3 border border-gray-700 text-center text-rose-400 font-bold">淘汰</td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="p-3 border border-gray-700">(C)</td>
+                    <td class="p-3 border border-gray-700">SO₄²⁻ 與 OH⁻</td>
+                    <td class="p-3 border border-gray-700">皆為負離子，同性相斥不反應</td>
+                    <td class="p-3 border border-gray-700 text-center text-rose-400 font-bold">淘汰</td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="p-3 border border-gray-700">(D)</td>
+                    <td class="p-3 border border-gray-700">SO₄²⁻ 與 Ba²⁺</td>
+                    <td class="p-3 border border-gray-700">生成硫酸鋇白色固體，屬於「沉澱反應」</td>
+                    <td class="p-3 border border-gray-700 text-center text-amber-400 font-bold">陷阱淘汰</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) H⁺ 與 OH⁻【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-300 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                1. <strong>中和反應實質：</strong>在水溶液中，酸提供 H⁺，鹼提供 OH⁻，兩者相遇結合成電中性的水分子：<br>
+                <span class="text-amber-300 font-bold">H⁺ + OH⁻ → H₂O</span><br>
+                2. 此為酸鹼中和之核心離子反應式。題幹問的是「<strong>酸鹼中和</strong>時實際參與反應的離子」，毫無疑問就是 <strong>H⁺ 與 OH⁻</strong>。
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-gray-800/80 border border-gray-700">
+              <span class="text-sm font-bold text-sky-400 block mb-1">課堂點撥</span>
+              <p class="text-lg text-gray-300">
+                記住口訣：「<strong>中和產水認氫氧，沉澱鹽類看餘離</strong>」。題目問中和，眼裡只有 H⁺ 與 OH⁻！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) H⁺ 與 Ba²⁺【錯誤・正電荷同性相斥】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-300 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                H⁺ 與 Ba²⁺ <strong>均帶正電荷（陽離子）</strong>。根據基本電學定則，同種電荷相互排斥，絕不可能結合成新物質。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-300 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                學生在審題時常將酸的陽離子 (H⁺) 與鹼的陽離子 (Ba²⁺) 隨意拼湊，忽略了離子反應必須是正負離子相互吸引的中和與結合。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) SO₄²⁻ 與 OH⁻【錯誤・負電荷同性相斥】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-300 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                SO₄²⁻ 與 OH⁻ <strong>均帶負電荷（陰離子）</strong>。兩者同性相斥，在溶液中不會發生結合反應。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-300 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                隨機從化學式後方抓取原子團拼湊，未掌握水溶液中離子游離與電荷吸引規則。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見最大誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) SO₄²⁻ 與 Ba²⁺【常見誘答・張冠李戴】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-300 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                SO₄²⁻ 與 Ba²⁺ 的確會結合成硫酸鋇固體（Ba²⁺ + SO₄²⁻ → BaSO₄↓），但這個過程被定義為<strong>「沉澱反應」</strong>，而<strong>不是「酸鹼中和反應」</strong>！
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-300 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                這是全體國中生<strong>最容易掉入的直覺陷阱</strong>！<br>
+                因為老師在課堂演示「硫酸 + 氫氧化鋇」時，視覺上最震撼的就是「立刻出現大量白色沉澱、燈泡熄滅」。學生腦海中沉澱印記太深刻，看到題目問反應離子，下意識就選了產生沉澱的 Ba²⁺ 與 SO₄²⁻，完全忘記審視題幹問的是「<strong>酸鹼中和</strong>」！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const btn = document.getElementById('btn' + k);
+        btn.classList.remove('active', 'border-sky-400', 'bg-sky-500/10');
+      });
+      const activeBtn = document.getElementById('btn' + opt);
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'border-sky-400', 'bg-sky-500/10');
+      }
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const btn = document.getElementById('btn' + k);
+        btn.classList.remove('active', 'border-sky-400', 'bg-sky-500/10');
+      });
+      renderStage('default');
+    }
+
+    function switchView(view) {
+      const lNeut = document.getElementById('layerNeutralize');
+      const lPpt = document.getElementById('layerPrecipitate');
+      const btnNeut = document.getElementById('viewBtnNeut');
+      const btnPpt = document.getElementById('viewBtnPpt');
+      const caption = document.getElementById('sandboxCaption');
+
+      if (view === 'neutralize') {
+        lNeut.setAttribute('opacity', '1');
+        lPpt.setAttribute('opacity', '0');
+        btnNeut.className = 'text-xs px-2.5 py-1 rounded bg-sky-600 text-white font-medium';
+        btnPpt.className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium';
+        caption.textContent = '【酸鹼中和視角】：H⁺ 與 OH⁻ 結合為水分子，放出中和熱。';
+      } else {
+        lNeut.setAttribute('opacity', '0');
+        lPpt.setAttribute('opacity', '1');
+        btnPpt.className = 'text-xs px-2.5 py-1 rounded bg-amber-600 text-white font-medium';
+        btnNeut.className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium';
+        caption.textContent = '【沉澱反應視角】：Ba²⁺ 與 SO₄²⁻ 結合成白色難溶的 BaSO₄ 固體。';
+      }
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      const qCard = document.getElementById('questionCard');
+      const sCard = document.getElementById('sandboxCard');
+      const rStage = document.getElementById('rightStage');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeText = document.getElementById('themeText');
+
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.className = 'light-mode min-h-screen flex flex-col p-4 md:p-6';
+        qCard.className = 'card-light p-5 rounded-2xl';
+        sCard.className = 'card-light p-4 rounded-2xl flex-grow flex flex-col justify-between';
+        rStage.className = 'card-light p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between';
+        themeIcon.textContent = '🌙';
+        themeText.textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.className = 'dark-mode min-h-screen flex flex-col p-4 md:p-6';
+        qCard.className = 'card-dark p-5 rounded-2xl';
+        sCard.className = 'card-dark p-4 rounded-2xl flex-grow flex flex-col justify-between';
+        rStage.className = 'card-dark p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between';
+        themeIcon.textContent = '☀️';
+        themeText.textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      const btnText = document.getElementById('editText');
+      const qText = document.getElementById('questionText');
+      const title = document.getElementById('pageTitle');
+      
+      qText.contentEditable = isEditing;
+      title.contentEditable = isEditing;
+      btnText.textContent = isEditing ? '完成編輯' : '編輯內容';
+      if (currentSelectedOption) {
+        renderStage(currentSelectedOption);
+      } else {
+        renderStage('default');
+      }
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "q19.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+    };
+  </script>
+</body>
+</html>

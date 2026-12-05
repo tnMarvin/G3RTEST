@@ -1,0 +1,401 @@
+<!-- 功能：115(1) 國中理化麻辣乙卷互動解題入口網（自動探針支援 rXX_bYY / rXX_mYY） | 產生時間：2026-12-05 13:17 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115(1) 國中理化麻辣乙卷・互動解題入口網</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .dark-mode {
+      background-color: #0F172A;
+      color: #F8FAFC;
+    }
+    .light-mode {
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .panel-dark {
+      background-color: #1E293B;
+      border: 1px solid #334155;
+    }
+    .panel-light {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05);
+    }
+    .q-card {
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .q-card-ready:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.25);
+    }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-8" id="appBody">
+
+  <div class="max-w-6xl w-full mx-auto flex flex-col gap-6 flex-grow">
+
+    <!-- 頂部標題與工具列 -->
+    <header class="flex flex-wrap justify-between items-center gap-4 pb-4 border-b border-slate-700/60">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">115(1) 麻辣乙卷</span>
+          <span class="text-xs text-slate-400" id="probeStatusText">待命中</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-black tracking-tight">國中理化・互動解題看板入口網</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleFilterBuilt()" id="filterBtn" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-700 hover:bg-slate-600 text-white transition flex items-center gap-1.5">
+          <span id="filterIcon">🔍</span> <span id="filterText">顯示全部題號</span>
+        </button>
+        <button onclick="probeCurrentRound()" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-sky-600 hover:bg-sky-500 text-white transition flex items-center gap-1.5">
+          <span>🔄</span> 重新偵測
+        </button>
+        <button onclick="toggleTheme()" id="themeBtn" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-700 hover:bg-slate-600 text-white transition flex items-center gap-1.5">
+          <span id="themeIcon">☀️</span> <span id="themeText">講義白底</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 本機 file:// 協議提醒（僅於直接雙擊開啟時顯示） -->
+    <div id="fileProtocolBanner" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm leading-relaxed">
+        <strong>本機檔案模式提醒：</strong>直接雙擊開啟 <code>index.html</code>（<code>file://</code>）會受瀏覽器安全限制而無法自動偵測題目檔。部署至 <strong>GitHub Pages</strong> 或執行 <code>python -m http.server</code> 即可正常自動探測。
+      </div>
+      <button onclick="unlockAllOffline()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shrink-0">
+        本機測試：強制解鎖全部按鈕
+      </button>
+    </div>
+
+    <!-- 回數選擇控制列 -->
+    <section class="panel-dark p-4 md:p-5 rounded-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4" id="selectorPanel">
+      <div class="flex items-center gap-2 flex-grow">
+        <button onclick="stepRound(-1)" id="prevRoundBtn" class="px-3 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white font-bold text-sm shrink-0 transition">
+          ◀ 上一回
+        </button>
+
+        <select id="roundSelect" onchange="onRoundChange()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-600 font-bold text-base md:text-lg focus:outline-none focus:border-sky-400">
+          <!-- 由 JS 動態填入第 1~22 回 -->
+        </select>
+
+        <button onclick="stepRound(1)" id="nextRoundBtn" class="px-3 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white font-bold text-sm shrink-0 transition">
+          下一回 ▶
+        </button>
+      </div>
+
+      <!-- 當前進度統計 -->
+      <div class="flex items-center justify-around md:justify-end gap-4 px-3 py-1.5 rounded-xl bg-slate-900/60 border border-slate-700/60 shrink-0">
+        <div class="text-center">
+          <div class="text-xs text-slate-400">基礎題進度</div>
+          <div class="text-lg font-black text-sky-400" id="basicCount">0 / 20</div>
+        </div>
+        <div class="h-8 w-px bg-slate-700"></div>
+        <div class="text-center">
+          <div class="text-xs text-slate-400">精熟題進度</div>
+          <div class="text-lg font-black text-amber-400" id="masterCount">0 / 12</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 基礎題區塊 (1~20) -->
+    <section class="panel-dark p-5 md:p-6 rounded-2xl" id="basicSection">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-6 rounded-full bg-sky-400"></span>
+          <h2 class="text-xl font-black tracking-wide">基礎題（第 1 ～ 20 題）</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400" id="basicPatternLabel">檔名對應：r09_b01.html ~ r09_b20.html</span>
+      </div>
+      <div id="basicGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
+        <!-- 動態生成 -->
+      </div>
+    </section>
+
+    <!-- 精熟題區塊 (1~12) -->
+    <section class="panel-dark p-5 md:p-6 rounded-2xl" id="masterSection">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-6 rounded-full bg-amber-400"></span>
+          <h2 class="text-xl font-black tracking-wide">精熟題（第 1 ～ 12 題）</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-400" id="masterPatternLabel">檔名對應：r09_m01.html ~ r09_m12.html</span>
+      </div>
+      <div id="masterGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
+        <!-- 動態生成 -->
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="max-w-6xl w-full mx-auto mt-8 pt-4 border-t border-slate-700/50 text-xs text-slate-400 flex flex-wrap justify-between gap-2">
+    <span>點擊已建置題號將以新分頁開啟互動看板，方便課堂切換。</span>
+    <span>檔名規格：基礎 <code>rXX_bYY.html</code> ／ 精熟 <code>rXX_mYY.html</code></span>
+  </footer>
+
+  <script>
+    // 115(1) 麻辣乙卷 22 回單元對照表
+    const ROUNDS = [
+      { id: 1,  title: "【單元1】進入實驗室與基本測量" },
+      { id: 2,  title: "【單元2】物質的世界" },
+      { id: 3,  title: "【單元3】波動與聲音" },
+      { id: 4,  title: "【單元4】光" },
+      { id: 5,  title: "【單元5】溫度與熱" },
+      { id: 6,  title: "【單元6】探索物質組成" },
+      { id: 7,  title: "【複習一】單元1～單元6" },
+      { id: 8,  title: "【單元7】化學反應與氧化還原" },
+      { id: 9,  title: "【單元8】電解質及酸鹼反應" },
+      { id: 10, title: "【單元9】反應速率與平衡" },
+      { id: 11, title: "【單元10】有機化合物" },
+      { id: 12, title: "【單元11】力與壓力" },
+      { id: 13, title: "【複習二】單元7～單元11" },
+      { id: 14, title: "【複習三】單元1～單元11" },
+      { id: 15, title: "【單元12】直線運動" },
+      { id: 16, title: "【單元13】力與運動" },
+      { id: 17, title: "【單元14】功與能" },
+      { id: 18, title: "【單元15】基本的靜電現象與電路" },
+      { id: 19, title: "【單元16】電的應用" },
+      { id: 20, title: "【單元17】電流與磁現象" },
+      { id: 21, title: "【複習四】單元12～單元17＋跨科主題" },
+      { id: 22, title: "【複習五】理化（全）" }
+    ];
+
+    let currentRound = Number(localStorage.getItem("quiz_portal_last_round")) || 9;
+    let currentTheme = localStorage.getItem("quiz_portal_theme") || "dark";
+    let onlyShowBuilt = false;
+    let offlineUnlocked = false;
+    let lastProbeResults = { basic: [], master: [] };
+    let probeToken = 0;
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function initRoundSelect() {
+      const sel = document.getElementById("roundSelect");
+      sel.innerHTML = ROUNDS.map(r =>
+        `<option value="${r.id}">第 ${pad2(r.id)} 回｜${r.title}</option>`
+      ).join("");
+      sel.value = String(currentRound);
+      updateStepButtons();
+    }
+
+    function updateStepButtons() {
+      document.getElementById("prevRoundBtn").disabled = currentRound <= 1;
+      document.getElementById("nextRoundBtn").disabled = currentRound >= ROUNDS.length;
+    }
+
+    function stepRound(delta) {
+      const next = currentRound + delta;
+      if (next >= 1 && next <= ROUNDS.length) {
+        currentRound = next;
+        document.getElementById("roundSelect").value = String(currentRound);
+        onRoundChange();
+      }
+    }
+
+    function onRoundChange() {
+      currentRound = Number(document.getElementById("roundSelect").value);
+      localStorage.setItem("quiz_portal_last_round", String(currentRound));
+      updateStepButtons();
+      offlineUnlocked = false;
+      probeCurrentRound();
+    }
+
+    async function checkFileExists(url) {
+      try {
+        const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+        return res.ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function renderLoadingPlaceholders(rStr) {
+      const basicGrid = document.getElementById("basicGrid");
+      const masterGrid = document.getElementById("masterGrid");
+      const cardClass = currentTheme === "dark"
+        ? "bg-slate-800/60 border-slate-700 text-slate-400"
+        : "bg-slate-100 border-slate-200 text-slate-500";
+
+      basicGrid.innerHTML = Array.from({ length: 20 }, (_, i) => {
+        const q = pad2(i + 1);
+        return `<div class="p-3.5 rounded-xl border ${cardClass} animate-pulse text-center text-sm font-bold">基礎 ${i + 1}</div>`;
+      }).join("");
+
+      masterGrid.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const q = pad2(i + 1);
+        return `<div class="p-3.5 rounded-xl border ${cardClass} animate-pulse text-center text-sm font-bold">精熟 ${i + 1}</div>`;
+      }).join("");
+
+      document.getElementById("basicPatternLabel").textContent = `檔名對應：r${rStr}_b01.html ~ r${rStr}_b20.html`;
+      document.getElementById("masterPatternLabel").textContent = `檔名對應：r${rStr}_m01.html ~ r${rStr}_m12.html`;
+    }
+
+    function buildCardHtml(item, type) {
+      const isBasic = type === "basic";
+      const labelPrefix = isBasic ? "基礎" : "精熟";
+      const accentBorder = isBasic ? "border-sky-500/60 hover:border-sky-400" : "border-amber-500/60 hover:border-amber-400";
+      const accentBg = currentTheme === "dark"
+        ? (isBasic ? "bg-sky-500/15 text-sky-100" : "bg-amber-500/15 text-amber-100")
+        : (isBasic ? "bg-sky-50 text-sky-900" : "bg-amber-50 text-amber-900");
+      const badgeClass = isBasic
+        ? "bg-sky-500/20 text-sky-400"
+        : "bg-amber-500/20 text-amber-400";
+
+      if (item.exists || offlineUnlocked) {
+        const statusLabel = item.exists ? "已建置" : "離線連結";
+        return `
+          <a href="${item.file}" target="_blank" rel="noopener"
+             class="q-card q-card-ready block p-3.5 rounded-xl border ${accentBorder} ${accentBg} flex flex-col justify-between gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-base md:text-lg font-black">${labelPrefix} ${item.num}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${statusLabel}</span>
+            </div>
+            <div class="text-xs font-mono opacity-75 truncate">${item.file}</div>
+          </a>
+        `;
+      }
+
+      const emptyClass = currentTheme === "dark"
+        ? "bg-slate-900/50 border-slate-800 text-slate-500"
+        : "bg-slate-100/80 border-slate-200 text-slate-400";
+
+      return `
+        <div class="p-3.5 rounded-xl border ${emptyClass} flex flex-col justify-between gap-1.5 opacity-60 select-none cursor-not-allowed">
+          <div class="flex items-center justify-between">
+            <span class="text-base md:text-lg font-bold">${labelPrefix} ${item.num}</span>
+            <span class="text-[11px] font-medium">未建置</span>
+          </div>
+          <div class="text-xs font-mono opacity-60 truncate">${item.file}</div>
+        </div>
+      `;
+    }
+
+    function renderGrids() {
+      const basicGrid = document.getElementById("basicGrid");
+      const masterGrid = document.getElementById("masterGrid");
+
+      const basicItems = onlyShowBuilt
+        ? lastProbeResults.basic.filter(x => x.exists || offlineUnlocked)
+        : lastProbeResults.basic;
+
+      const masterItems = onlyShowBuilt
+        ? lastProbeResults.master.filter(x => x.exists || offlineUnlocked)
+        : lastProbeResults.master;
+
+      basicGrid.innerHTML = basicItems.length > 0
+        ? basicItems.map(item => buildCardHtml(item, "basic")).join("")
+        : `<div class="col-span-full py-6 text-center text-sm text-slate-400">本回尚無已建置的基礎題看板。</div>`;
+
+      masterGrid.innerHTML = masterItems.length > 0
+        ? masterItems.map(item => buildCardHtml(item, "master")).join("")
+        : `<div class="col-span-full py-6 text-center text-sm text-slate-400">本回尚無已建置的精熟題看板。</div>`;
+
+      const basicBuilt = lastProbeResults.basic.filter(x => x.exists).length;
+      const masterBuilt = lastProbeResults.master.filter(x => x.exists).length;
+      document.getElementById("basicCount").textContent = `${basicBuilt} / 20`;
+      document.getElementById("masterCount").textContent = `${masterBuilt} / 12`;
+    }
+
+    async function probeCurrentRound() {
+      const myToken = ++probeToken;
+      const rStr = pad2(currentRound);
+      const statusEl = document.getElementById("probeStatusText");
+      statusEl.textContent = `正在掃描第 ${rStr} 回題目檔...`;
+
+      renderLoadingPlaceholders(rStr);
+
+      const basicTasks = Array.from({ length: 20 }, (_, i) => {
+        const num = i + 1;
+        const file = `r${rStr}_b${pad2(num)}.html`;
+        return checkFileExists(file).then(exists => ({ num, file, exists }));
+      });
+
+      const masterTasks = Array.from({ length: 12 }, (_, i) => {
+        const num = i + 1;
+        const file = `r${rStr}_m${pad2(num)}.html`;
+        return checkFileExists(file).then(exists => ({ num, file, exists }));
+      });
+
+      const [basicRes, masterRes] = await Promise.all([
+        Promise.all(basicTasks),
+        Promise.all(masterTasks)
+      ]);
+
+      // 若使用者在掃描中途切換了回數，則放棄舊結果
+      if (myToken !== probeToken) return;
+
+      lastProbeResults = { basic: basicRes, master: masterRes };
+      renderGrids();
+
+      const totalBuilt = basicRes.filter(x => x.exists).length + masterRes.filter(x => x.exists).length;
+      statusEl.textContent = `第 ${rStr} 回掃描完成（已偵測 ${totalBuilt} / 32 題）`;
+    }
+
+    function toggleFilterBuilt() {
+      onlyShowBuilt = !onlyShowBuilt;
+      document.getElementById("filterText").textContent = onlyShowBuilt ? "僅看已建置" : "顯示全部題號";
+      document.getElementById("filterBtn").className = onlyShowBuilt
+        ? "px-3.5 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5"
+        : "px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-700 hover:bg-slate-600 text-white transition flex items-center gap-1.5";
+      renderGrids();
+    }
+
+    function unlockAllOffline() {
+      offlineUnlocked = true;
+      document.getElementById("probeStatusText").textContent = "本機測試模式：已強制解鎖全部按鈕";
+      renderGrids();
+    }
+
+    function applyTheme() {
+      const body = document.getElementById("appBody");
+      const panels = ["selectorPanel", "basicSection", "masterSection"];
+      const sel = document.getElementById("roundSelect");
+
+      if (currentTheme === "light") {
+        body.className = "light-mode min-h-screen flex flex-col p-4 md:p-8";
+        panels.forEach(id => {
+          document.getElementById(id).className = document.getElementById(id).className.replace("panel-dark", "panel-light");
+        });
+        sel.className = "w-full px-4 py-2.5 rounded-xl bg-slate-50 text-slate-900 border border-slate-300 font-bold text-base md:text-lg focus:outline-none focus:border-sky-500";
+        document.getElementById("themeIcon").textContent = "🌙";
+        document.getElementById("themeText").textContent = "黑板投影";
+      } else {
+        body.className = "dark-mode min-h-screen flex flex-col p-4 md:p-8";
+        panels.forEach(id => {
+          document.getElementById(id).className = document.getElementById(id).className.replace("panel-light", "panel-dark");
+        });
+        sel.className = "w-full px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-600 font-bold text-base md:text-lg focus:outline-none focus:border-sky-400";
+        document.getElementById("themeIcon").textContent = "☀️";
+        document.getElementById("themeText").textContent = "講義白底";
+      }
+      if (lastProbeResults.basic.length > 0) {
+        renderGrids();
+      }
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      localStorage.setItem("quiz_portal_theme", currentTheme);
+      applyTheme();
+    }
+
+    window.onload = () => {
+      if (window.location.protocol === "file:") {
+        document.getElementById("fileProtocolBanner").classList.remove("hidden");
+      }
+      initRoundSelect();
+      applyTheme();
+      probeCurrentRound();
+    };
+  </script>
+</body>
+</html>

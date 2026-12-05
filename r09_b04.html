@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 4 題 (Q04) 解析・酸與鹼的共同性質與特異性 - 國中自然科單元測驗</title>
+  <!--
+    功能：國中理化【酸與鹼的通性、特異性與電解質導電性】單題互動教學看板 (Q04)
+    代碼產生日期與時間：2026-12-04 13:05
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    [contenteditable="true"] {
+      outline: 2px dashed #38bdf8 !important;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(56, 189, 248, 0.08) !important;
+      cursor: text;
+    }
+    .option-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.15) !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transform: translateX(6px);
+    }
+    .bulb-glow {
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 30px rgba(250, 204, 21, 0.6));
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- 頂部功能導航列 -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50 px-5 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- 左側題號與單元資訊 -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-all shadow-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>返回入口網</span>
+        </a>
+        <div class="h-5 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-black font-mono-code tracking-wider uppercase">Q04</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">國中理化・酸與鹼的通性</span>
+          <h1 class="text-sm md:text-base font-bold text-white hidden sm:inline" editable="true">第 4 題：酸與鹼的共同性質與特異性辨析</h1>
+        </div>
+      </div>
+
+      <!-- 右側工具區 -->
+      <div class="flex items-center gap-2">
+        <!-- 編輯模式切換 -->
+        <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-amber-400 font-medium transition-colors">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span id="editBtnText">編輯內容</span>
+        </button>
+
+        <!-- 一鍵儲存匯出全新 HTML -->
+        <button onclick="exportUpdatedHTML('q04.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+          <i class="fa-solid fa-download"></i>
+          <span>匯出 q04.html</span>
+        </button>
+
+        <!-- 防劇透遮蔽開關 -->
+        <button id="maskToggleBtn" onclick="toggleSpoilerMask()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="防劇透：遮蔽選項與正解">
+          <i id="maskIcon" class="fa-solid fa-eye-slash text-sky-400"></i>
+          <span id="maskText" class="hidden md:inline">防劇透</span>
+        </button>
+
+        <!-- 黑板投影/講義白底切換 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="切換黑板/白底模式">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主教學區：左側原題與檢驗沙盒，右側大字號選項聚焦 -->
+  <main class="max-w-7xl w-full mx-auto p-4 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側欄位：題目本文與酸鹼對比實驗模擬器 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 試題卡片 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Question Content</span>
+          </div>
+          <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(D)</span>
+        </div>
+
+        <!-- 題幹文字 -->
+        <div class="space-y-3">
+          <p class="text-xl md:text-2xl font-black leading-relaxed text-slate-100" editable="true">
+            4. 下列何者為酸、鹼的<span class="underline underline-offset-8 decoration-brand-500 decoration-4 text-brand-300">共同性質</span>？
+          </p>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-brand-500/30 text-xs text-brand-300 flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-brand-400"></i>
+            <span>審題焦點：找尋兩者皆具備的「共同通性」（非單一特異性）</span>
+          </div>
+        </div>
+
+        <!-- 四大選項按鈕組 -->
+        <div class="mt-5 space-y-2.5" id="optionsContainer">
+          
+          <!-- 選項 A -->
+          <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-red-500 group-hover:text-white transition-colors shrink-0">A</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (A) 兩者使酸鹼指示劑的變色情形相同
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[A]</span>
+          </button>
+
+          <!-- 選項 B -->
+          <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">B</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (B) 兩者都可以與活性大的金屬產生氫氣
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[B]</span>
+          </button>
+
+          <!-- 選項 C -->
+          <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">C</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (C) 兩者皆可以溶解油脂
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[C]</span>
+          </button>
+
+          <!-- 選項 D (正解) -->
+          <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">D</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (D) 兩者的水溶液皆可導電
+              </div>
+            </div>
+            <span class="text-xs font-mono text-brand-400 px-1.5 py-0.5 rounded border border-brand-500/40 hidden sm:inline">[正解]</span>
+          </button>
+
+        </div>
+
+        <!-- 快速重設回關鍵解析按鈕 -->
+        <button onclick="showKeyAnalysis()" class="mt-4 w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-xs text-sky-400 font-medium flex items-center justify-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-compass"></i>
+          <span>回到「關鍵解析」核心總覽 [Esc]</span>
+        </button>
+      </section>
+
+      <!-- 微觀實驗視覺模擬器：酸鹼四合一特性對比沙盒 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-vials text-brand-400"></i>
+            <span class="text-xs font-bold text-slate-300">酸鹼性質對照實驗沙盒</span>
+          </div>
+          <!-- 測試性質切換鈕 -->
+          <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="testConductBtn" onclick="testProperty('conduct')" class="px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all">
+              ⚡ 導電性 (正解)
+            </button>
+            <button id="testIndicatorBtn" onclick="testProperty('indicator')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🎨 指示劑
+            </button>
+            <button id="testMetalBtn" onclick="testProperty('metal')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🔩 活性金屬
+            </button>
+            <button id="testOilBtn" onclick="testProperty('oil')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🧴 溶解油脂
+            </button>
+          </div>
+        </div>
+
+        <!-- 雙燒杯對比畫布 (左：酸 HCl ｜ 右：鹼 NaOH) -->
+        <div class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center">
+          
+          <svg id="propertySvg" class="w-full h-full" viewBox="0 0 400 220">
+            <!-- 中間對比分割線 -->
+            <line x1="200" y1="20" x2="200" y2="190" stroke="#334155" stroke-dasharray="3,3" stroke-width="1.5"/>
+
+            <!-- ================= 左側：酸性溶液 (HCl) ================= -->
+            <g id="acidGroup">
+              <!-- 燒杯標籤 -->
+              <rect x="35" y="15" width="85" height="20" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1"/>
+              <text x="77" y="29" fill="#fca5a5" font-size="10.5" font-weight="bold" text-anchor="middle">酸性：鹽酸 (HCl)</text>
+
+              <!-- 燒杯輪廓 -->
+              <path d="M 40 50 L 40 165 Q 40 172 48 172 L 142 172 Q 150 172 150 165 L 150 50" fill="none" stroke="#64748b" stroke-width="2"/>
+              <!-- 溶液本體 -->
+              <path id="acidLiquid" d="M 42 90 L 148 90 L 148 170 L 42 170 Z" fill="rgba(239, 68, 68, 0.25)" class="transition-all duration-300"/>
+
+              <!-- 動態內容區 (由 JS 控制) -->
+              <!-- 1. 導電裝置 -->
+              <g id="acidConductBox">
+                <rect x="65" y="70" width="10" height="85" rx="2" fill="#475569"/>
+                <rect x="115" y="70" width="10" height="85" rx="2" fill="#475569"/>
+                <path d="M 70 70 L 70 42 L 120 42 L 120 70" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                <!-- 燈泡 -->
+                <circle cx="95" cy="42" r="10" fill="#facc15" id="acidBulb" class="bulb-glow"/>
+                <text x="95" y="185" fill="#facc15" font-size="10" font-weight="bold" text-anchor="middle">💡 燈泡發亮 (能導電)</text>
+              </g>
+
+              <!-- 2. 指示劑試紙 -->
+              <g id="acidIndicatorBox" class="hidden">
+                <rect x="85" y="60" width="20" height="80" rx="2" fill="#ef4444"/>
+                <text x="95" y="185" fill="#ef4444" font-size="10" font-weight="bold" text-anchor="middle">🔴 石蕊試紙變紅色</text>
+              </g>
+
+              <!-- 3. 活性金屬(鎂帶氣泡) -->
+              <g id="acidMetalBox" class="hidden">
+                <rect x="85" y="110" width="20" height="45" rx="2" fill="#94a3b8"/>
+                <circle cx="75" cy="120" r="3" fill="#38bdf8"/>
+                <circle cx="95" cy="100" r="4" fill="#38bdf8"/>
+                <circle cx="115" cy="125" r="3" fill="#38bdf8"/>
+                <circle cx="90" cy="85" r="5" fill="#38bdf8"/>
+                <text x="95" y="185" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">💨 劇烈產生 H₂ 氣泡</text>
+              </g>
+
+              <!-- 4. 油脂 -->
+              <g id="acidOilBox" class="hidden">
+                <ellipse cx="95" cy="88" rx="30" ry="8" fill="#eab308" opacity="0.8"/>
+                <text x="95" y="185" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">❌ 油水分離 (無法溶油)</text>
+              </g>
+            </g>
+
+            <!-- ================= 右側：鹼性溶液 (NaOH) ================= -->
+            <g id="baseGroup">
+              <!-- 燒杯標籤 -->
+              <rect x="250" y="15" width="105" height="20" rx="4" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1"/>
+              <text x="302" y="29" fill="#93c5fd" font-size="10.5" font-weight="bold" text-anchor="middle">鹼性：氫氧化鈉 (NaOH)</text>
+
+              <!-- 燒杯輪廓 -->
+              <path d="M 250 50 L 250 165 Q 250 172 258 172 L 352 172 Q 360 172 360 165 L 360 50" fill="none" stroke="#64748b" stroke-width="2"/>
+              <!-- 溶液本體 -->
+              <path id="baseLiquid" d="M 252 90 L 358 90 L 358 170 L 252 170 Z" fill="rgba(59, 130, 246, 0.25)" class="transition-all duration-300"/>
+
+              <!-- 動態內容區 (由 JS 控制) -->
+              <!-- 1. 導電裝置 -->
+              <g id="baseConductBox">
+                <rect x="275" y="70" width="10" height="85" rx="2" fill="#475569"/>
+                <rect x="325" y="70" width="10" height="85" rx="2" fill="#475569"/>
+                <path d="M 280 70 L 280 42 L 330 42 L 330 70" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                <!-- 燈泡 -->
+                <circle cx="305" cy="42" r="10" fill="#facc15" id="baseBulb" class="bulb-glow"/>
+                <text x="305" y="185" fill="#facc15" font-size="10" font-weight="bold" text-anchor="middle">💡 燈泡發亮 (能導電)</text>
+              </g>
+
+              <!-- 2. 指示劑試紙 -->
+              <g id="baseIndicatorBox" class="hidden">
+                <rect x="295" y="60" width="20" height="80" rx="2" fill="#3b82f6"/>
+                <text x="305" y="185" fill="#3b82f6" font-size="10" font-weight="bold" text-anchor="middle">🔵 石蕊試紙變藍色</text>
+              </g>
+
+              <!-- 3. 活性金屬(鎂帶無反應) -->
+              <g id="baseMetalBox" class="hidden">
+                <rect x="295" y="110" width="20" height="45" rx="2" fill="#94a3b8"/>
+                <text x="305" y="185" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">❌ 不產生氣體 (無反應)</text>
+              </g>
+
+              <!-- 4. 油脂 -->
+              <g id="baseOilBox" class="hidden">
+                <path d="M 252 90 L 358 90 L 358 170 L 252 170 Z" fill="rgba(234, 179, 8, 0.4)"/>
+                <text x="305" y="185" fill="#facc15" font-size="10" font-weight="bold" text-anchor="middle">🧼 皂化水解 (溶解油脂)</text>
+              </g>
+            </g>
+
+            <!-- 底部對比判定條 -->
+            <rect x="50" y="198" width="300" height="18" rx="4" id="simJudgeBox" fill="#064e3b"/>
+            <text x="200" y="211" id="simJudgeText" fill="#6ee7b7" font-size="10.5" font-weight="bold" text-anchor="middle">
+              ✅ 兩者皆為電解質，水溶液皆能導電！此為「共同性質」
+            </text>
+          </svg>
+
+        </div>
+
+        <!-- 模擬器解說條 -->
+        <div class="mt-2 text-xs text-slate-400 flex items-center justify-between px-1">
+          <span id="simDesc">💡 點選上方性質切換，秒辨哪些是「共同性質」、哪些是「特異性」</span>
+          <span class="text-brand-400 font-mono text-[11px]">電解質通性：解離出自由離子</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右側欄位：大字號單一選項深度診斷 / 關鍵解析主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative min-h-[580px] flex flex-col justify-between">
+        
+        <!-- 頂部標籤狀態 -->
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
+            <div class="flex items-center gap-3">
+              <span id="stageBadge" class="px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                關鍵解析
+              </span>
+              <span id="stageSubtitle" class="text-xs text-slate-400 font-medium">
+                點擊左側選項查看「大字號深度診斷與迷思拆解」
+              </span>
+            </div>
+            <button onclick="showKeyAnalysis()" class="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> 重設視圖
+            </button>
+          </div>
+
+          <!-- 動態置換內容舞台容器 -->
+          <div id="stageContent" class="space-y-6">
+            
+            <!-- 預設顯示：關鍵解析 -->
+            <div id="view-key-analysis" class="space-y-6">
+              
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 text-2xl shrink-0">
+                  <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div>
+                  <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight" editable="true">
+                    酸與鹼「通性 vs 特異性」快篩矩陣
+                  </h2>
+                  <p class="text-base text-slate-400 mt-1" editable="true">
+                    題目問的是<strong>「共同性質」</strong>，也就是酸跟鹼都必須同時滿足的特性：
+                  </p>
+                </div>
+              </div>
+
+              <!-- 三大核心觀念拆解牌卡 (字體大、層次清晰) -->
+              <div class="grid grid-cols-1 gap-4 pt-2">
+                
+                <!-- 牌卡 1：共同通性 -->
+                <div class="p-4 rounded-xl bg-brand-950/20 border border-brand-500/40 flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-lg bg-brand-600/30 text-brand-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">通性</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-brand-300" editable="true">電解質與導電性（唯一共同通性）</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      • <strong>酸</strong>在水中解離出陽離子 <code class="text-sky-300">H⁺</code>，<strong>鹼</strong>在水中解離出陰離子 <code class="text-red-300">OH⁻</code>。<br>
+                      • 兩者皆為<strong>電解質</strong>，其水溶液中均有自由游動的陰、陽離子，<strong>通電時皆可導電</strong> ➔ <strong class="text-white underline decoration-brand-500 underline-offset-4">秒選 (D)！</strong>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 牌卡 2：酸的特異性 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-lg bg-red-600/30 text-red-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">酸特有</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-red-300" editable="true">酸的獨門絕活：反應產生氣體</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      • <strong>酸 ＋ 活性大金屬</strong>（如鎂、鋅、鐵） ➔ 產生<strong>氫氣（H₂）</strong>。<br>
+                      • <strong>酸 ＋ 碳酸鹽</strong>（如大理石、貝殼） ➔ 產生<strong>二氧化碳（CO₂）</strong>。<br>
+                      ⚠️ 國中階段的鹼性溶液不會與一般金屬反應產生氫氣！
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 牌卡 3：鹼的特異性 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-lg bg-sky-600/30 text-sky-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">鹼特有</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-sky-300" editable="true">鹼的獨門絕活：摸起來滑膩、溶解油脂</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      • 鹼能水解蛋白質與油脂（皂化反應），摸起來具滑膩感。<br>
+                      • 家庭用疏通劑（如通樂含強鹼 NaOH）即利用此特性溶解水管內的油垢毛髮。
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 課堂引導提示 -->
+              <div class="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/60 text-xs md:text-sm text-slate-400 flex items-center justify-between">
+                <span>👉 請點選左側 <strong>(A)、(B)、(C)、(D)</strong> 進入個別選項的超大字號深度剖析！</span>
+                <span class="font-mono text-slate-500">快捷鍵：A / B / C / D / Esc</span>
+              </div>
+
+            </div>
+
+            <!-- 選項 A 專屬診斷 -->
+            <div id="view-opt-A" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center text-xl font-black font-mono-code">A</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">使酸鹼指示劑變色情形相同？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 邏輯相反</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">指示劑的基本作用是「區分」酸鹼</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-red-200 leading-relaxed" editable="true">
+                  指示劑是用來「檢驗並分辨」酸或鹼的工具，變色情形必定截然不同！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• <strong>石蕊試紙：</strong>遇酸呈<span class="text-red-400 font-bold">紅色</span>，遇鹼呈<span class="text-sky-400 font-bold">藍色</span>。</p>
+                  <p>• <strong>酚酞指示劑：</strong>遇酸呈<span class="text-slate-300 font-bold">無色</span>，遇鹼呈<span class="text-rose-400 font-bold">鮮紅色</span>。</p>
+                  <p>若兩者變色相同，指示劑就徹底失去檢驗鑑別功能了！</p>
+                </div>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-brain"></i> 學生常見直覺盲點
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  部分同學審題不仔細，看到「指示劑變色」就誤以為是共同性質。請強調：<strong>「能讓指示劑變色」是通性，但「變色結果（顏色）」絕對相反！</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 B 專屬診斷 -->
+            <div id="view-opt-B" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">都可以與活性大金屬產生氫氣？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">❌ 僅酸具備</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">酸的專屬特異性，非共同性質</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-amber-200 leading-relaxed" editable="true">
+                  只有「酸性溶液」才能與活性大的金屬反應產生氫氣！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 化學反應式：Mg + 2HCl &rarr; MgCl₂ + H₂&uarr;</p>
+                  <p>• 一般鹼性溶液（如氫氧化鈉、石灰水）與金屬鎂、鋅丟在一起<strong>不會產生氫氣</strong>。</p>
+                  <p>• 這是「酸」的特有性質，絕非兩者的「共同性質」！</p>
+                </div>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-graduation-cap"></i> 考場判讀提醒
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  遇到金屬產生氣體題目，腦中直接反應<strong>「酸＋金屬＝氫氣」</strong>，把這條性質牢牢歸類在「酸的專利清單」中！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 C 專屬診斷 -->
+            <div id="view-opt-C" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">C</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">兩者皆可以溶解油脂？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">❌ 僅鹼具備</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">鹼的專屬特異性，非共同性質</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-amber-200 leading-relaxed" editable="true">
+                  只有「鹼性溶液」能與油脂發生皂化/水解反應而溶解油脂！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• <strong>鹼的專長：</strong>能侵蝕蛋白質、水解油脂，摸起來有滑膩感（如肥皂水、強鹼水管疏通劑）。</p>
+                  <p>• <strong>酸性溶液：</strong>與油脂無法互溶，倒在一起會明顯分層，無法溶解油脂。</p>
+                  <p>• 因此溶解油脂是「鹼」的專屬特性，不能算作共同性質。</p>
+                </div>
+              </div>
+
+              <!-- 生活實例結合 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-sink"></i> 生活情境聯想
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  廚房排油煙機清潔劑、通管劑為什麼都註明「強鹼性」？就是因為<strong>只有鹼才能吃掉黏稠油垢</strong>！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 D 專屬診斷 (正解) -->
+            <div id="view-opt-D" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">D</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">兩者的水溶液皆可導電？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解（共同性質）</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">酸與鹼的微觀共通電離本質</p>
+                </div>
+              </div>
+
+              <!-- 核心科學論證 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-brand-950/20 border border-brand-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check"></i> 電解質通性完美契合
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-brand-200 leading-relaxed" editable="true">
+                  酸和鹼都是標準的「電解質」，溶於水必解離出陰陽離子，水溶液皆能導電！
+                </p>
+                
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                  <div class="p-3 rounded-xl bg-slate-950 border border-red-500/30 text-center">
+                    <div class="text-xs text-red-400 font-bold">酸性水溶液 (如 HCl)</div>
+                    <div class="text-base md:text-lg font-mono-code font-bold text-white mt-1">解離出 <span class="text-sky-300">H⁺</span> 與 <span class="text-red-300">Cl⁻</span></div>
+                    <div class="text-xs text-brand-400 mt-1">➔ 自由離子導電 ✔️</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-950 border border-sky-500/30 text-center">
+                    <div class="text-xs text-sky-400 font-bold">鹼性水溶液 (如 NaOH)</div>
+                    <div class="text-base md:text-lg font-mono-code font-bold text-white mt-1">解離出 <span class="text-sky-300">Na⁺</span> 與 <span class="text-red-300">OH⁻</span></div>
+                    <div class="text-xs text-brand-400 mt-1">➔ 自由離子導電 ✔️</div>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-300 text-center pt-1 font-bold">
+                  兩者通電時燈泡皆會發亮，完全符合「共同性質」，因此 <span class="text-brand-400 text-base">正解秒選 (D)！</span>
+                </p>
+              </div>
+
+              <!-- 考場極速破題總結 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i> 考場 1 秒秒殺口訣
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  <strong>「酸是電解質，鹼也是電解質；只要是電解質，水溶液通通都能導電！」</strong>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 底部快捷按鈕組 -->
+        <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">快速切換：</span>
+            <button onclick="selectOption('A')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">A</button>
+            <button onclick="selectOption('B')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">B</button>
+            <button onclick="selectOption('C')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">C</button>
+            <button onclick="selectOption('D')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-brand-400 font-mono-code font-bold">D (正解)</button>
+          </div>
+          <div class="text-xs text-slate-500 font-mono">
+            Focus: <span id="currentFocusIndicator" class="text-brand-400 font-bold">KEY-ANALYSIS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 底部版權 -->
+  <footer class="border-t border-slate-800 py-3 text-center text-xs text-slate-500 bg-slate-950">
+    <p>國中自然科互動解析系統 ｜ 零伺服器靜態架構 ｜ 支援 GitHub Pages 自動同步探針</p>
+  </footer>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    /**
+     * 狀態管理
+     */
+    let isEditMode = false;
+    let isSpoilerMasked = false;
+    let currentOption = null;
+    let currentProperty = 'conduct';
+
+    // 音效合成器 (Web Audio API 零依賴，純離線運作)
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          gain.gain.linearRampToValueAtTime(146.83, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // 音效失敗時靜默忽略
+      }
+    }
+
+    /**
+     * 選項點擊切換與聚焦邏輯
+     */
+    function selectOption(opt) {
+      currentOption = opt;
+      document.getElementById('currentFocusIndicator').textContent = `OPTION-${opt}`;
+
+      // 清除所有選項高亮樣式
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      // 隱藏所有視圖
+      document.getElementById('view-key-analysis').classList.add('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const targetBtn = document.getElementById(`btn-opt-${opt}`);
+      const stageBadge = document.getElementById('stageBadge');
+      const stageSubtitle = document.getElementById('stageSubtitle');
+
+      if (targetBtn) {
+        targetBtn.classList.add('option-active');
+      }
+
+      // 依選項設定右側內容與聯動沙盒
+      if (opt === 'A') {
+        document.getElementById('view-opt-A').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-red-500/20 text-red-400 border border-red-500/30';
+        stageBadge.textContent = '選項 (A) 診斷';
+        stageSubtitle.textContent = '❌ 變色相反：指示劑用以區分酸鹼';
+        testProperty('indicator');
+        playSound('wrong');
+      } else if (opt === 'B') {
+        document.getElementById('view-opt-B').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        stageBadge.textContent = '選項 (B) 診斷';
+        stageSubtitle.textContent = '❌ 酸的特異性：鹼不與金屬生氫氣';
+        testProperty('metal');
+        playSound('wrong');
+      } else if (opt === 'C') {
+        document.getElementById('view-opt-C').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        stageBadge.textContent = '選項 (C) 診斷';
+        stageSubtitle.textContent = '❌ 鹼的特異性：酸無法溶解油脂';
+        testProperty('oil');
+        playSound('wrong');
+      } else if (opt === 'D') {
+        document.getElementById('view-opt-D').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+        stageBadge.textContent = '選項 (D) 診斷';
+        stageSubtitle.textContent = '✅ 秒殺正解：皆為電解質皆可導電';
+        testProperty('conduct');
+        playSound('correct');
+      }
+    }
+
+    /**
+     * 重設回關鍵解析總覽
+     */
+    function showKeyAnalysis() {
+      currentOption = null;
+      document.getElementById('currentFocusIndicator').textContent = 'KEY-ANALYSIS';
+      
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      document.getElementById('view-key-analysis').classList.remove('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const stageBadge = document.getElementById('stageBadge');
+      stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+      stageBadge.textContent = '關鍵解析';
+      document.getElementById('stageSubtitle').textContent = '點擊左側選項查看「大字號深度診斷與迷思拆解」';
+      playSound('click');
+    }
+
+    /**
+     * 性質對比沙盒切換邏輯
+     */
+    function testProperty(prop) {
+      currentProperty = prop;
+
+      // 按鈕樣式重設
+      ['testConductBtn', 'testIndicatorBtn', 'testMetalBtn', 'testOilBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        btn.className = 'px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all';
+      });
+
+      // 隱藏所有實驗容器子元素
+      ['acidConductBox', 'acidIndicatorBox', 'acidMetalBox', 'acidOilBox',
+       'baseConductBox', 'baseIndicatorBox', 'baseMetalBox', 'baseOilBox'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      const judgeBox = document.getElementById('simJudgeBox');
+      const judgeText = document.getElementById('simJudgeText');
+
+      if (prop === 'conduct') {
+        document.getElementById('testConductBtn').className = 'px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all';
+        document.getElementById('acidConductBox').classList.remove('hidden');
+        document.getElementById('baseConductBox').classList.remove('hidden');
+        judgeBox.setAttribute('fill', '#064e3b');
+        judgeText.setAttribute('fill', '#6ee7b7');
+        judgeText.textContent = '✅ 兩者皆為電解質，水溶液皆能導電！此為「共同性質」';
+      } else if (prop === 'indicator') {
+        document.getElementById('testIndicatorBtn').className = 'px-2 py-0.5 rounded font-medium bg-red-600 text-white transition-all';
+        document.getElementById('acidIndicatorBox').classList.remove('hidden');
+        document.getElementById('baseIndicatorBox').classList.remove('hidden');
+        judgeBox.setAttribute('fill', '#450a0a');
+        judgeText.setAttribute('fill', '#fca5a5');
+        judgeText.textContent = '❌ 石蕊試紙遇酸變紅、遇鹼變藍，變色情形截然相反！';
+      } else if (prop === 'metal') {
+        document.getElementById('testMetalBtn').className = 'px-2 py-0.5 rounded font-medium bg-amber-600 text-white transition-all';
+        document.getElementById('acidMetalBox').classList.remove('hidden');
+        document.getElementById('baseMetalBox').classList.remove('hidden');
+        judgeBox.setAttribute('fill', '#451a03');
+        judgeText.setAttribute('fill', '#fde68a');
+        judgeText.textContent = '❌ 酸能與活性大金屬產生氫氣，鹼不會！此為酸的特異性';
+      } else if (prop === 'oil') {
+        document.getElementById('testOilBtn').className = 'px-2 py-0.5 rounded font-medium bg-amber-600 text-white transition-all';
+        document.getElementById('acidOilBox').classList.remove('hidden');
+        document.getElementById('baseOilBox').classList.remove('hidden');
+        judgeBox.setAttribute('fill', '#451a03');
+        judgeText.setAttribute('fill', '#fde68a');
+        judgeText.textContent = '❌ 鹼可皂化溶解油脂，酸不可！此為鹼的特異性';
+      }
+    }
+
+    /**
+     * 防劇透遮蔽切換
+     */
+    function toggleSpoilerMask() {
+      isSpoilerMasked = !isSpoilerMasked;
+      const maskBtn = document.getElementById('maskToggleBtn');
+      const maskIcon = document.getElementById('maskIcon');
+      const maskText = document.getElementById('maskText');
+
+      if (isSpoilerMasked) {
+        maskBtn.classList.add('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye text-amber-400';
+        maskText.textContent = '已遮蔽';
+        showKeyAnalysis();
+      } else {
+        maskBtn.classList.remove('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye-slash text-sky-400';
+        maskText.textContent = '防劇透';
+      }
+    }
+
+    /**
+     * 編輯模式切換 (contenteditable)
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('editToggleBtn');
+      const btnText = document.getElementById('editBtnText');
+      const editables = document.querySelectorAll('[editable="true"]');
+
+      if (isEditMode) {
+        btn.classList.add('bg-amber-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '完成編輯';
+        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+      } else {
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '編輯內容';
+        editables.forEach(el => el.removeAttribute('contenteditable'));
+      }
+    }
+
+    /**
+     * 方案 B：打包匯出全新單檔 HTML
+     */
+    function exportUpdatedHTML(filename = 'q04.html') {
+      if (isEditMode) toggleEditMode();
+      
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    /**
+     * 黑板投影 (Dark) / 講義白底 (Light) 切換
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+      }
+    }
+
+    /**
+     * 鍵盤快捷鍵監聽
+     */
+    window.addEventListener('keydown', (e) => {
+      if (isEditMode && document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') {
+        return;
+      }
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        showKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEditMode();
+      }
+    });
+  </script>
+</body>
+</html>

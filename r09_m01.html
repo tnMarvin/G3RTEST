@@ -1,0 +1,501 @@
+<!-- 功能：國中理化第 9 回精熟第 1 題互動教學看板（澄清石灰水與二氧化碳沉澱反應） | 產生時間：2026-12-05 14:02 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第1題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 1 題：澄清石灰水與氣體檢驗</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed mb-1" id="questionText" contenteditable="false">
+          1. 辰華在試管內置入澄清石灰水，則下列哪一組物質反應所產生的氣體通入試管中，可使試管內的石灰水變白色混濁？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">A</span>
+            <span class="text-lg md:text-xl font-bold">(A) 碳粉＋氧化鐵</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">(B) 稀鹽酸＋鎂帶</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">(C) 鈉粒＋水</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
+            <span class="text-lg md:text-xl font-semibold">(D) 雙氧水＋二氧化錳</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧪</span> 氣體通入石灰水模擬沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setGasTest('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">(A)</button>
+            <button onclick="setGasTest('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B)</button>
+            <button onclick="setGasTest('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C)</button>
+            <button onclick="setGasTest('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-48 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 420 180" class="w-full h-full">
+            <!-- 左側反應源框 -->
+            <rect x="18" y="45" width="128" height="90" rx="10" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+            <text x="82" y="75" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">反應物來源</text>
+            <text id="sbSourceText" x="82" y="100" font-size="14" fill="#38BDF8" font-weight="bold" text-anchor="middle">碳粉＋氧化鐵</text>
+            <text id="sbGasTag" x="82" y="122" font-size="12" fill="#FBBF24" font-weight="bold" text-anchor="middle">產生 CO₂ 氣體</text>
+
+            <!-- 導管 -->
+            <path d="M 146 90 L 238 90 L 238 135" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="196,84 210,90 196,96" fill="#38BDF8"/>
+            <text id="sbPipeGas" x="192" y="76" font-size="12" fill="#FBBF24" font-weight="bold" text-anchor="middle">CO₂</text>
+
+            <!-- 試管與澄清石灰水 -->
+            <rect x="215" y="22" width="56" height="140" rx="22" fill="rgba(255,255,255,0.05)" stroke="#94A3B8" stroke-width="3"/>
+            <path id="sbLiquid" d="M 218 75 L 268 75 L 268 140 A 20 20 0 0 1 218 140 Z" fill="rgba(241, 245, 249, 0.85)"/>
+            <circle cx="238" cy="128" r="4" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="246" cy="112" r="3" fill="#FFFFFF" opacity="0.85"/>
+            <circle cx="235" cy="96" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+
+            <!-- 結果顯示框 -->
+            <rect x="292" y="42" width="114" height="96" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <text x="349" y="68" font-size="11" fill="#94A3B8" font-weight="bold" text-anchor="middle">Ca(OH)₂ 水溶液</text>
+            <text id="sbResultTitle" x="349" y="96" font-size="14" fill="#34D399" font-weight="bold" text-anchor="middle">白色混濁！</text>
+            <text id="sbResultSub" x="349" y="120" font-size="11" fill="#E2E8F0" text-anchor="middle">生成 CaCO₃↓</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (A) 碳還原氧化鐵產生 CO₂，通入 Ca(OH)₂ 會產生白色 CaCO₃ 沉澱。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const sandboxConfigs = {
+      A: {
+        source: "碳粉＋氧化鐵",
+        gasTag: "產生 CO₂ 氣體",
+        pipeGas: "CO₂",
+        liquidColor: "rgba(241, 245, 249, 0.88)",
+        resultTitle: "白色混濁！",
+        resultColor: "#34D399",
+        resultSub: "生成 CaCO₃↓",
+        caption: "(A) 高溫下碳奪取氧化鐵的氧產生 CO₂，通入 Ca(OH)₂ 生成白色碳酸鈣沉澱。"
+      },
+      B: {
+        source: "稀鹽酸＋鎂帶",
+        gasTag: "產生 H₂ 氣體",
+        pipeGas: "H₂",
+        liquidColor: "rgba(56, 189, 248, 0.22)",
+        resultTitle: "維持澄清",
+        resultColor: "#F87171",
+        resultSub: "H₂ 不與石灰水沉澱",
+        caption: "(B) 活性大金屬遇酸產生氫氣 (H₂)，通入澄清石灰水不會變混濁。"
+      },
+      C: {
+        source: "鈉粒＋水",
+        gasTag: "產生 H₂ 氣體",
+        pipeGas: "H₂",
+        liquidColor: "rgba(56, 189, 248, 0.22)",
+        resultTitle: "維持澄清",
+        resultColor: "#F87171",
+        resultSub: "H₂ 不與石灰水沉澱",
+        caption: "(C) 鹼金屬鈉與水劇烈反應產生氫氣 (H₂)，無法使石灰水變白色混濁。"
+      },
+      D: {
+        source: "雙氧水＋MnO₂",
+        gasTag: "產生 O₂ 氣體",
+        pipeGas: "O₂",
+        liquidColor: "rgba(56, 189, 248, 0.22)",
+        resultTitle: "維持澄清",
+        resultColor: "#F87171",
+        resultSub: "O₂ 不與石灰水沉澱",
+        caption: "(D) 雙氧水在二氧化錳催化下分解產生氧氣 (O₂)，無法使石灰水混濁。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "兩段式破題：先鎖定目標氣體 CO₂，再快篩四組反應產物",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="stage-box p-4 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">第一步：檢驗試劑對應氣體</h4>
+              <p class="text-xl md:text-2xl font-mono text-amber-400 font-bold tracking-wide">
+                CO₂ + Ca(OH)₂ → CaCO₃↓(白色混濁) + H₂O
+              </p>
+              <p class="text-base mt-2 opacity-90">
+                看到「<strong>澄清石灰水變白色混濁</strong>」，腦中立刻鎖定目標氣體＝<strong>二氧化碳 (CO₂)</strong>！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項</th>
+                    <th class="p-3 border border-gray-600/60">反應物組合</th>
+                    <th class="p-3 border border-gray-600/60">產生氣體</th>
+                    <th class="p-3 border border-gray-600/60 text-center">石灰水結果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A)</td>
+                    <td class="p-3 border border-gray-600/60">碳粉＋氧化鐵（氧化還原）</td>
+                    <td class="p-3 border border-gray-600/60">CO₂（二氧化碳）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 白色混濁</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B)</td>
+                    <td class="p-3 border border-gray-600/60">稀鹽酸＋鎂帶（酸＋金屬）</td>
+                    <td class="p-3 border border-gray-600/60">H₂（氫氣）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400 font-bold">❌ 維持澄清</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C)</td>
+                    <td class="p-3 border border-gray-600/60">鈉粒＋水（鹼金屬＋水）</td>
+                    <td class="p-3 border border-gray-600/60">H₂（氫氣）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400 font-bold">❌ 維持澄清</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D)</td>
+                    <td class="p-3 border border-gray-600/60">雙氧水＋二氧化錳（催化分解）</td>
+                    <td class="p-3 border border-gray-600/60">O₂（氧氣）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400 font-bold">❌ 維持澄清</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 碳粉＋氧化鐵【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                1. <strong>煉鐵氧化還原：</strong>碳對氧的活性大於鐵，高溫加熱時碳會奪取氧化鐵中的氧：<br>
+                <span class="text-amber-400 font-bold font-mono">3C + 2Fe₂O₃ → 4Fe + 3CO₂↑</span><br>
+                2. 產生的 <strong>CO₂</strong> 通入澄清石灰水 Ca(OH)₂ 後，會生成難溶於水的白色 <strong>CaCO₃ 沉澱</strong>，使溶液變混濁。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">跨單元連結</span>
+              <p class="text-lg">這題把「單元 7 氧化還原（高爐煉鐵）」與「單元 8 鹼性物質檢驗 CO₂」串在一起考，屬於標準跨章節精熟題。</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 稀鹽酸＋鎂帶【錯誤・產生的是氫氣 H₂】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                稀鹽酸與活性大的金屬（鎂）反應：<br>
+                <span class="text-amber-400 font-bold font-mono">Mg + 2HCl → MgCl₂ + H₂↑</span><br>
+                產生的氣體是<strong>氫氣 (H₂)</strong>，檢驗方式是點火產生爆鳴聲，<strong>不會</strong>讓澄清石灰水變混濁。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                學生看到「<strong>稀鹽酸</strong>」就膝反射聯想到「稀鹽酸＋大理岩 (CaCO₃) 產生 CO₂」，沒看清楚後面配的是「<strong>鎂帶</strong>（金屬）」而非碳酸鈣，因而誤選。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 鈉粒＋水【錯誤・產生的是氫氣 H₂】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鹼金屬（鈉）與水劇烈反應：<br>
+                <span class="text-amber-400 font-bold font-mono">2Na + 2H₂O → 2NaOH + H₂↑</span><br>
+                產生的氣體同樣是<strong>氫氣 (H₂)</strong>，反應物中完全沒有碳元素，不可能生成二氧化碳。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只記得鈉丟進水裡會「冒大量氣泡、產生白色煙霧」，卻沒有用「原子種類守恆」檢查反應物裡有沒有碳原子。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 雙氧水＋二氧化錳【錯誤・產生的是氧氣 O₂】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                實驗室製備氧氣的經典反應：<br>
+                <span class="text-amber-400 font-bold font-mono">2H₂O₂ → 2H₂O + O₂↑</span>（MnO₂ 為催化劑）<br>
+                產生的氣體是<strong>氧氣 (O₂)</strong>，具助燃性（使餘燼線香復燃），不會讓石灰水變混濁。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到「二氧化」三個字（二氧化錳）就一時眼花誤當成「二氧化碳」，忽略 MnO₂ 只是不含碳的催化劑。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setGasTest(opt) {
+      const cfg = sandboxConfigs[opt];
+      document.getElementById('sbSourceText').textContent = cfg.source;
+      document.getElementById('sbGasTag').textContent = cfg.gasTag;
+      document.getElementById('sbPipeGas').textContent = cfg.pipeGas;
+      document.getElementById('sbLiquid').setAttribute('fill', cfg.liquidColor);
+      document.getElementById('sbResultTitle').textContent = cfg.resultTitle;
+      document.getElementById('sbResultTitle').setAttribute('fill', cfg.resultColor);
+      document.getElementById('sbResultSub').textContent = cfg.resultSub;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setGasTest(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m01.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setGasTest('A');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 9 題 (Q09) 解析・酸鹼中和現象與生活化學反應辨析 - 國中自然科單元測驗</title>
+  <!--
+    功能：國中理化【酸鹼中和定義、熱分解與化合反應辨析】單題互動教學看板 (Q09)
+    代碼產生日期與時間：2026-12-04 17:05 (已全面剔除 LaTeX 符號、校正按鈕順序為 A-B-C-D 並預設選取 A)
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    [contenteditable="true"] {
+      outline: 2px dashed #38bdf8 !important;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(56, 189, 248, 0.08) !important;
+      cursor: text;
+    }
+    .option-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.15) !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transform: translateX(6px);
+    }
+    .bubble-float {
+      animation: bubbleAnim 1.6s infinite ease-in;
+    }
+    @keyframes bubbleAnim {
+      0% { opacity: 0.9; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-40px) scale(1.4); }
+    }
+    .flame-anim {
+      animation: flameFlicker 0.8s infinite alternate ease-in-out;
+    }
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-1deg); }
+      100% { transform: scale(1.1) rotate(1deg); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- 頂部功能導航列 -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50 px-5 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- 左側題號與單元資訊 -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-all shadow-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>返回入口網</span>
+        </a>
+        <div class="h-5 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-black font-mono-code tracking-wider uppercase">Q09</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">國中理化・酸鹼鹽與酸鹼反應</span>
+          <h1 class="text-sm md:text-base font-bold text-white hidden sm:inline" editable="true">第 9 題：酸鹼中和現象與生活化學反應辨析</h1>
+        </div>
+      </div>
+
+      <!-- 右側工具區 -->
+      <div class="flex items-center gap-2">
+        <!-- 編輯模式切換 -->
+        <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-amber-400 font-medium transition-colors">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span id="editBtnText">編輯內容</span>
+        </button>
+
+        <!-- 一鍵儲存匯出全新 HTML -->
+        <button onclick="exportUpdatedHTML('q09.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+          <i class="fa-solid fa-download"></i>
+          <span>匯出 q09.html</span>
+        </button>
+
+        <!-- 防劇透遮蔽開關 -->
+        <button id="maskToggleBtn" onclick="toggleSpoilerMask()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="防劇透：遮蔽選項與正解">
+          <i id="maskIcon" class="fa-solid fa-eye-slash text-sky-400"></i>
+          <span id="maskText" class="hidden md:inline">防劇透</span>
+        </button>
+
+        <!-- 黑板投影/講義白底切換 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="切換黑板/白底模式">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主教學區：左側原題與檢驗沙盒，右側大字號選項聚焦 -->
+  <main class="max-w-7xl w-full mx-auto p-4 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側欄位：題目本文與實驗視覺沙盒 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 試題卡片 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Question Content</span>
+          </div>
+          <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(C)</span>
+        </div>
+
+        <!-- 題幹文字 -->
+        <div class="space-y-3">
+          <p class="text-xl md:text-2xl font-black leading-relaxed text-slate-100" editable="true">
+            9. 下列何者屬於<span class="text-brand-400 underline underline-offset-8 decoration-brand-500 decoration-4">酸鹼中和現象</span>？
+          </p>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-brand-500/30 text-xs text-brand-300 flex items-center gap-2">
+            <i class="fa-solid fa-scale-balanced text-brand-400"></i>
+            <span>審題焦點：本質必須是「酸 ＋ 鹼（或鹼性鹽）➔ 鹽 ＋ 水」，不可與分解或化合混淆</span>
+          </div>
+        </div>
+
+        <!-- 四大選項按鈕組 -->
+        <div class="mt-5 space-y-2.5" id="optionsContainer">
+          
+          <!-- 選項 A -->
+          <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-slate-700 group-hover:text-white transition-colors shrink-0">A</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (A) 焊接金屬時可通入氬氣
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[A]</span>
+          </button>
+
+          <!-- 選項 B -->
+          <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">B</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (B) 生石灰加水之後會變成熟石灰
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[B]</span>
+          </button>
+
+          <!-- 選項 C (正解) -->
+          <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">C</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (C) 碳酸氫鈉水溶液與硫酸反應產生二氧化碳
+              </div>
+            </div>
+            <span class="text-xs font-mono text-brand-400 px-1.5 py-0.5 rounded border border-brand-500/40 hidden sm:inline">[正解]</span>
+          </button>
+
+          <!-- 選項 D (常見誘答陷阱) -->
+          <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">D</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (D) 在熱的糖膏中加入小蘇打粉攪拌後，可製作成有孔洞的膨糖
+              </div>
+            </div>
+            <span class="text-xs font-mono text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/40 hidden sm:inline">[常見陷阱]</span>
+          </button>
+
+        </div>
+
+        <!-- 快速重設回關鍵解析按鈕 -->
+        <button onclick="showKeyAnalysis()" class="mt-4 w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-xs text-sky-400 font-medium flex items-center justify-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-compass"></i>
+          <span>回到「關鍵解析」核心總覽 [Esc]</span>
+        </button>
+      </section>
+
+      <!-- 微觀實驗視覺模擬器：四大化學反應機制沙盒 (嚴格依 A ➔ B ➔ C ➔ D 由左至右排列，預設選取 A) -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-vial-circle-check text-brand-400"></i>
+            <span class="text-xs font-bold text-slate-300">化學反應類型實境沙盒</span>
+          </div>
+          <!-- 反應類型切換鈕：嚴格依 A -> B -> C -> D 順序排列 -->
+          <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="simWeldBtn" onclick="testReaction('weld')" class="px-2 py-0.5 rounded font-medium bg-slate-700 text-white transition-all">
+              🛡️ 氬氣焊接 (A)
+            </button>
+            <button id="simLimeBtn" onclick="testReaction('lime')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🧱 生石灰加水 (B)
+            </button>
+            <button id="simNeutralBtn" onclick="testReaction('neutral')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              ⚡ 酸鹼中和 (C)
+            </button>
+            <button id="simSugarBtn" onclick="testReaction('sugar')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🍞 膨糖熱分解 (D)
+            </button>
+          </div>
+        </div>
+
+        <!-- 畫布容器 -->
+        <div class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center">
+          
+          <svg id="reactionSvg" class="w-full h-full" viewBox="0 0 400 220">
+
+            <!-- ================= 場景一：氬氣焊接 (A - 預設顯示) ================= -->
+            <g id="sceneWeld">
+              <!-- 焊槍 -->
+              <rect x="190" y="20" width="20" height="60" rx="3" fill="#475569"/>
+              <polygon points="190,80 210,80 205,100 195,100" fill="#334155"/>
+              <!-- 氬氣氣罩 (透明藍) -->
+              <ellipse cx="200" cy="130" rx="60" ry="25" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" stroke-dasharray="3,3"/>
+              <text x="200" y="133" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">氬氣氣體保護罩 (Ar)</text>
+
+              <!-- 被焊接之金屬板 -->
+              <rect x="100" y="150" width="200" height="15" rx="2" fill="#64748b"/>
+              <circle cx="200" cy="150" r="5" fill="#facc15"/>
+
+              <!-- 說明標籤 -->
+              <rect x="70" y="172" width="260" height="26" rx="5" fill="#0f172a" stroke="#64748b"/>
+              <text x="200" y="189" fill="#94a3b8" font-size="9.5" font-weight="bold" text-anchor="middle">❌ 氬氣為鈍氣，純物理隔絕空氣防氧化，無化學反應</text>
+            </g>
+
+            <!-- ================= 場景二：生石灰加水 (B) ================= -->
+            <g id="sceneLime" class="hidden">
+              <path d="M 120 50 L 120 175 Q 120 185 130 185 L 270 185 Q 280 185 280 175 L 280 50" fill="none" stroke="#64748b" stroke-width="2.5"/>
+              <path d="M 122 105 L 278 105 L 278 183 L 122 183 Z" fill="rgba(14, 165, 233, 0.2)"/>
+              
+              <!-- 底部白色塊狀生石灰 (CaO) -->
+              <polygon points="150,180 170,165 200,168 230,160 250,180" fill="#f8fafc" stroke="#cbd5e1"/>
+              
+              <!-- 劇烈放熱蒸氣 -->
+              <path d="M 170 100 Q 165 85 170 70" stroke="#94a3b8" stroke-width="2" fill="none"/>
+              <path d="M 200 95 Q 205 80 198 65" stroke="#94a3b8" stroke-width="2" fill="none"/>
+              <path d="M 230 100 Q 235 85 230 70" stroke="#94a3b8" stroke-width="2" fill="none"/>
+
+              <!-- 說明標籤 -->
+              <rect x="70" y="15" width="260" height="38" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+              <text x="200" y="30" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">CaO (生石灰) + H₂O ➔ Ca(OH)₂ (熟石灰) + 熱量</text>
+              <text x="200" y="45" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">❌ 屬於「化合反應生成鹼」，非酸鹼中和！</text>
+            </g>
+
+            <!-- ================= 場景三：酸鹼中和 (C - 正解) ================= -->
+            <g id="sceneNeutral" class="hidden">
+              <!-- 燒杯 -->
+              <path d="M 120 50 L 120 175 Q 120 185 130 185 L 270 185 Q 280 185 280 175 L 280 50" fill="none" stroke="#64748b" stroke-width="2.5"/>
+              <path d="M 122 95 L 278 95 L 278 183 L 122 183 Z" fill="rgba(34, 197, 94, 0.2)"/>
+              
+              <!-- 滴管滴下硫酸 (H+) -->
+              <rect x="198" y="15" width="4" height="40" fill="#cbd5e1"/>
+              <circle cx="200" cy="65" r="3.5" fill="#f87171"/>
+              <text x="245" y="45" fill="#f87171" font-size="10.5" font-weight="bold">滴入硫酸 (酸)</text>
+
+              <!-- 杯內溶液標示 -->
+              <text x="200" y="115" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">碳酸氫鈉水溶液 (鹼性鹽)</text>
+
+              <!-- 冒出 CO2 氣泡與生成水 -->
+              <g class="bubble-float">
+                <circle cx="160" cy="155" r="5" fill="#38bdf8" opacity="0.8"/>
+                <circle cx="185" cy="145" r="7" fill="#38bdf8" opacity="0.8"/>
+                <circle cx="215" cy="150" r="6" fill="#38bdf8" opacity="0.8"/>
+                <circle cx="240" cy="140" r="8" fill="#38bdf8" opacity="0.8"/>
+                <circle cx="175" cy="130" r="6" fill="#38bdf8" opacity="0.8"/>
+                <circle cx="225" cy="125" r="7" fill="#38bdf8" opacity="0.8"/>
+              </g>
+              <text x="200" y="172" fill="#38bdf8" font-size="12" font-weight="black" text-anchor="middle">H⁺ + HCO₃⁻ ➔ H₂O + CO₂↑</text>
+            </g>
+
+            <!-- ================= 場景四：膨糖製作 (D) ================= -->
+            <g id="sceneSugar" class="hidden">
+              <!-- 大銅勺 -->
+              <path d="M 60 70 L 130 145 Q 180 185 240 145 L 340 70" fill="none" stroke="#d97706" stroke-width="4"/>
+              
+              <!-- 下方火源加熱 (純吸熱分解) -->
+              <g transform="translate(185, 175)" class="flame-anim">
+                <path d="M 15 15 Q 7 0 15 -18 Q 23 0 15 15 Z" fill="#ef4444"/>
+                <path d="M 15 15 Q 10 3 15 -8 Q 20 3 15 15 Z" fill="#facc15"/>
+              </g>
+              <text x="200" y="200" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">🔥 高溫熱源加熱</text>
+
+              <!-- 膨脹有孔洞的糖膏 -->
+              <path d="M 140 140 Q 185 85 230 140 Z" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+              <!-- 內部孔洞 -->
+              <circle cx="165" cy="125" r="4" fill="#0f172a"/>
+              <circle cx="185" cy="115" r="5" fill="#0f172a"/>
+              <circle cx="205" cy="125" r="4" fill="#0f172a"/>
+              <circle cx="190" cy="132" r="3.5" fill="#0f172a"/>
+
+              <!-- 說明標籤 -->
+              <rect x="70" y="25" width="260" height="42" rx="6" fill="#0f172a" stroke="#d97706"/>
+              <text x="200" y="42" fill="#fde68a" font-size="11" font-weight="bold" text-anchor="middle">小蘇打受熱分解：2NaHCO₃ ➔ Na₂CO₃ + H₂O + CO₂↑</text>
+              <text x="200" y="58" fill="#f87171" font-size="9.5" font-weight="bold" text-anchor="middle">❌ 無酸性物質參與！屬於「熱分解」，非酸鹼中和！</text>
+            </g>
+
+            <!-- 底部警示判定橫幅 -->
+            <rect x="45" y="198" width="310" height="18" rx="4" id="simResultBox" fill="#1e293b"/>
+            <text x="200" y="211" id="simResultText" fill="#cbd5e1" font-size="10.5" font-weight="bold" text-anchor="middle">
+              ❌ 氬氣為惰性鈍氣，通入焊接處為物理阻隔空氣防氧化，無化學反應！
+            </text>
+          </svg>
+
+        </div>
+
+        <!-- 模擬器解說條 -->
+        <div class="mt-2 text-xs text-slate-400 flex items-center justify-between px-1">
+          <span id="simDescText">💡 點選上方按鈕切換實驗場景，直觀掌握「酸鹼中和」與其他反應的根本差異！</span>
+          <span class="text-brand-400 font-mono text-[11px]">中和核心：酸 + 鹼 ➔ 鹽 + 水</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右側欄位：大字號單一選項深度診斷 / 關鍵解析主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative min-h-[580px] flex flex-col justify-between">
+        
+        <!-- 頂部標籤狀態 -->
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
+            <div class="flex items-center gap-3">
+              <span id="stageBadge" class="px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                關鍵解析
+              </span>
+              <span id="stageSubtitle" class="text-xs text-slate-400 font-medium">
+                點擊左側選項查看「大字號深度診斷與迷思拆解」
+              </span>
+            </div>
+            <button onclick="showKeyAnalysis()" class="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> 重設視圖
+            </button>
+          </div>
+
+          <!-- 動態置換內容舞台容器 -->
+          <div id="stageContent" class="space-y-6">
+            
+            <!-- 預設顯示：關鍵解析 (全面移除 LaTeX 符號) -->
+            <div id="view-key-analysis" class="space-y-6">
+              
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 text-2xl shrink-0">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                  <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight" editable="true">
+                    酸鹼中和現象的「判斷三檢驗」
+                  </h2>
+                  <p class="text-base text-slate-400 mt-1" editable="true">
+                    判斷某個生活現象是不是「酸鹼中和」，必須同時檢驗以下關鍵條件：
+                  </p>
+                </div>
+              </div>
+
+              <!-- 三大檢驗準則牌卡 -->
+              <div class="grid grid-cols-1 gap-3.5 pt-2">
+                
+                <!-- 準則 1 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-sky-600/30 text-sky-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">1</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-sky-300" editable="true">反應物身分：必須「一酸 ＋ 一鹼」同時在場</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      中和反應必定要有<strong>酸性物質（提供 H⁺）</strong>與<strong>鹼性物質（提供 OH⁻ 或弱酸根如 HCO₃⁻ 接受質子）</strong>共同參與！<br>
+                      • <strong>(C) 硫酸（酸）＋ 碳酸氫鈉（鹼性鹽）</strong> ➔ 完美具備！<br>
+                      • (D) 糖是中性有機物，只有小蘇打受熱，根本沒有酸 ➔ 直接出局！
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 準則 2 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-brand-600/30 text-brand-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">2</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-brand-300" editable="true">微觀本質：質子轉移生成鹽與水</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      酸鹼中和的本質：H⁺ + OH⁻ ➔ H₂O 或 H⁺ + HCO₃⁻ ➔ H₂O + CO₂↑。<br>
+                      必定伴隨<strong>生成水與鹽類</strong>，且過程為放熱反應。
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 準則 3 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-amber-600/30 text-amber-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">3</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-amber-300" editable="true">嚴防三大常見煙霧彈</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      ❌ <strong>鈍氣防護：</strong>焊接通氬氣（A）純屬物理隔絕防氧化。<br>
+                      ❌ <strong>化合放熱：</strong>生石灰加水（B）是「生鹼」而非中和。<br>
+                      ❌ <strong>受熱分解：</strong>做膨糖（D）純靠加熱分解小蘇打，不是中和！
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 課堂引導提示 -->
+              <div class="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/60 text-xs md:text-sm text-slate-400 flex items-center justify-between">
+                <span>👉 請點選左側 <strong>(A)、(B)、(C)、(D)</strong> 進入個別選項的超大字號深度剖析！</span>
+                <span class="font-mono text-slate-500">快捷鍵：A / B / C / D / Esc</span>
+              </div>
+
+            </div>
+
+            <!-- 選項 A 專屬診斷 -->
+            <div id="view-opt-A" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">A</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">焊接金屬時可通入氬氣？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 非化學反應</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">鈍氣的物理防氧化保護作用</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-shield-halved"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-slate-200 leading-relaxed" editable="true">
+                  氬氣（Ar）是鈍氣，通入焊接處純屬「物理隔絕空氣防氧化」，根本沒有化學反應！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 氬氣化學性質極不活潑，高溫下也不與金屬反應。</p>
+                  <p>• 作用是形成保護罩，避免熔融金屬與空氣中的氧氣反應氧化。</p>
+                  <p>• 連酸鹼反應都不是，更談不上酸鹼中和，(A) 錯！</p>
+                </div>
+              </div>
+
+              <!-- 考場秒殺原則 -->
+              <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i> 1 秒秒殺原則
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  只要看到<strong>「氦、氖、氬、氪、氙、氡」等鈍氣</strong>，在化學反應題目裡直接打叉，因為它們平常根本不參加反應！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 B 專屬診斷 -->
+            <div id="view-opt-B" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">生石灰加水變成熟石灰？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">❌ 化合生成鹼</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">固體氧化物水合放熱反應</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-amber-200 leading-relaxed" editable="true">
+                  這是氧化鈣與水結合成鹼的「化合反應」，不是酸鹼中和！
+                </p>
+                <div class="p-3 my-2 rounded-xl bg-slate-950 font-mono-code text-center text-base md:text-lg text-slate-200">
+                  CaO (生石灰) + H₂O &rarr; <span class="text-sky-400 font-bold">Ca(OH)₂ (熟石灰)</span> + 熱量
+                </div>
+                <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                  生石灰是金屬氧化物，水不是酸，兩者化合產生鹼性的氫氧化鈣。這是「生成鹼的反應」，絕非酸鹼中和！
+                </p>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-brain"></i> 學生【常見】直覺盲點
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  學生常記得「酸鹼中和會劇烈放熱」，而生石灰加水也會沸騰劇烈放熱（甚至能煮熟雞蛋），學生就把「放熱」直覺聯想成「中和放熱」！請強調：<strong>很多化合反應都會放熱，不能只靠放熱判斷！</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 C 專屬診斷 (正解 - 全面移除 LaTeX 符號) -->
+            <div id="view-opt-C" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">C</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">碳酸氫鈉水溶液與硫酸反應產二氧化碳？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">酸 ＋ 鹼性鹽的典型質子轉移中和</p>
+                </div>
+              </div>
+
+              <!-- 正解核心推導 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-brand-950/20 border border-brand-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check"></i> 完美的酸鹼中和反應
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-brand-200 leading-relaxed" editable="true">
+                  硫酸（強酸）與碳酸氫鈉（弱鹼性鹽）反應，生成硫酸鈉（鹽）、水與二氧化碳！
+                </p>
+                <div class="p-3 my-2 rounded-xl bg-slate-950 font-mono-code text-center text-sm md:text-base text-slate-100">
+                  2NaHCO₃ (<span class="text-brand-400 font-bold">鹼性鹽</span>) + H₂SO₄ (<span class="text-red-400 font-bold">強酸</span>) &rarr; Na₂SO₄ (<span class="text-sky-400">鹽</span>) + 2H₂O (<span class="text-sky-400">水</span>) + 2CO₂&uarr;
+                </div>
+                <div class="pt-1 space-y-1.5 text-base text-slate-200">
+                  <p>• <strong>微觀本質：</strong>酸提供的 H⁺ 與碳酸氫根 HCO₃⁻ 結合生成 H₂CO₃，隨即分解為水與二氧化碳。</p>
+                  <p>• 這是標準的<strong>酸鹼質子轉移中和反應</strong>，故 <strong class="text-brand-400 font-bold underline decoration-brand-500 underline-offset-4">(C) 即為正確答案！</strong></p>
+                </div>
+              </div>
+
+              <!-- 生活考點延伸 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-fire-extinguisher"></i> 生活應用：泡沫/酸鹼滅火器
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  傳統的酸鹼滅火器就是利用將內膽的濃硫酸與外筒的碳酸氫鈉溶液混合，瞬間發生<strong>酸鹼中和</strong>產生龐大的二氧化碳高壓氣體噴出滅火！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 D 專屬診斷 (常見誘答陷阱) -->
+            <div id="view-opt-D" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">D</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">熱糖膏加小蘇打粉製作膨糖？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">⚠️ 【常見】迷思陷阱</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">純吸熱「分解反應」，無酸參與</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 關鍵錯誤：膨糖是「熱分解」，不是中和！
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-amber-200 leading-relaxed" editable="true">
+                  糖是中性有機物！小蘇打在熱糖膏中完全是「純受熱分解」，根本沒有酸參與！
+                </p>
+                <div class="p-3 my-2 rounded-xl bg-slate-950 font-mono-code text-center text-sm md:text-base text-slate-200">
+                  2NaHCO₃ (小蘇打) <span class="text-red-400 font-bold">&rarr; [受熱 &Delta;]</span> Na₂CO₃ + H₂O + <span class="text-sky-400 font-bold">CO₂&uarr;</span>
+                </div>
+                <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                  熱糖膏只充當「高溫熱源」，小蘇打受熱分解出二氧化碳氣泡將糖膏撐出孔洞。<strong>只有一種反應物（吸熱分解）</strong>，絕不是酸鹼中和，(D) 錯！
+                </p>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-skull-crossbones"></i> 學生【常見】直覺盲點（為什麼容易誤選？）
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  1. 學生知道小蘇打是鹼性，也看見它劇烈冒泡泡，就<strong>直覺腦補「有泡泡＝酸鹼中和」</strong>！<br>
+                  2. 忽略了<strong>「酸在哪裡？」</strong>——蔗糖水溶液是中性的，根本沒有酸！沒有酸怎麼可能有酸鹼中和？
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 底部快捷按鈕組 -->
+        <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">快速切換：</span>
+            <button onclick="selectOption('A')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">A</button>
+            <button onclick="selectOption('B')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">B</button>
+            <button onclick="selectOption('C')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-brand-400 font-mono-code font-bold">C (正解)</button>
+            <button onclick="selectOption('D')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-amber-400 font-mono-code font-bold">D (陷阱)</button>
+          </div>
+          <div class="text-xs text-slate-500 font-mono">
+            Focus: <span id="currentFocusIndicator" class="text-brand-400 font-bold">KEY-ANALYSIS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 底部版權 -->
+  <footer class="border-t border-slate-800 py-3 text-center text-xs text-slate-500 bg-slate-950">
+    <p>國中自然科互動解析系統 ｜ 零伺服器靜態架構 ｜ 支援 GitHub Pages 自動同步探針</p>
+  </footer>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    /**
+     * 狀態管理
+     */
+    let isEditMode = false;
+    let isSpoilerMasked = false;
+    let currentOption = null;
+
+    // 音效合成器 (Web Audio API 零依賴，純離線運作)
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          gain.gain.linearRampToValueAtTime(146.83, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // 音效失敗時靜默忽略
+      }
+    }
+
+    /**
+     * 選項點擊切換與聚焦邏輯
+     */
+    function selectOption(opt) {
+      currentOption = opt;
+      document.getElementById('currentFocusIndicator').textContent = `OPTION-${opt}`;
+
+      // 清除所有選項高亮樣式
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      // 隱藏所有視圖
+      document.getElementById('view-key-analysis').classList.add('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const targetBtn = document.getElementById(`btn-opt-${opt}`);
+      const stageBadge = document.getElementById('stageBadge');
+      const stageSubtitle = document.getElementById('stageSubtitle');
+
+      if (targetBtn) {
+        targetBtn.classList.add('option-active');
+      }
+
+      // 依選項設定右側內容與聯動沙盒
+      if (opt === 'A') {
+        document.getElementById('view-opt-A').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-slate-800 text-slate-300 border border-slate-700';
+        stageBadge.textContent = '選項 (A) 診斷';
+        stageSubtitle.textContent = '❌ 非化學反應：鈍氣物理隔絕空氣防氧化';
+        testReaction('weld');
+        playSound('wrong');
+      } else if (opt === 'B') {
+        document.getElementById('view-opt-B').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        stageBadge.textContent = '選項 (B) 診斷';
+        stageSubtitle.textContent = '❌ 化合生成鹼：生石灰加水化合成熟石灰';
+        testReaction('lime');
+        playSound('wrong');
+      } else if (opt === 'C') {
+        document.getElementById('view-opt-C').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+        stageBadge.textContent = '選項 (C) 診斷';
+        stageSubtitle.textContent = '✅ 秒殺正解：酸（硫酸）＋ 鹼性鹽（碳酸氫鈉）質子轉移中和';
+        testReaction('neutral');
+        playSound('correct');
+      } else if (opt === 'D') {
+        document.getElementById('view-opt-D').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        stageBadge.textContent = '選項 (D) 診斷';
+        stageSubtitle.textContent = '⚠️ 【常見】迷思陷阱：膨糖是小蘇打「熱分解」，無酸參與！';
+        testReaction('sugar');
+        playSound('wrong');
+      }
+    }
+
+    /**
+     * 重設回關鍵解析總覽 (預設載入 A 場景，確保 A-B-C-D 順序一致)
+     */
+    function showKeyAnalysis() {
+      currentOption = null;
+      document.getElementById('currentFocusIndicator').textContent = 'KEY-ANALYSIS';
+      
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      document.getElementById('view-key-analysis').classList.remove('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const stageBadge = document.getElementById('stageBadge');
+      stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+      stageBadge.textContent = '關鍵解析';
+      document.getElementById('stageSubtitle').textContent = '點擊左側選項查看「大字號深度診斷與迷思拆解」';
+      testReaction('weld');
+      playSound('click');
+    }
+
+    /**
+     * 反應沙盒切換邏輯 (嚴格依照 A -> B -> C -> D 順序操作與高亮)
+     */
+    function testReaction(type) {
+      const weldBtn = document.getElementById('simWeldBtn');
+      const limeBtn = document.getElementById('simLimeBtn');
+      const neutralBtn = document.getElementById('simNeutralBtn');
+      const sugarBtn = document.getElementById('simSugarBtn');
+
+      [weldBtn, limeBtn, neutralBtn, sugarBtn].forEach(b => {
+        b.className = 'px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all';
+      });
+
+      const sWeld = document.getElementById('sceneWeld');
+      const sLime = document.getElementById('sceneLime');
+      const sNeutral = document.getElementById('sceneNeutral');
+      const sSugar = document.getElementById('sceneSugar');
+
+      [sWeld, sLime, sNeutral, sSugar].forEach(el => el.classList.add('hidden'));
+
+      const resultBox = document.getElementById('simResultBox');
+      const resultText = document.getElementById('simResultText');
+      const descText = document.getElementById('simDescText');
+
+      if (type === 'weld') {
+        weldBtn.className = 'px-2 py-0.5 rounded font-medium bg-slate-700 text-white transition-all';
+        sWeld.classList.remove('hidden');
+        resultBox.setAttribute('fill', '#1e293b');
+        resultText.setAttribute('fill', '#cbd5e1');
+        resultText.textContent = '❌ 氬氣為惰性鈍氣，通入焊接處為物理阻隔空氣防氧化，無化學反應！';
+        descText.textContent = '💡 鈍氣極不易起反應，焊接保護是物理隔絕，完全不是酸鹼中和！';
+      } else if (type === 'lime') {
+        limeBtn.className = 'px-2 py-0.5 rounded font-medium bg-sky-600 text-white transition-all';
+        sLime.classList.remove('hidden');
+        resultBox.setAttribute('fill', '#0c4a6e');
+        resultText.setAttribute('fill', '#7dd3fc');
+        resultText.textContent = '❌ 生石灰加水：CaO + H₂O ➔ Ca(OH)₂，為化合生成鹼，非酸鹼中和！';
+        descText.textContent = '💡 氧化鈣加水化合成熟石灰並放熱，產物是鹼，反應物並非酸與鹼！';
+      } else if (type === 'neutral') {
+        neutralBtn.className = 'px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all';
+        sNeutral.classList.remove('hidden');
+        resultBox.setAttribute('fill', '#064e3b');
+        resultText.setAttribute('fill', '#6ee7b7');
+        resultText.textContent = '✅ 正解！酸（硫酸）＋ 鹼性鹽（碳酸氫鈉）➔ 質子轉移酸鹼中和！';
+        descText.textContent = '💡 硫酸 (酸) + 碳酸氫鈉 (鹼性) ➔ 硫酸鈉 (鹽) + 水 + 二氧化碳！標準酸鹼中和！';
+      } else if (type === 'sugar') {
+        sugarBtn.className = 'px-2 py-0.5 rounded font-medium bg-amber-600 text-white transition-all';
+        sSugar.classList.remove('hidden');
+        resultBox.setAttribute('fill', '#451a03');
+        resultText.setAttribute('fill', '#fde68a');
+        resultText.textContent = '⚠️ 膨糖是純吸熱「熱分解」：2NaHCO₃ ➔ Na₂CO₃ + H₂O + CO₂↑，非中和！';
+        descText.textContent = '💡 糖膏為中性有機物，僅提供熱量；小蘇打受熱分解出 CO₂，無酸參與！';
+      }
+    }
+
+    /**
+     * 防劇透遮蔽切換
+     */
+    function toggleSpoilerMask() {
+      isSpoilerMasked = !isSpoilerMasked;
+      const maskBtn = document.getElementById('maskToggleBtn');
+      const maskIcon = document.getElementById('maskIcon');
+      const maskText = document.getElementById('maskText');
+
+      if (isSpoilerMasked) {
+        maskBtn.classList.add('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye text-amber-400';
+        maskText.textContent = '已遮蔽';
+        showKeyAnalysis();
+      } else {
+        maskBtn.classList.remove('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye-slash text-sky-400';
+        maskText.textContent = '防劇透';
+      }
+    }
+
+    /**
+     * 編輯模式切換 (contenteditable)
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('editToggleBtn');
+      const btnText = document.getElementById('editBtnText');
+      const editables = document.querySelectorAll('[editable="true"]');
+
+      if (isEditMode) {
+        btn.classList.add('bg-amber-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '完成編輯';
+        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+      } else {
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '編輯內容';
+        editables.forEach(el => el.removeAttribute('contenteditable'));
+      }
+    }
+
+    /**
+     * 方案 B：打包匯出全新單檔 HTML (安全字串拼接，杜絕無反應)
+     */
+    function exportUpdatedHTML(filename = 'q09.html') {
+      if (isEditMode) toggleEditMode();
+      
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    /**
+     * 黑板投影 (Dark) / 講義白底 (Light) 切換
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+      }
+    }
+
+    /**
+     * 鍵盤快捷鍵監聽
+     */
+    window.addEventListener('keydown', (e) => {
+      if (isEditMode && document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') {
+        return;
+      }
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        showKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEditMode();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 6 題 (Q06) 解析・硫酸特性、脫水性與安全稀釋 - 國中自然科單元測驗</title>
+  <!--
+    功能：國中理化【硫酸物理化學特性、脫水炭化與加水稀釋安全】單題互動教學看板 (Q06)
+    代碼產生日期與時間：2026-12-04 15:19
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    [contenteditable="true"] {
+      outline: 2px dashed #38bdf8 !important;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(56, 189, 248, 0.08) !important;
+      cursor: text;
+    }
+    .option-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.15) !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transform: translateX(6px);
+    }
+    .steam-float {
+      animation: steamAnim 2s infinite ease-out;
+    }
+    @keyframes steamAnim {
+      0% { opacity: 0.8; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-24px) scale(1.6); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- 頂部功能導航列 -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50 px-5 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- 左側題號與單元資訊 -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-all shadow-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>返回入口網</span>
+        </a>
+        <div class="h-5 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-black font-mono-code tracking-wider uppercase">Q06</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">國中理化・常見的酸與鹼</span>
+          <h1 class="text-sm md:text-base font-bold text-white hidden sm:inline" editable="true">第 6 題：硫酸特性、脫水性與安全稀釋</h1>
+        </div>
+      </div>
+
+      <!-- 右側工具區 -->
+      <div class="flex items-center gap-2">
+        <!-- 編輯模式切換 -->
+        <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-amber-400 font-medium transition-colors">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span id="editBtnText">編輯內容</span>
+        </button>
+
+        <!-- 一鍵儲存匯出全新 HTML -->
+        <button onclick="exportUpdatedHTML('q06.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+          <i class="fa-solid fa-download"></i>
+          <span>匯出 q06.html</span>
+        </button>
+
+        <!-- 防劇透遮蔽開關 -->
+        <button id="maskToggleBtn" onclick="toggleSpoilerMask()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="防劇透：遮蔽選項與正解">
+          <i id="maskIcon" class="fa-solid fa-eye-slash text-sky-400"></i>
+          <span id="maskText" class="hidden md:inline">防劇透</span>
+        </button>
+
+        <!-- 黑板投影/講義白底切換 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="切換黑板/白底模式">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主教學區：左側原題與檢驗沙盒，右側大字號選項聚焦 -->
+  <main class="max-w-7xl w-full mx-auto p-4 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側欄位：題目本文與實驗視覺沙盒 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 試題卡片 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Question Content</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs bg-red-950 text-red-300 border border-red-500/40 px-2 py-0.5 rounded font-bold">選錯誤者</span>
+            <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(B)</span>
+          </div>
+        </div>
+
+        <!-- 題幹文字 -->
+        <div class="space-y-3">
+          <p class="text-xl md:text-2xl font-black leading-relaxed text-slate-100" editable="true">
+            6. 有關硫酸特性與用途的敘述，下列何者<span class="underline underline-offset-8 decoration-red-500 decoration-4 text-red-300">錯誤</span>？
+          </p>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-amber-500/30 text-xs text-amber-300 flex items-center gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+            <span>審題陷阱：題目要求挑選「敘述錯誤」的選項！</span>
+          </div>
+        </div>
+
+        <!-- 四大選項按鈕組 -->
+        <div class="mt-5 space-y-2.5" id="optionsContainer">
+          
+          <!-- 選項 A -->
+          <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">A</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (A) 稀釋時應緩慢將濃硫酸加入大量水中
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[A]</span>
+          </button>
+
+          <!-- 選項 B (錯誤敘述，本題正解) -->
+          <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">B</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (B) 為淡黃色的含硫化合物
+              </div>
+            </div>
+            <span class="text-xs font-mono text-brand-400 px-1.5 py-0.5 rounded border border-brand-500/40 hidden sm:inline">[正解]</span>
+          </button>
+
+          <!-- 選項 C -->
+          <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">C</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (C) 濃硫酸滴入麵粉中，會使麵粉變成黑色
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[C]</span>
+          </button>
+
+          <!-- 選項 D -->
+          <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">D</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (D) 在水中可解離，屬於電解質
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[D]</span>
+          </button>
+
+        </div>
+
+        <!-- 快速重設回關鍵解析按鈕 -->
+        <button onclick="showKeyAnalysis()" class="mt-4 w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-xs text-sky-400 font-medium flex items-center justify-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-compass"></i>
+          <span>回到「關鍵解析」核心總覽 [Esc]</span>
+        </button>
+      </section>
+
+      <!-- 微觀實驗視覺模擬器：硫酸三大特性實境沙盒 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-flask-vial text-brand-400"></i>
+            <span class="text-xs font-bold text-slate-300">硫酸特性多場景實驗沙盒</span>
+          </div>
+          <!-- 模擬器檢視切換鈕 -->
+          <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="simDiluteBtn" onclick="switchSimScene('dilute')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              ⚠️ 酸入水
+            </button>
+            <button id="simColorBtn" onclick="switchSimScene('color')" class="px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all">
+              🧪 無色外觀
+            </button>
+            <button id="simCharBtn" onclick="switchSimScene('char')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              🍞 脫水炭化
+            </button>
+          </div>
+        </div>
+
+        <!-- 畫布容器 -->
+        <div class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center">
+          
+          <svg id="sulfuricSvg" class="w-full h-full" viewBox="0 0 400 220">
+
+            <!-- ================= 場景一：安全稀釋 (酸入水) ================= -->
+            <g id="sceneDilute" class="hidden">
+              <!-- 大燒杯裝大量水 -->
+              <path d="M 120 70 L 120 180 Q 120 190 130 190 L 270 190 Q 280 190 280 180 L 280 70" fill="none" stroke="#64748b" stroke-width="2.5"/>
+              <path d="M 122 110 L 278 110 L 278 188 L 122 188 Z" fill="rgba(14, 165, 233, 0.25)"/>
+              <text x="200" y="155" fill="#38bdf8" font-size="13" font-weight="bold" text-anchor="middle">大量水 (散熱佳)</text>
+
+              <!-- 玻璃棒導流 -->
+              <line x1="160" y1="20" x2="195" y2="175" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- 傾倒濃硫酸小燒杯 -->
+              <g transform="translate(130, 25) rotate(-35)">
+                <rect x="0" y="0" width="30" height="45" rx="3" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                <rect x="2" y="15" width="26" height="28" fill="rgba(245, 158, 11, 0.3)"/>
+              </g>
+              <!-- 濃硫酸沿玻璃棒緩慢流入水底 (密度大 1.84) -->
+              <path d="M 148 45 Q 165 70 178 110 T 195 180" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3,3"/>
+              
+              <!-- 溫度計顯示放熱 -->
+              <rect x="245" y="50" width="6" height="120" rx="3" fill="#334155"/>
+              <rect x="246" y="90" width="4" height="80" fill="#ef4444"/>
+              <circle cx="248" cy="170" r="6" fill="#ef4444"/>
+              <text x="248" y="42" fill="#ef4444" font-size="9" font-weight="bold" text-anchor="middle">溫度上升</text>
+            </g>
+
+            <!-- ================= 場景二：外觀辨析 (純硫酸 vs 硫磺固體) ================= -->
+            <g id="sceneColor">
+              <!-- 左：純硫酸試劑瓶 -->
+              <g transform="translate(50, 25)">
+                <rect x="25" y="15" width="20" height="18" fill="#475569"/>
+                <path d="M 20 33 L 10 55 L 10 155 Q 10 162 17 162 L 73 162 Q 80 162 80 155 L 80 55 L 70 33 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+                <!-- 瓶內液體：無色微稠油狀 -->
+                <path d="M 12 75 L 78 75 L 78 160 L 12 160 Z" fill="rgba(241, 245, 249, 0.18)"/>
+                <!-- 標籤 -->
+                <rect x="18" y="90" width="54" height="42" rx="3" fill="#1e293b" stroke="#38bdf8"/>
+                <text x="45" y="105" fill="#38bdf8" font-size="9" font-weight="black" text-anchor="middle">H₂SO₄</text>
+                <text x="45" y="117" fill="#f8fafc" font-size="8" font-weight="bold" text-anchor="middle">純硫酸</text>
+                <text x="45" y="127" fill="#4ade80" font-size="7.5" font-weight="bold" text-anchor="middle">無色透明液體</text>
+                <text x="45" y="178" fill="#4ade80" font-size="11" font-weight="bold" text-anchor="middle">✔ 純品為「無色」</text>
+              </g>
+
+              <!-- 右：硫磺固體對比 -->
+              <g transform="translate(230, 25)">
+                <!-- 培養皿 -->
+                <ellipse cx="60" cy="140" rx="55" ry="16" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                <!-- 硫磺粉末 (黃色) -->
+                <polygon points="35,138 50,118 65,115 80,125 90,138 75,145 45,144" fill="#eab308"/>
+                <text x="60" y="105" fill="#facc15" font-size="12" font-weight="bold" text-anchor="middle">硫磺 (S 元素)</text>
+                <text x="60" y="178" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">❌ 黃色的是「硫磺單質」</text>
+              </g>
+            </g>
+
+            <!-- ================= 場景三：脫水性炭化 (麵粉滴入濃硫酸) ================= -->
+            <g id="sceneChar" class="hidden">
+              <!-- 錶玻璃裝白色麵粉 -->
+              <path d="M 100 150 Q 200 185 300 150" fill="none" stroke="#64748b" stroke-width="3"/>
+              <!-- 原本白色麵粉堆 -->
+              <ellipse cx="200" cy="155" rx="70" ry="18" fill="#f8fafc" opacity="0.9"/>
+              <text x="125" y="145" fill="#94a3b8" font-size="10">白色澱粉</text>
+
+              <!-- 滴管滴下濃硫酸 -->
+              <rect x="198" y="20" width="4" height="40" fill="#cbd5e1"/>
+              <circle cx="200" cy="75" r="3.5" fill="#f59e0b"/>
+              <circle cx="200" cy="100" r="3.5" fill="#f59e0b"/>
+              <text x="240" y="55" fill="#f59e0b" font-size="10" font-weight="bold">滴入濃 H₂SO₄</text>
+
+              <!-- 中央劇烈炭化變黑區塊與水蒸氣 -->
+              <ellipse cx="200" cy="155" rx="35" ry="12" fill="#09090b" stroke="#ef4444" stroke-width="1.5"/>
+              <text x="200" y="160" fill="#f87171" font-size="11" font-weight="black" text-anchor="middle">炭化變黑 (碳元素 C)</text>
+
+              <!-- 冒出水蒸氣白煙 -->
+              <g class="steam-float">
+                <path d="M 185 135 Q 180 120 185 105" stroke="#94a3b8" stroke-width="2" fill="none"/>
+                <path d="M 200 132 Q 205 115 198 98" stroke="#94a3b8" stroke-width="2" fill="none"/>
+                <path d="M 215 135 Q 220 120 215 105" stroke="#94a3b8" stroke-width="2" fill="none"/>
+              </g>
+              <text x="200" y="90" fill="#38bdf8" font-size="9" text-anchor="middle">脫出水份 (放熱冒煙)</text>
+            </g>
+
+            <!-- 底部警示判定橫幅 -->
+            <rect x="45" y="198" width="310" height="18" rx="4" id="simResultBox" fill="#450a0a"/>
+            <text x="200" y="211" id="simResultText" fill="#fca5a5" font-size="10.5" font-weight="bold" text-anchor="middle">
+              ❌ 致命常犯盲點：純硫酸是「無色液體」，不是淡黃色！
+            </text>
+          </svg>
+
+        </div>
+
+        <!-- 模擬器解說條 -->
+        <div class="mt-2 text-xs text-slate-400 flex items-center justify-between px-1">
+          <span id="simDescText">💡 點選上方按鈕切換實驗場景，直觀掌握硫酸的外觀、稀釋與脫水特性！</span>
+          <span class="text-amber-400 font-mono text-[11px]">口訣：酸入水，沿杯壁</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右側欄位：大字號單一選項深度診斷 / 關鍵解析主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative min-h-[580px] flex flex-col justify-between">
+        
+        <!-- 頂部標籤狀態 -->
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
+            <div class="flex items-center gap-3">
+              <span id="stageBadge" class="px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30">
+                關鍵解析
+              </span>
+              <span id="stageSubtitle" class="text-xs text-slate-400 font-medium">
+                點擊左側選項查看「大字號深度診斷與迷思拆解」
+              </span>
+            </div>
+            <button onclick="showKeyAnalysis()" class="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> 重設視圖
+            </button>
+          </div>
+
+          <!-- 動態置換內容舞台容器 -->
+          <div id="stageContent" class="space-y-6">
+            
+            <!-- 預設顯示：關鍵解析 -->
+            <div id="view-key-analysis" class="space-y-6">
+              
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl shrink-0">
+                  <i class="fa-solid fa-flask"></i>
+                </div>
+                <div>
+                  <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight" editable="true">
+                    化學工業之母「硫酸」四大核心考點
+                  </h2>
+                  <p class="text-base text-slate-400 mt-1" editable="true">
+                    國中會考與段考最常考的硫酸四大特性，考前 30 秒快速複習：
+                  </p>
+                </div>
+              </div>
+
+              <!-- 四大特性快篩牌卡 -->
+              <div class="grid grid-cols-1 gap-3.5 pt-2">
+                
+                <!-- 考點 1：外觀 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-red-600/30 text-red-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">1</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-red-300" editable="true">物理外觀：無色、微黏稠油狀液體（沸點高、密度大）</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      純硫酸是 <strong class="text-white underline decoration-red-500 underline-offset-4">無色透明的液體</strong>，密度約 $1.84\,	ext{g/cm}^3$。黃色的是硫磺（S 固體單質），切勿張冠李戴！
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 考點 2：稀釋安全 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-sky-600/30 text-sky-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">2</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-sky-300" editable="true">稀釋鐵律：濃硫酸緩慢加入大量水中（酸入水）</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      硫酸溶於水<strong>劇烈放熱</strong>且密度比水大。若將水倒入酸，水浮在表面瞬間沸騰引發<strong>酸液噴濺</strong>；因此必須「酸入水，攪拌之」。
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 考點 3：脫水性 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-amber-600/30 text-amber-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">3</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-amber-300" editable="true">強烈脫水性：奪取有機物氫氧元素使之「炭化變黑」</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      濃硫酸能按水分子比例（$	ext{H}:	ext{O}=2:1$）奪取碳水化合物（蔗糖、麵粉、棉布、皮膚）中的氫氧，殘留<strong>黑色碳元素</strong>。
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 考點 4：電解質 -->
+                <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3">
+                  <div class="w-7 h-7 rounded-lg bg-brand-600/30 text-brand-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">4</div>
+                  <div>
+                    <h3 class="text-base md:text-lg font-bold text-brand-300" editable="true">化學本質：強酸、強電解質（水溶液導電）</h3>
+                    <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
+                      溶於水解離出 $	ext{H}^+$ 與 $	ext{SO}_4^{2-}$ 離子，水溶液導電性極佳。
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 課堂引導提示 -->
+              <div class="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/60 text-xs md:text-sm text-slate-400 flex items-center justify-between">
+                <span>👉 請點選左側 <strong>(A)、(B)、(C)、(D)</strong> 進入個別選項的超大字號深度剖析！</span>
+                <span class="font-mono text-slate-500">快捷鍵：A / B / C / D / Esc</span>
+              </div>
+
+            </div>
+
+            <!-- 選項 A 專屬診斷 -->
+            <div id="view-opt-A" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">A</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">稀釋時應緩慢將濃硫酸加入大量水中？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/40">✔️ 正確操作（非本題答案）</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">實驗室最高安全防護守則</p>
+                </div>
+              </div>
+
+              <!-- 核心科學論證 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-shield-halved"></i> 為什麼一定要「酸入水」？
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-slate-200 leading-relaxed" editable="true">
+                  完全正確！這是國中實驗室最關鍵的化學安全操作規範。
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• <strong>放熱量極大：</strong>濃硫酸溶於水會釋放龐大熱量。</p>
+                  <p>• <strong>密度差異：</strong>濃硫酸密度（$1.84\,	ext{g/cm}^3$）遠大於水（$1.0\,	ext{g/cm}^3$）。</p>
+                  <p>• <strong>酸入水優點：</strong>濃硫酸慢慢沿杯壁或玻璃棒倒入，會直接沉入水底，被周圍大量的水均勻吸收熱量並散熱，安全無虞。</p>
+                  <p>• (A) 敘述完全正確，本題要選錯誤者，故<strong>不能選 (A)</strong>！</p>
+                </div>
+              </div>
+
+              <!-- 致命反例拆解 -->
+              <div class="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 嚴重警告：絕對不可「水入酸」！
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  若把水倒入濃硫酸中，水密度小會浮在酸液表面，放出的高熱會讓表面的水<strong>瞬間沸騰汽化</strong>，帶著強酸液滴四處噴濺，造成嚴重灼傷！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 B 專屬診斷 (正解：錯誤敘述) -->
+            <div id="view-opt-B" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">硫酸為淡黃色的含硫化合物？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解（敘述錯誤）</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">化學外觀常識與顏色混淆拆解</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-brand-950/20 border border-brand-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-xmark text-red-400"></i> 致命錯誤：純硫酸是「無色」液體！
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-brand-200 leading-relaxed" editable="true">
+                  硫酸雖然含有硫元素，但純硫酸本體是「無色透明」的微黏稠液體，絕非淡黃色！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 國中課本明訂：純硫酸為<strong>無色、油狀、高沸點的液體</strong>。</p>
+                  <p>• (B) 聲稱硫酸為淡黃色，完全與事實相悖！</p>
+                  <p>• 本題問何者錯誤，故 <span class="text-brand-400 font-bold underline decoration-brand-500 underline-offset-4">(B) 即為本題標準正解！</span></p>
+                </div>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-brain"></i> 為什麼高達 30% 學生會被騙？
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  1. <strong>字面聯想盲點：</strong>學生看到名字有「硫」，腦袋立刻聯想到火山噴氣孔的「硫磺（黃色粉末）」，直覺以為硫酸也是黃色！<br>
+                  2. <strong>工業雜質誤導：</strong>部分工業級粗製硫酸因含微量鐵或有機雜質呈微黃色，但<strong>科學與中學教材上一律以純硫酸（無色）為準！</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 C 專屬診斷 -->
+            <div id="view-opt-C" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">C</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">濃硫酸滴入麵粉中，會使麵粉變黑色？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/40">✔️ 正確現象（非本題答案）</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">濃硫酸的強烈脫水炭化反應</p>
+                </div>
+              </div>
+
+              <!-- 核心科學論證 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-fire-flame-curved"></i> 脫水炭化機制分析
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-slate-200 leading-relaxed" editable="true">
+                  完全正確！濃硫酸具備極強的「脫水性」，會硬生生奪走碳水化合物中的水份！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 麵粉主成分是<strong>澱粉（屬於碳水化合物）</strong>，含有碳、氫、氧三種元素。</p>
+                  <p>• 濃硫酸會將麵粉分子中的氫與氧以 $2:1$ 的比例硬搶走（形成水分子並與硫酸結合放熱），最後只剩下<strong>黑色的單質「碳 (C)」</strong>！</p>
+                  <p>• (C) 敘述完全正確，故非所求答案。</p>
+                </div>
+              </div>
+
+              <!-- 考點延伸 -->
+              <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-cube"></i> 其他常考脫水題材
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  課本與考卷常考的同類題型：滴在<strong>蔗糖</strong>（發泡膨脹黑炭柱）、滴在<strong>濾紙/棉布</strong>（穿孔燒焦黑）、滴在<strong>竹筷/木棍</strong>（字跡焦黑），本質通通都是<strong>「脫水炭化」</strong>！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 D 專屬診斷 -->
+            <div id="view-opt-D" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">D</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">在水中可解離，屬於電解質？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/40">✔️ 正確敘述（非本題答案）</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">酸的微觀解離與電解質定義</p>
+                </div>
+              </div>
+
+              <!-- 核心科學論證 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i> 解離方程式驗證
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-slate-200 leading-relaxed" editable="true">
+                  完全正確！硫酸（H₂SO₄）是標準的強酸，屬於強電解質！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p>• 硫酸溶於水完全解離：<code class="text-sky-300 font-mono-code">H₂SO₄ &rarr; 2H⁺ + SO₄²⁻</code></p>
+                  <p>• 水中充滿可自由游動的氫離子與硫酸根離子，導電性極強。</p>
+                  <p>• (D) 敘述正確，非所求答案。</p>
+                </div>
+              </div>
+
+              <!-- 盲點補充 -->
+              <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-graduation-cap"></i> 老師隨堂補充
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  提醒學生：純的 100% 液態濃硫酸幾乎沒有自由移動離子，導電性反而很弱；但只要<strong>「溶於水形成水溶液」</strong>，就能完全解離導電，因此絕對是「電解質」！
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 底部快捷按鈕組 -->
+        <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">快速切換：</span>
+            <button onclick="selectOption('A')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">A</button>
+            <button onclick="selectOption('B')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-brand-400 font-mono-code font-bold">B (正解)</button>
+            <button onclick="selectOption('C')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">C</button>
+            <button onclick="selectOption('D')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">D</button>
+          </div>
+          <div class="text-xs text-slate-500 font-mono">
+            Focus: <span id="currentFocusIndicator" class="text-brand-400 font-bold">KEY-ANALYSIS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 底部版權 -->
+  <footer class="border-t border-slate-800 py-3 text-center text-xs text-slate-500 bg-slate-950">
+    <p>國中自然科互動解析系統 ｜ 零伺服器靜態架構 ｜ 支援 GitHub Pages 自動同步探針</p>
+  </footer>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    /**
+     * 狀態管理
+     */
+    let isEditMode = false;
+    let isSpoilerMasked = false;
+    let currentOption = null;
+
+    // 音效合成器 (Web Audio API 零依賴，純離線運作)
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          gain.gain.linearRampToValueAtTime(146.83, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // 音效失敗時靜默忽略
+      }
+    }
+
+    /**
+     * 選項點擊切換與聚焦邏輯
+     */
+    function selectOption(opt) {
+      currentOption = opt;
+      document.getElementById('currentFocusIndicator').textContent = `OPTION-${opt}`;
+
+      // 清除所有選項高亮樣式
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      // 隱藏所有視圖
+      document.getElementById('view-key-analysis').classList.add('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const targetBtn = document.getElementById(`btn-opt-${opt}`);
+      const stageBadge = document.getElementById('stageBadge');
+      const stageSubtitle = document.getElementById('stageSubtitle');
+
+      if (targetBtn) {
+        targetBtn.classList.add('option-active');
+      }
+
+      // 依選項設定右側內容與聯動沙盒
+      if (opt === 'A') {
+        document.getElementById('view-opt-A').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30';
+        stageBadge.textContent = '選項 (A) 診斷';
+        stageSubtitle.textContent = '✔️ 正確稀釋法：酸入水均勻散熱';
+        switchSimScene('dilute');
+        playSound('click');
+      } else if (opt === 'B') {
+        document.getElementById('view-opt-B').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+        stageBadge.textContent = '選項 (B) 診斷';
+        stageSubtitle.textContent = '✅ 秒殺正解（此選項敘述為錯誤！）';
+        switchSimScene('color');
+        playSound('correct');
+      } else if (opt === 'C') {
+        document.getElementById('view-opt-C').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30';
+        stageBadge.textContent = '選項 (C) 診斷';
+        stageSubtitle.textContent = '✔️ 正確現象：脫水搶走水分使麵粉炭化';
+        switchSimScene('char');
+        playSound('click');
+      } else if (opt === 'D') {
+        document.getElementById('view-opt-D').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30';
+        stageBadge.textContent = '選項 (D) 診斷';
+        stageSubtitle.textContent = '✔️ 正確本質：溶於水完全解離導電';
+        playSound('click');
+      }
+    }
+
+    /**
+     * 重設回關鍵解析總覽
+     */
+    function showKeyAnalysis() {
+      currentOption = null;
+      document.getElementById('currentFocusIndicator').textContent = 'KEY-ANALYSIS';
+      
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      document.getElementById('view-key-analysis').classList.remove('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const stageBadge = document.getElementById('stageBadge');
+      stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+      stageBadge.textContent = '關鍵解析';
+      document.getElementById('stageSubtitle').textContent = '點擊左側選項查看「大字號深度診斷與迷思拆解」';
+      switchSimScene('color');
+      playSound('click');
+    }
+
+    /**
+     * 沙盒場景切換邏輯
+     */
+    function switchSimScene(scene) {
+      const diluteBtn = document.getElementById('simDiluteBtn');
+      const colorBtn = document.getElementById('simColorBtn');
+      const charBtn = document.getElementById('simCharBtn');
+      const resultBox = document.getElementById('simResultBox');
+      const resultText = document.getElementById('simResultText');
+      const descText = document.getElementById('simDescText');
+
+      [diluteBtn, colorBtn, charBtn].forEach(b => {
+        b.className = 'px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all';
+      });
+
+      const sDilute = document.getElementById('sceneDilute');
+      const sColor = document.getElementById('sceneColor');
+      const sChar = document.getElementById('sceneChar');
+
+      [sDilute, sColor, sChar].forEach(el => el.classList.add('hidden'));
+
+      if (scene === 'dilute') {
+        diluteBtn.className = 'px-2 py-0.5 rounded font-medium bg-sky-600 text-white transition-all';
+        sDilute.classList.remove('hidden');
+        resultBox.setAttribute('fill', '#075985');
+        resultText.setAttribute('fill', '#bae6fd');
+        resultText.textContent = '✔️ 濃硫酸沿玻棒緩緩倒入大量水中，密度大沉底均勻散熱！';
+        descText.textContent = '💡 嚴禁水倒入酸！放熱劇烈會使表層水沸騰引起酸液噴濺！';
+      } else if (scene === 'color') {
+        colorBtn.className = 'px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all';
+        sColor.classList.remove('hidden');
+        resultBox.setAttribute('fill', '#450a0a');
+        resultText.setAttribute('fill', '#fca5a5');
+        resultText.textContent = '❌ 致命常犯盲點：純硫酸是「無色液體」，不是淡黃色！';
+        descText.textContent = '💡 黃色的是「硫磺 (S 固體單質)」，硫酸分子純品為無色透明油狀！';
+      } else if (scene === 'char') {
+        charBtn.className = 'px-2 py-0.5 rounded font-medium bg-amber-600 text-white transition-all';
+        sChar.classList.remove('hidden');
+        resultBox.setAttribute('fill', '#78350f');
+        resultText.setAttribute('fill', '#fde68a');
+        resultText.textContent = '✔️ 濃硫酸強烈脫水性：奪走澱粉中 H、O 元素，殘留黑色「碳 (C)」！';
+        descText.textContent = '💡 脫水性屬於化學變化，會使有機物焦黑炭化並劇烈放熱冒白煙！';
+      }
+    }
+
+    /**
+     * 防劇透遮蔽切換
+     */
+    function toggleSpoilerMask() {
+      isSpoilerMasked = !isSpoilerMasked;
+      const maskBtn = document.getElementById('maskToggleBtn');
+      const maskIcon = document.getElementById('maskIcon');
+      const maskText = document.getElementById('maskText');
+
+      if (isSpoilerMasked) {
+        maskBtn.classList.add('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye text-amber-400';
+        maskText.textContent = '已遮蔽';
+        showKeyAnalysis();
+      } else {
+        maskBtn.classList.remove('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye-slash text-sky-400';
+        maskText.textContent = '防劇透';
+      }
+    }
+
+    /**
+     * 編輯模式切換 (contenteditable)
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('editToggleBtn');
+      const btnText = document.getElementById('editBtnText');
+      const editables = document.querySelectorAll('[editable="true"]');
+
+      if (isEditMode) {
+        btn.classList.add('bg-amber-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '完成編輯';
+        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+      } else {
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '編輯內容';
+        editables.forEach(el => el.removeAttribute('contenteditable'));
+      }
+    }
+
+    /**
+     * 方案 B：打包匯出全新單檔 HTML
+     */
+    function exportUpdatedHTML(filename = 'q06.html') {
+      if (isEditMode) toggleEditMode();
+      
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    /**
+     * 黑板投影 (Dark) / 講義白底 (Light) 切換
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+      }
+    }
+
+    /**
+     * 鍵盤快捷鍵監聽
+     */
+    window.addEventListener('keydown', (e) => {
+      if (isEditMode && document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') {
+        return;
+      }
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        showKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEditMode();
+      }
+    });
+  </script>
+</body>
+</html>

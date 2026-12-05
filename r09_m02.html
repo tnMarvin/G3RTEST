@@ -1,0 +1,483 @@
+<!-- 功能：國中理化第 9 回精熟第 2 題互動教學看板（25℃ 酸性水溶液 pH 值與離子濃度關係） | 產生時間：2026-12-05 14:02 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第2題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 2 題：25℃ 酸性溶液的 pH 與離子濃度</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed mb-1" id="questionText" contenteditable="false">
+          2. 在 25℃ 下，玫芸配製一杯酸性水溶液，則關於此溶液的敘述，下列何者正確？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">A</span>
+            <span class="text-lg md:text-xl font-semibold">(A) pH＞7，[H⁺]＞[OH⁻]</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">(B) pH＞7，[H⁺]＜[OH⁻]</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">C</span>
+            <span class="text-lg md:text-xl font-bold">(C) pH＜7，[H⁺]＞[OH⁻]</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
+            <span class="text-lg md:text-xl font-semibold">(D) pH＜7，[H⁺]＜[OH⁻]</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>📊</span> 25℃ pH 數線與離子濃度翹翹板
+          </span>
+          <div class="flex gap-1.5">
+            <button onclick="setPhMode('acid')" id="modeAcid" class="text-xs px-2.5 py-1 rounded bg-rose-600 text-white font-bold">酸性 (pH&lt;7)</button>
+            <button onclick="setPhMode('neutral')" id="modeNeutral" class="text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">中性 (pH=7)</button>
+            <button onclick="setPhMode('base')" id="modeBase" class="text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">鹼性 (pH&gt;7)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-48 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 420 180" class="w-full h-full">
+            <!-- pH 0~14 色帶 -->
+            <defs>
+              <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#EF4444"/>
+                <stop offset="50%" stop-color="#22C55E"/>
+                <stop offset="100%" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+            <rect x="30" y="26" width="360" height="14" rx="7" fill="url(#phGrad)"/>
+            <text x="30" y="18" font-size="11" fill="#F87171" font-weight="bold">pH 0 (強酸)</text>
+            <text x="210" y="18" font-size="11" fill="#4ADE80" font-weight="bold" text-anchor="middle">pH 7 (中性)</text>
+            <text x="390" y="18" font-size="11" fill="#818CF8" font-weight="bold" text-anchor="end">pH 14 (強鹼)</text>
+
+            <!-- pH 指針 -->
+            <polygon id="phPointer" points="110,42 103,54 117,54" fill="#FBBF24"/>
+            <text id="phReadout" x="110" y="68" font-size="12" fill="#FBBF24" font-weight="bold" text-anchor="middle">pH = 3.0</text>
+
+            <!-- [H+] 與 [OH-] 長條對比 -->
+            <text x="65" y="102" font-size="12" fill="#F87171" font-weight="bold" text-anchor="end">[H⁺]</text>
+            <rect x="75" y="90" width="260" height="16" rx="5" fill="#1E293B"/>
+            <rect id="barH" x="75" y="90" width="215" height="16" rx="5" fill="#EF4444"/>
+
+            <text x="65" y="132" font-size="12" fill="#60A5FA" font-weight="bold" text-anchor="end">[OH⁻]</text>
+            <rect x="75" y="120" width="260" height="16" rx="5" fill="#1E293B"/>
+            <rect id="barOH" x="75" y="120" width="45" height="16" rx="5" fill="#3B82F6"/>
+
+            <text id="compareText" x="210" y="164" font-size="14" fill="#34D399" font-weight="bold" text-anchor="middle">
+              酸性特徵：pH ＜ 7 且 [H⁺] ＞ [OH⁻]
+            </text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          25℃ 時 pH 值越低，代表 [H⁺] 越高、[OH⁻] 越低，兩者永遠呈反比！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "雙條件同步鎖定：25℃ 酸性溶液的「pH 反比法則」",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30">
+                <span class="text-xs font-bold text-rose-400 uppercase tracking-wider block mb-1">指標一・pH 值範圍</span>
+                <p class="text-2xl font-black text-rose-300">pH ＜ 7</p>
+                <p class="text-base mt-1">25℃ 下，pH＝7 為中性；pH 越小代表酸性越強（[H⁺] 越大）。立即剔除 (A)、(B)！</p>
+              </div>
+              <div class="p-4 rounded-xl bg-sky-950/30 border border-sky-500/30">
+                <span class="text-xs font-bold text-sky-400 uppercase tracking-wider block mb-1">指標二・離子濃度大小</span>
+                <p class="text-2xl font-black text-sky-300">[H⁺] ＞ [OH⁻]</p>
+                <p class="text-base mt-1">溶液呈酸性，代表氫離子濃度大於氫氧根離子濃度。立即剔除 (D)！</p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">溶液性質 (25℃)</th>
+                    <th class="p-3 border border-gray-600/60">pH 範圍</th>
+                    <th class="p-3 border border-gray-600/60">[H⁺] 與 [OH⁻] 關係</th>
+                    <th class="p-3 border border-gray-600/60 text-center">對應選項</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">酸性水溶液</td>
+                    <td class="p-3 border border-gray-600/60">pH ＜ 7</td>
+                    <td class="p-3 border border-gray-600/60">[H⁺] ＞ [OH⁻]</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ (C) 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60">中性水溶液</td>
+                    <td class="p-3 border border-gray-600/60">pH ＝ 7</td>
+                    <td class="p-3 border border-gray-600/60">[H⁺] ＝ [OH⁻]</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-gray-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60">鹼性水溶液</td>
+                    <td class="p-3 border border-gray-600/60">pH ＞ 7</td>
+                    <td class="p-3 border border-gray-600/60">[H⁺] ＜ [OH⁻]</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">(B) 鹼性</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60">自相矛盾組合</td>
+                    <td class="p-3 border border-gray-600/60" colspan="2">pH 與 [H⁺] 方向不符（水溶液中不可能存在）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">(A)、(D)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(A) pH＞7，[H⁺]＞[OH⁻]【錯誤・邏輯自相矛盾】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在 25℃ 下，<strong>pH＞7 代表鹼性</strong>，而 <strong>[H⁺]＞[OH⁻] 代表酸性</strong>，前後兩個條件互相打架，在水溶液中根本不可能同時成立。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                學生把「數字越大＝越強」的日常直覺套用在 pH 上，誤以為「[H⁺] 越大，所以 pH 也越大（＞7）」。必須反覆強調：<strong>pH 值與 [H⁺] 是反比關係</strong>！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) pH＞7，[H⁺]＜[OH⁻]【錯誤・這是鹼性溶液】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                此選項的兩個敘述彼此一致，但描述的是 <strong>25℃ 的鹼性水溶液</strong>（例如氫氧化鈉、氨水），與題幹要求的「<strong>酸性水溶液</strong>」剛好完全相反。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                審題過快看錯「酸性／鹼性」，或是記混了 pH＜7 與 pH＞7 各自對應的酸鹼性。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) pH＜7，[H⁺]＞[OH⁻]【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                1. 25℃ 純水（中性）中，[H⁺]＝[OH⁻]＝10⁻⁷ M，此時 pH＝7。<br>
+                2. 加入酸性物質後，溶液中 <strong>[H⁺] 增加</strong>，使得 <strong>[H⁺]＞[OH⁻]</strong>。<br>
+                3. 由於 [H⁺]＞10⁻⁷ M，依據 pH 定義，數值會小於 7（<strong>pH＜7</strong>），故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">必考提醒</span>
+              <p class="text-lg">切記：<strong>酸性水溶液中依然含有少量的 OH⁻</strong>，只是濃度遠小於 H⁺（並非完全沒有 OH⁻）！</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) pH＜7，[H⁺]＜[OH⁻]【錯誤・邏輯自相矛盾】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                前半段「pH＜7」確實是酸性，但後半段「[H⁺]＜[OH⁻]」卻代表鹼性，前後矛盾。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                學生背熟了「酸性是 pH＜7」，但寫到後面時受「小於」符號影響，直覺把「pH 小」跟「[H⁺] 小」連在一起，忘記 pH 小其實代表 H⁺ 濃度<strong>大</strong>。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPhMode(mode) {
+      const ptr = document.getElementById('phPointer');
+      const readout = document.getElementById('phReadout');
+      const barH = document.getElementById('barH');
+      const barOH = document.getElementById('barOH');
+      const cmp = document.getElementById('compareText');
+
+      document.getElementById('modeAcid').className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      document.getElementById('modeNeutral').className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      document.getElementById('modeBase').className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+
+      if (mode === 'acid') {
+        document.getElementById('modeAcid').className = 'text-xs px-2.5 py-1 rounded bg-rose-600 text-white font-bold';
+        ptr.setAttribute('points', '110,42 103,54 117,54');
+        readout.setAttribute('x', '110');
+        readout.textContent = 'pH = 3.0 (＜7)';
+        barH.setAttribute('width', '215');
+        barOH.setAttribute('width', '45');
+        cmp.textContent = '酸性特徵：pH ＜ 7 且 [H⁺] ＞ [OH⁻]';
+        cmp.setAttribute('fill', '#34D399');
+      } else if (mode === 'neutral') {
+        document.getElementById('modeNeutral').className = 'text-xs px-2.5 py-1 rounded bg-emerald-600 text-white font-bold';
+        ptr.setAttribute('points', '210,42 203,54 217,54');
+        readout.setAttribute('x', '210');
+        readout.textContent = 'pH = 7.0 (＝7)';
+        barH.setAttribute('width', '130');
+        barOH.setAttribute('width', '130');
+        cmp.textContent = '中性特徵：pH ＝ 7 且 [H⁺] ＝ [OH⁻]';
+        cmp.setAttribute('fill', '#38BDF8');
+      } else {
+        document.getElementById('modeBase').className = 'text-xs px-2.5 py-1 rounded bg-indigo-600 text-white font-bold';
+        ptr.setAttribute('points', '310,42 303,54 317,54');
+        readout.setAttribute('x', '310');
+        readout.textContent = 'pH = 11.0 (＞7)';
+        barH.setAttribute('width', '45');
+        barOH.setAttribute('width', '215');
+        cmp.textContent = '鹼性特徵：pH ＞ 7 且 [H⁺] ＜ [OH⁻]';
+        cmp.setAttribute('fill', '#818CF8');
+      }
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (opt === 'B') setPhMode('base');
+      else setPhMode('acid');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setPhMode('acid');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m02.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setPhMode('acid');
+    };
+  </script>
+</body>
+</html>

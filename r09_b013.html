@@ -1,0 +1,331 @@
+<!--
+  功能：國中理化平時測驗單題互動教學看板 (q13.html) - 鹼性物質特性與二氧化碳檢驗
+  代碼產生時間：2026-12-04 22:15
+  架構：方案 B (黑板投影模式 / 左題右解 / 試管沉澱沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
+-->
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q13 互動教學看板 - 鹼性物質的特性與檢驗</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { chalkboard: '#0f172a', chalkboardCard: '#1e293b' } } }
+    }
+  </script>
+  <style>
+    .font-math { font-family: 'Cambria Math', 'Times New Roman', serif; }
+    .spoiler-hidden { filter: blur(7px); user-select: none; transition: filter 0.2s ease; }
+    .spoiler-hidden:hover { filter: blur(0px); }
+    [contenteditable="true"]:focus { outline: 2px dashed #38bdf8; background: rgba(56,189,248,0.08); border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-chalkboard text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+  <!-- 頂部功能導航列 -->
+  <header class="bg-slate-900/90 border-b border-slate-700/60 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 backdrop-blur">
+    <div class="flex items-center gap-3">
+      <span class="bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-md tracking-wider">理化・常見的鹼</span>
+      <h1 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+        <span>題號 13</span>
+        <span class="text-xs text-slate-400 font-normal">| 氫氧化鈣與鹼性物質通性</span>
+      </h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">🌓 模式切換</button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700">👁️ 防劇透：<span id="spoiler-status">開</span></button>
+      <button onclick="toggleEditMode()" id="btn-edit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700">✏️ 編輯 (E)</button>
+      <button onclick="exportUpdatedHTML('q13.html')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-md">💾 匯出 HTML</button>
+    </div>
+  </header>
+
+  <!-- 主舞台 (左 5 : 右 7) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側 5 欄 -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+      <div class="bg-chalkboardCard p-5 rounded-xl border border-slate-700/70 shadow-lg">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-semibold text-rose-400 tracking-wide uppercase">Question Stem (選錯誤)</span>
+          <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text">
+          13. 關於鹼性物質的敘述，下列何者<span class="text-rose-400 underline decoration-2 underline-offset-4">錯誤</span>？
+        </p>
+      </div>
+
+      <!-- 選項群 (A->B->C->D) -->
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+          <span>點擊選項展開診斷（快捷鍵 A / B / C / D）</span>
+          <button onclick="resetToKeyAnalysis()" class="text-sky-400 hover:underline">返回關鍵解析 (Esc)</button>
+        </div>
+
+        <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">A</span>
+            <span class="text-base md:text-lg text-slate-200">生石灰溶於水後，水溶液的 OH⁻ 個數將會增加</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-rose-400 font-bold flex items-center justify-center border border-slate-700">B</span>
+            <span class="text-base md:text-lg text-slate-200">氫氧化鈣水溶液常用來檢驗水溶液的酸鹼性</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 spoiler-target">本題正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">C</span>
+            <span class="text-base md:text-lg text-slate-200">氫氧化鈉又稱為燒鹼，溶於水會放熱</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">D</span>
+            <span class="text-base md:text-lg text-slate-200">鹼性物質若可溶於水，可使紅色石蕊試紙變藍色</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">正確敘述</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒：澄清石灰水試管反應 -->
+      <div class="bg-chalkboardCard p-4 rounded-xl border border-slate-700/70 shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sky-400 flex items-center gap-1.5">🔬 實驗沙盒：澄清石灰水真正檢驗的是？</span>
+          <div class="flex gap-1.5 text-xs">
+            <button onclick="setTestTubeState('co2')" id="sb-btn-co2" class="px-2 py-1 rounded bg-sky-600 text-white font-medium">通入 CO₂ (檢驗氣體)</button>
+            <button onclick="setTestTubeState('acid')" id="sb-btn-acid" class="px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium">加入酸/鹼水溶液</button>
+          </div>
+        </div>
+
+        <div class="h-44 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center p-2 relative">
+          <svg class="w-full h-full" viewBox="0 0 360 160">
+            <!-- 試管外框 -->
+            <rect x="150" y="20" width="60" height="110" rx="20" fill="none" stroke="#94a3b8" stroke-width="3"/>
+            <!-- 液體填充 -->
+            <path id="tube-liquid" d="M 152 60 L 208 60 L 208 115 A 18 18 0 0 1 152 115 Z" fill="#38bdf8" fill-opacity="0.25"/>
+            <!-- 沉澱物/氣泡 -->
+            <g id="tube-effects">
+              <circle cx="180" cy="118" r="4" fill="#ffffff" opacity="0.9"/>
+              <circle cx="170" cy="122" r="3" fill="#ffffff" opacity="0.9"/>
+              <circle cx="190" cy="120" r="3.5" fill="#ffffff" opacity="0.9"/>
+              <circle cx="175" cy="125" r="5" fill="#f8fafc" opacity="0.95"/>
+            </g>
+            <!-- 標籤導引線 -->
+            <text x="70" y="45" fill="#94a3b8" font-size="12">導氣管通入</text>
+            <path d="M 120 42 L 175 42 L 175 90" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3,3"/>
+            <!-- 狀態說明文字 -->
+            <rect x="10" y="130" width="340" height="24" rx="4" fill="rgba(15,23,42,0.8)"/>
+            <text id="tube-desc" x="180" y="146" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">
+              通入 CO₂ 氣體產生白色碳酸鈣沉澱 (CaCO₃↓)，試管變白色混濁！
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側 7 欄 -->
+    <section class="lg:col-span-7 bg-chalkboardCard rounded-xl border border-slate-700/70 p-6 shadow-xl min-h-[560px] flex flex-col justify-between">
+      <div id="display-container">
+        
+        <!-- 預設：關鍵解析 -->
+        <div id="view-default" class="flex flex-col gap-5">
+          <div class="border-b border-slate-700 pb-3 flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-sky-400">🎯 核心關鍵解析 (Key Analysis)</h2>
+            <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded">秒殺破題</span>
+          </div>
+
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-3">
+            <div class="text-sm font-bold text-slate-200">📌 石灰三兄弟與檢驗功能區分：</div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+              <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                <div class="font-bold text-amber-300">生石灰 (CaO)</div>
+                <div class="text-slate-300 mt-1">氧化鈣，加水產生強烈放熱生成熟石灰。</div>
+              </div>
+              <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                <div class="font-bold text-sky-300">熟石灰 (Ca(OH)₂)</div>
+                <div class="text-slate-300 mt-1">氫氧化鈣，微溶於水，水溶液呈弱鹼性。</div>
+              </div>
+              <div class="bg-slate-800 p-2.5 rounded border border-slate-700">
+                <div class="font-bold text-emerald-300">澄清石灰水</div>
+                <div class="text-slate-300 mt-1">專門用來<strong>檢驗「二氧化碳氣體」</strong>！</div>
+              </div>
+            </div>
+            <div class="bg-sky-950/30 p-2.5 rounded border border-sky-800/40 text-xs font-math text-sky-200">
+              檢驗反應式：Ca(OH)₂ + CO₂ → CaCO₃↓ (白色沉澱混濁) + H₂O
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-slate-700">
+            <table class="w-full text-left text-sm text-slate-300">
+              <thead class="bg-slate-800/80 text-xs text-slate-400">
+                <tr><th class="p-2.5">選項</th><th class="p-2.5">試劑/物質</th><th class="p-2.5">真實功能與化學反應</th><th class="p-2.5">正誤判定</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900/40 text-xs">
+                <tr><td class="p-2.5 font-bold">(A)</td><td class="p-2.5">生石灰 (CaO)</td><td class="p-2.5">CaO + H₂O → Ca²⁺ + 2OH⁻，解離釋放 OH⁻</td><td class="p-2.5 text-emerald-400 font-bold">正確</td></tr>
+                <tr class="bg-rose-950/20"><td class="p-2.5 font-bold text-rose-400">(B)</td><td class="p-2.5 text-rose-300 font-bold">氫氧化鈣水溶液</td><td class="p-2.5 text-rose-300">用於檢驗「CO₂」，非檢驗「水溶液酸鹼性」</td><td class="p-2.5 text-rose-400 font-bold">錯誤 (選此)</td></tr>
+                <tr><td class="p-2.5 font-bold">(C)</td><td class="p-2.5">氫氧化鈉 (NaOH)</td><td class="p-2.5">俗稱燒鹼/苛性鈉，強烈溶開放熱腐蝕蛋白質</td><td class="p-2.5 text-emerald-400 font-bold">正確</td></tr>
+                <tr><td class="p-2.5 font-bold">(D)</td><td class="p-2.5">可溶鹼之通性</td><td class="p-2.5">富含 OH⁻，使紅色石蕊試紙變藍色</td><td class="p-2.5 text-emerald-400 font-bold">正確</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-rose-950/30 border border-rose-800/50 p-4 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-rose-400 font-bold uppercase">秒殺判準</span>
+              <p class="text-base font-semibold text-slate-200 mt-0.5">澄清石灰水本身就是鹼性，絕不可能拿來當作「酸鹼指示劑」！</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400">本題選錯誤者</span>
+              <div class="text-2xl font-black text-rose-400 spoiler-target">(B)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 選項 B 診斷 (正解) -->
+        <div id="view-B" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-9 h-9 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold">B</span>
+              選項 (B) 氫氧化鈣水溶液常用來檢驗酸鹼性
+            </h3>
+            <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">敘述錯誤</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
+            <span class="text-xs font-bold text-rose-400 tracking-wider">核心科學漏洞</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100">
+              澄清石灰水 (<span class="font-math text-sky-300">Ca(OH)₂</span>) 專門用來<span class="text-amber-300 font-bold">檢驗二氧化碳氣體</span>，產生碳酸鈣白色沉澱！檢驗溶液酸鹼性應使用<span class="text-emerald-300 font-bold">石蕊試紙、廣用試紙或 pH 計</span>。
+            </p>
+          </div>
+          <div class="bg-amber-950/20 border-l-4 border-amber-400 p-4 rounded-r-xl">
+            <div class="text-sm font-bold text-amber-300">⚠️【常見】學生直覺盲點：</div>
+            <p class="text-base text-slate-300 mt-1">學生常將國中實驗中常出現「變色/混濁現象」的試劑混為一談，誤以為石灰水能像指示劑一樣判斷未知水溶液是酸還是鹼。</p>
+          </div>
+        </div>
+
+        <!-- 選項 A 診斷 -->
+        <div id="view-A" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-sky-500/40 pb-3">
+            <h3 class="text-xl font-bold text-slate-100">選項 (A) 生石灰溶於水生成 OH⁻</h3>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">敘述正確</span>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 text-lg leading-relaxed text-slate-200">
+            生石灰為氧化鈣 (<span class="font-math text-sky-300">CaO</span>)，溶於水發生反應：<br>
+            <span class="font-math text-amber-300 font-bold">CaO + H₂O → Ca(OH)₂ → Ca²⁺ + 2OH⁻</span><br>
+            使溶液中氫氧根離子 (<span class="font-math text-sky-300">OH⁻</span>) 莫耳數明顯增加，水溶液呈鹼性。
+          </div>
+        </div>
+
+        <!-- 選項 C 診斷 -->
+        <div id="view-C" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-sky-500/40 pb-3">
+            <h3 class="text-xl font-bold text-slate-100">選項 (C) 氫氧化鈉俗稱燒鹼，溶開放熱</h3>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">敘述正確</span>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 text-lg leading-relaxed text-slate-200">
+            氫氧化鈉 (<span class="font-math text-sky-300">NaOH</span>) 具強烈腐蝕性，俗稱「燒鹼」或「苛性鈉」。固體溶解於水時會釋放大量的熱，使水溫顯著上升。
+          </div>
+        </div>
+
+        <!-- 選項 D 診斷 -->
+        <div id="view-D" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-sky-500/40 pb-3">
+            <h3 class="text-xl font-bold text-slate-100">選項 (D) 鹼使紅色石蕊試紙變藍色</h3>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">敘述正確</span>
+          </div>
+          <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 text-lg leading-relaxed text-slate-200">
+            鹼性物質可溶於水時解離出 <span class="font-math text-sky-300">OH⁻</span>，使紅色石蕊試紙變為藍色，此為可溶性鹼之典型通性（口訣：酸紅鹼藍）。
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div>快捷鍵：<kbd class="bg-slate-800 px-1 py-0.5 rounded">A</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">B</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">C</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">D</kbd> 選項 | <kbd class="bg-slate-800 px-1 py-0.5 rounded">Esc</kbd> 總覽</div>
+        <div>國中理化平時測驗教學看板</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let isSpoilerHidden = true, isEditing = false;
+    function selectOption(opt) {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-2', k === opt);
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-sky-400', k === opt);
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.toggle('hidden', k !== opt); view.classList.toggle('flex', k === opt); }
+      });
+      document.getElementById('view-default').classList.add('hidden');
+    }
+    function resetToKeyAnalysis() {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.remove('ring-2', 'ring-sky-400');
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.add('hidden'); view.classList.remove('flex'); }
+      });
+      document.getElementById('view-default').classList.remove('hidden');
+    }
+    function setTestTubeState(type) {
+      const liquid = document.getElementById('tube-liquid');
+      const fx = document.getElementById('tube-effects');
+      const desc = document.getElementById('tube-desc');
+      if (type === 'co2') {
+        liquid.setAttribute('fill', '#ffffff');
+        liquid.setAttribute('fill-opacity', '0.6');
+        fx.style.display = 'block';
+        desc.textContent = '通入 CO₂：生成白色碳酸鈣沉澱 (CaCO₃↓)，試管混濁！';
+        desc.setAttribute('fill', '#38bdf8');
+      } else {
+        liquid.setAttribute('fill', '#38bdf8');
+        liquid.setAttribute('fill-opacity', '0.2');
+        fx.style.display = 'none';
+        desc.textContent = '加入一般水溶液：無特徵沉澱，澄清石灰水不能用來測酸鹼！';
+        desc.setAttribute('fill', '#f43f5e');
+      }
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('bg-chalkboard');
+      document.body.classList.toggle('bg-slate-100');
+      document.body.classList.toggle('text-slate-100');
+      document.body.classList.toggle('text-slate-900');
+    }
+    function toggleSpoiler() {
+      isSpoilerHidden = !isSpoilerHidden;
+      document.getElementById('spoiler-status').textContent = isSpoilerHidden ? '開' : '關';
+      document.querySelectorAll('.spoiler-target').forEach(el => el.classList.toggle('spoiler-hidden', isSpoilerHidden));
+    }
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      document.getElementById('btn-edit').textContent = isEditing ? '💾 結束編輯' : '✏️ 編輯 (E)';
+      document.querySelectorAll('#stem-text, [contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+    }
+    function exportUpdatedHTML(filename) {
+      if (isEditing) toggleEditMode();
+      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.target.isContentEditable) return;
+      const k = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(k)) selectOption(k);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (k === 'E') { e.preventDefault(); toggleEditMode(); }
+    });
+    toggleSpoiler();
+  </script>
+</body>
+</html>

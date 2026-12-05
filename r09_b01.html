@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 1 題 (Q01) 解析・氫氧化鈣解離與電解質特性 - 國中自然科單元測驗</title>
+  <!--
+    功能：國中理化【氫氧化鈣解離與電解質特性】單題互動教學看板 (Q01)
+    代碼產生日期與時間：2026-12-04 12:48
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    [contenteditable="true"] {
+      outline: 2px dashed #38bdf8 !important;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(56, 189, 248, 0.08) !important;
+      cursor: text;
+    }
+    .option-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.15) !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transform: translateX(6px);
+    }
+    .scale-pan {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ion-pulse {
+      animation: pulseGlow 2s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.4)); }
+      100% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9)); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- 頂部功能導航列 -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50 px-5 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- 左側題號與單元資訊 -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-all shadow-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>返回入口網</span>
+        </a>
+        <div class="h-5 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-black font-mono-code tracking-wider uppercase">Q01</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">國中理化・酸鹼鹽與電解質</span>
+          <h1 class="text-sm md:text-base font-bold text-white hidden sm:inline" editable="true">第 1 題：氫氧化鈣水溶液解離與離子移動</h1>
+        </div>
+      </div>
+
+      <!-- 右側工具區 -->
+      <div class="flex items-center gap-2">
+        <!-- 編輯模式切換 -->
+        <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-amber-400 font-medium transition-colors">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span id="editBtnText">編輯內容</span>
+        </button>
+
+        <!-- 一鍵儲存匯出全新 HTML -->
+        <button onclick="exportUpdatedHTML('q01.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+          <i class="fa-solid fa-download"></i>
+          <span>匯出 q01.html</span>
+        </button>
+
+        <!-- 防劇透遮蔽開關 -->
+        <button id="maskToggleBtn" onclick="toggleSpoilerMask()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="防劇透：遮蔽選項與正解">
+          <i id="maskIcon" class="fa-solid fa-eye-slash text-sky-400"></i>
+          <span id="maskText" class="hidden md:inline">防劇透</span>
+        </button>
+
+        <!-- 黑板投影/講義白底切換 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="切換黑板/白底模式">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主教學區：左側原題與模擬器，右側大字號選項聚焦 -->
+  <main class="max-w-7xl w-full mx-auto p-4 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側欄位：題目本文與視覺化實驗模擬器 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 試題卡片 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Question Content</span>
+          </div>
+          <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(B)</span>
+        </div>
+
+        <!-- 題幹文字 -->
+        <div class="space-y-3">
+          <p class="text-lg md:text-xl font-bold leading-relaxed text-slate-100" editable="true">
+            1. 將氫氧化鈣溶於水中，其解離反應式如下：
+          </p>
+
+          <!-- 化學反應式橫幅 -->
+          <div class="p-3.5 rounded-xl bg-slate-950/80 border border-sky-500/30 text-center shadow-inner">
+            <div class="text-xl md:text-2xl font-black font-mono-code tracking-wide text-sky-400 selection:bg-sky-500" editable="true">
+              Ca(OH)₂ &rarr; Ca²⁺ + 2OH⁻
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1 flex items-center justify-center gap-3">
+              <span>係數比 1 : 1 : 2</span>
+              <span>•</span>
+              <span>陽離子帶 +2 價</span>
+              <span>•</span>
+              <span>陰離子帶 -1 價</span>
+            </div>
+          </div>
+
+          <p class="text-base md:text-lg font-medium text-slate-200" editable="true">
+            則關於氫氧化鈣水溶液的敘述，下列何者正確？
+          </p>
+        </div>
+
+        <!-- 四大選項按鈕組 -->
+        <div class="mt-5 space-y-2.5" id="optionsContainer">
+          
+          <!-- 選項 A -->
+          <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">A</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (A) 水溶液的酸鹼性為中性
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[A]</span>
+          </button>
+
+          <!-- 選項 B (正解) -->
+          <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">B</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (B) 通電時，Ca²⁺ 移向負極，OH⁻ 移向正極
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[B]</span>
+          </button>
+
+          <!-- 選項 C -->
+          <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">C</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (C) Ca²⁺ 的總個數與 OH⁻ 的總個數相等
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[C]</span>
+          </button>
+
+          <!-- 選項 D -->
+          <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">D</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (D) Ca²⁺ 的總帶電量為 OH⁻ 總帶電量的兩倍
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[D]</span>
+          </button>
+
+        </div>
+
+        <!-- 快速重設回關鍵解析按鈕 -->
+        <button onclick="showKeyAnalysis()" class="mt-4 w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-xs text-sky-400 font-medium flex items-center justify-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-compass"></i>
+          <span>回到「關鍵解析」核心總覽 [Esc]</span>
+        </button>
+      </section>
+
+      <!-- 微觀實驗視覺模擬器 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-atom text-brand-400"></i>
+            <span class="text-xs font-bold text-slate-300">微觀實驗互動沙盒</span>
+          </div>
+          <!-- 模式切換鈕 -->
+          <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="simModeElecBtn" onclick="switchSimMode('electric')" class="px-2.5 py-1 rounded font-medium bg-brand-600 text-white transition-all">
+              ⚡ 通電泳動
+            </button>
+            <button id="simModeScaleBtn" onclick="switchSimMode('scale')" class="px-2.5 py-1 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              ⚖️ 電中性天秤
+            </button>
+          </div>
+        </div>
+
+        <!-- 畫布容器 -->
+        <div class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center" id="simContainer">
+          
+          <!-- 模式一：通電泳動 SVG -->
+          <svg id="electricSvg" class="w-full h-full" viewBox="0 0 400 220">
+            <!-- 容器槽 -->
+            <rect x="50" y="50" width="300" height="150" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <!-- 水面 -->
+            <path d="M 50 80 Q 125 75 200 80 T 350 80 L 350 195 Q 350 198 345 198 L 55 198 Q 50 198 50 195 Z" fill="rgba(14, 165, 233, 0.12)"/>
+            
+            <!-- 正極電極棒 (左) -->
+            <rect x="90" y="30" width="16" height="140" rx="3" fill="#ef4444" opacity="0.9"/>
+            <text x="98" y="24" fill="#ef4444" font-size="14" font-weight="bold" text-anchor="middle">＋極</text>
+            <text x="98" y="44" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">正</text>
+
+            <!-- 負極電極棒 (右) -->
+            <rect x="294" y="30" width="16" height="140" rx="3" fill="#3b82f6" opacity="0.9"/>
+            <text x="302" y="24" fill="#3b82f6" font-size="14" font-weight="bold" text-anchor="middle">－極</text>
+            <text x="302" y="44" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">負</text>
+
+            <!-- 上方電線與電源 -->
+            <path d="M 98 30 L 98 12 L 180 12" stroke="#ef4444" stroke-width="2" fill="none"/>
+            <path d="M 302 30 L 302 12 L 220 12" stroke="#3b82f6" stroke-width="2" fill="none"/>
+            <!-- 電池符號 -->
+            <rect x="180" y="6" width="40" height="12" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+            <text x="200" y="16" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">DC 電源</text>
+
+            <!-- 離子：Ca2+ (藍色，往負極即右側移動) -->
+            <g id="caIonGroup">
+              <!-- Ca2+ 顆粒 1 -->
+              <g class="ca-ion" transform="translate(160, 110)">
+                <circle r="14" fill="#0284c7" stroke="#38bdf8" stroke-width="2" class="ion-pulse"/>
+                <text y="4" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">Ca²⁺</text>
+              </g>
+              <!-- Ca2+ 顆粒 2 -->
+              <g class="ca-ion" transform="translate(190, 150)">
+                <circle r="14" fill="#0284c7" stroke="#38bdf8" stroke-width="2" class="ion-pulse"/>
+                <text y="4" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">Ca²⁺</text>
+              </g>
+            </g>
+
+            <!-- 離子：OH- (紅色，往正極即左側移動) -->
+            <g id="ohIonGroup">
+              <!-- OH- 顆粒 1 -->
+              <g class="oh-ion" transform="translate(230, 95)">
+                <circle r="11" fill="#dc2626" stroke="#f87171" stroke-width="1.5"/>
+                <text y="4" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">OH⁻</text>
+              </g>
+              <!-- OH- 顆粒 2 -->
+              <g class="oh-ion" transform="translate(260, 125)">
+                <circle r="11" fill="#dc2626" stroke="#f87171" stroke-width="1.5"/>
+                <text y="4" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">OH⁻</text>
+              </g>
+              <!-- OH- 顆粒 3 -->
+              <g class="oh-ion" transform="translate(150, 160)">
+                <circle r="11" fill="#dc2626" stroke="#f87171" stroke-width="1.5"/>
+                <text y="4" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">OH⁻</text>
+              </g>
+              <!-- OH- 顆粒 4 -->
+              <g class="oh-ion" transform="translate(210, 175)">
+                <circle r="11" fill="#dc2626" stroke="#f87171" stroke-width="1.5"/>
+                <text y="4" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">OH⁻</text>
+              </g>
+            </g>
+
+            <!-- 動態泳動箭頭導引 -->
+            <path d="M 175 105 L 210 105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" stroke-dasharray="3,3"/>
+            <path d="M 230 140 L 195 140" stroke="#f87171" stroke-width="2" marker-end="url(#arrowRed)" stroke-dasharray="3,3"/>
+
+            <defs>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arrowRed" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 10 0 L 0 5 L 10 10 z" fill="#f87171"/>
+              </marker>
+            </defs>
+          </svg>
+
+          <!-- 模式二：電中性天秤 SVG -->
+          <svg id="scaleSvg" class="w-full h-full hidden" viewBox="0 0 400 220">
+            <!-- 天秤底座與支架 -->
+            <polygon points="200,80 185,185 215,185" fill="#334155"/>
+            <rect x="150" y="185" width="100" height="12" rx="3" fill="#1e293b" stroke="#475569"/>
+            <circle cx="200" cy="80" r="7" fill="#fbbf24"/>
+
+            <!-- 天秤橫樑 (水平平衡) -->
+            <g id="scaleBeam" class="scale-pan">
+              <rect x="60" y="77" width="280" height="6" rx="3" fill="#64748b"/>
+              
+              <!-- 左吊盤 (正電) -->
+              <line x1="80" y1="80" x2="80" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="140" y1="80" x2="140" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 65 135 L 155 135 L 145 145 L 75 145 Z" fill="#0284c7" stroke="#38bdf8"/>
+              <!-- 左盤砝碼：1 顆 Ca2+ (總正電 +2) -->
+              <circle cx="110" cy="120" r="15" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
+              <text x="110" y="125" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Ca²⁺</text>
+              <text x="110" y="162" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">總正電：+2</text>
+
+              <!-- 右吊盤 (負電) -->
+              <line x1="260" y1="80" x2="260" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="320" y1="80" x2="320" y2="135" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M 245 135 L 335 135 L 325 145 L 255 145 Z" fill="#b91c1c" stroke="#f87171"/>
+              <!-- 右盤砝碼：2 顆 OH- (總負電 -2) -->
+              <circle cx="275" cy="123" r="11" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5"/>
+              <text x="275" y="127" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">OH⁻</text>
+              <circle cx="305" cy="123" r="11" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5"/>
+              <text x="305" y="127" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">OH⁻</text>
+              <text x="290" y="162" fill="#f87171" font-size="12" font-weight="bold" text-anchor="middle">總負電：-2</text>
+            </g>
+
+            <!-- 天秤中央平衡徽章 -->
+            <rect x="145" y="25" width="110" height="26" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+            <text x="200" y="42" fill="#a7f3d0" font-size="12" font-weight="bold" text-anchor="middle">⚖️ 完美電中性 (1 : 1)</text>
+          </svg>
+
+        </div>
+
+        <!-- 模擬器解說條 -->
+        <div class="mt-2 text-xs text-slate-400 flex items-center justify-between px-1">
+          <span id="simDescText">💡 異性相吸：陽離子 (Ca²⁺) 游向負極，陰離子 (OH⁻) 游向正極</span>
+          <button onclick="toggleIonAnimation()" id="animPlayBtn" class="text-sky-400 hover:text-sky-300 font-medium">
+            <i class="fa-solid fa-pause"></i> 暫停動態
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右側欄位：大字號單一選項深度診斷 / 關鍵解析主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative min-h-[580px] flex flex-col justify-between">
+        
+        <!-- 頂部標籤狀態 -->
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
+            <div class="flex items-center gap-3">
+              <span id="stageBadge" class="px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                關鍵解析
+              </span>
+              <span id="stageSubtitle" class="text-xs text-slate-400 font-medium">
+                點擊左側選項查看「大字號深度診斷與迷思拆解」
+              </span>
+            </div>
+            <button onclick="showKeyAnalysis()" class="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> 重設視圖
+            </button>
+          </div>
+
+          <!-- 動態置換內容舞台容器 -->
+          <div id="stageContent" class="space-y-6">
+            
+            <!-- 預設顯示：關鍵解析 -->
+            <div id="view-key-analysis" class="space-y-6">
+              
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl shrink-0">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div>
+                  <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight" editable="true">
+                    題幹核心條件與秒殺思維
+                  </h2>
+                  <p class="text-base text-slate-400 mt-1" editable="true">
+                    看到解離式 <code class="text-sky-300 bg-slate-950 px-2 py-0.5 rounded font-mono-code">Ca(OH)₂ &rarr; Ca²⁺ + 2OH⁻</code>，第一秒要浮現的三大鐵律：
+                  </p>
+                </div>
+              </div>
+
+              <!-- 三大核心觀念拆解牌卡 (字體大、層次清晰) -->
+              <div class="grid grid-cols-1 gap-4 pt-2">
+                
+                <!-- 牌卡 1 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-7 h-7 rounded-lg bg-sky-600/30 text-sky-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">1</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-sky-300" editable="true">鹼性水溶液的判定</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      解離產物含有 <strong class="text-amber-400">OH⁻（氫氧根離子）</strong>，水溶液必定呈 <strong class="text-white underline decoration-sky-500 underline-offset-4">鹼性（pH &gt; 7）</strong>，直接排除 (A)。
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 牌卡 2 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-7 h-7 rounded-lg bg-brand-600/30 text-brand-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">2</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-brand-300" editable="true">通電離子泳動規律（秒殺正解）</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      離子導電遵守<strong>「異性相吸」</strong>：陽離子 <code class="text-sky-300">Ca²⁺</code> 帶正電必定移向<strong>負極</strong>；陰離子 <code class="text-red-300">OH⁻</code> 帶負電必定移向<strong>正極</strong>，直接秒殺選 <strong class="text-brand-400 text-lg">(B)</strong>！
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 牌卡 3 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-7 h-7 rounded-lg bg-amber-600/30 text-amber-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">3</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-amber-300" editable="true">個數比 vs 電中性鐵律</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      係數比為 <strong>1 : 2</strong>，代表水中 <code class="text-sky-300">Ca²⁺</code> 與 <code class="text-red-300">OH⁻</code> 的<strong>個數比是 1 : 2（不相等）</strong>；但因為 <code class="text-sky-300">1 × (+2) = +2</code> 且 <code class="text-red-300">2 × (-1) = -2</code>，<strong>總帶電量必定相等（1 : 1）</strong>！
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 課堂引導提示 -->
+              <div class="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/60 text-xs md:text-sm text-slate-400 flex items-center justify-between">
+                <span>👉 請點選左側 <strong>(A)、(B)、(C)、(D)</strong> 進入個別選項的超大字號深度剖析！</span>
+                <span class="font-mono text-slate-500">鍵盤快捷鍵：A / B / C / D</span>
+              </div>
+
+            </div>
+
+            <!-- 選項 A 專屬診斷 -->
+            <div id="view-opt-A" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center text-xl font-black font-mono-code">A</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">水溶液的酸鹼性為中性？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 觀念錯誤</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">錯誤盲點診斷與迷思拆解</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-red-200 leading-relaxed" editable="true">
+                  氫氧化鈣解離釋出 <span class="text-amber-400 underline decoration-amber-400">OH⁻ 離子</span>，水溶液呈「強鹼性」（pH &gt; 7），絕非中性！
+                </p>
+                <p class="text-base text-slate-300 mt-2 leading-relaxed" editable="true">
+                  氫氧化鈣水溶液俗稱<strong>「澄清石灰水」</strong>，平時實驗常用來檢驗二氧化碳，其水溶液具有腐蝕性與澀味，是標準的鹼性電解質。
+                </p>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-brain"></i> 學生常見直覺迷思（為什麼會選它？）
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  部分同學直覺認為「既然是可溶於水的無機鹽類或白色粉末，應該跟食鹽水（NaCl）一樣是中性」，忽略了反應式中明明白白寫著釋放出 <strong class="text-white">OH⁻</strong>！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 B 專屬診斷 (正解) -->
+            <div id="view-opt-B" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">Ca²⁺ 移向負極，OH⁻ 移向正極？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">正確推導與考場秒殺原則</p>
+                </div>
+              </div>
+
+              <!-- 正解核心推導 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-brand-950/20 border border-brand-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check"></i> 考場秒殺黃金法則
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-brand-200 leading-relaxed" editable="true">
+                  電解質通電定向移動：正負異性相吸，陽離子去負極、陰離子去正極！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-200">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span><strong class="text-sky-300">Ca²⁺（帶正電）</strong>：受電源負極吸引，定向<strong>移向負極</strong>。</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-red-400"></span>
+                    <span><strong class="text-red-300">OH⁻（帶負電）</strong>：受電源正極吸引，定向<strong>移向正極</strong>。</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 課堂點撥 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-graduation-cap"></i> 會考必拿分重點
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  這題是整張考卷最具鑑別度的基礎保底題。只要牢記<strong>「正吸負、負吸正」</strong>，不論題目換成硫酸銅、鹽酸還是硝酸鉀，3 秒鐘之內就能秒殺出答案！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 C 專屬診斷 -->
+            <div id="view-opt-C" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center text-xl font-black font-mono-code">C</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">Ca²⁺ 總個數與 OH⁻ 總個數相等？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 觀念錯誤</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">係數比與粒子數辨析</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-red-200 leading-relaxed" editable="true">
+                  反應式係數比為 1 : 2，代表水中「OH⁻ 顆數是 Ca²⁺ 的兩倍」，個數絕對不相等！
+                </p>
+                <div class="p-3 mt-2 rounded-xl bg-slate-950 font-mono-code text-center text-base md:text-lg text-slate-200">
+                  個數比：N(Ca²⁺) : N(OH⁻) = <span class="text-sky-400 font-bold">1</span> : <span class="text-red-400 font-bold">2</span>
+                </div>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-brain"></i> 學生常見直覺迷思（致命混淆點）
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  學生最常把<strong>「電中性（電量相等）」</strong>死背成<strong>「個數相等」</strong>！<br>
+                  請向學生強調：只有像是 <code class="text-sky-300">NaCl &rarr; Na⁺ + Cl⁻</code> 這種價數 1:1 的物質，正負離子個數才會剛好相等。只要價數不同，個數就一定不相等！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 D 專屬診斷 (最大誘答陷阱) -->
+            <div id="view-opt-D" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">D</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">Ca²⁺ 總電量為 OH⁻ 總電量的兩倍？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">⚠️ 全國最大誘答陷阱</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">單顆價數 vs 總電量計算陷阱</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 鐵律破題：總帶電量必定 1 : 1 相等！
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-amber-200 leading-relaxed" editable="true">
+                  天下沒有帶電的水溶液！所有電解質溶液必定保持「電中性」，正負總電量必相等！
+                </p>
+                
+                <!-- 計算證明對照卡 -->
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                  <div class="p-3 rounded-xl bg-slate-950 border border-sky-500/30 text-center">
+                    <div class="text-xs text-sky-400 font-bold">陽離子總正電量</div>
+                    <div class="text-base md:text-lg font-mono-code font-bold text-white mt-1">1 顆 × (+2) = <span class="text-sky-400">+2</span></div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-950 border border-red-500/30 text-center">
+                    <div class="text-xs text-red-400 font-bold">陰離子總負電量</div>
+                    <div class="text-base md:text-lg font-mono-code font-bold text-white mt-1">2 顆 × (-1) = <span class="text-red-400">-2</span></div>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-300 text-center pt-1 font-bold">
+                  兩者電量絕對值皆為 2，比值為 <span class="text-brand-400 underline underline-offset-4">1 : 1（完全相等）</span>！
+                </p>
+              </div>
+
+              <!-- 陷阱拆解 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-skull-crossbones"></i> 為什麼高達 20% 以上學生會誤選 (D)？
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  學生看見 <code class="text-sky-300">Ca²⁺</code> 上面寫著「2」，腦中只記得<strong>「單顆價數是 2 倍」</strong>，直接偷懶把「單顆價數」當成「總帶電量」！<br>
+                  <strong class="text-white">口訣提醒學生：</strong>「單顆價數有兩倍，但負離子人數也是兩倍，總分打平！」
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 底部快捷按鈕組 -->
+        <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">快速切換：</span>
+            <button onclick="selectOption('A')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">A</button>
+            <button onclick="selectOption('B')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-brand-400 font-mono-code font-bold">B (正解)</button>
+            <button onclick="selectOption('C')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">C</button>
+            <button onclick="selectOption('D')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-amber-400 font-mono-code font-bold">D (陷阱)</button>
+          </div>
+          <div class="text-xs text-slate-500 font-mono">
+            Focus: <span id="currentFocusIndicator" class="text-sky-400 font-bold">KEY-ANALYSIS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 底部版權 -->
+  <footer class="border-t border-slate-800 py-3 text-center text-xs text-slate-500 bg-slate-950">
+    <p>國中自然科互動解析系統 ｜ 零伺服器靜態架構 ｜ 支援 GitHub Pages 自動同步探針</p>
+  </footer>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    /**
+     * 狀態管理
+     */
+    let isEditMode = false;
+    let isSpoilerMasked = false;
+    let currentOption = null;
+    let simMode = 'electric';
+    let isAnimPlaying = true;
+    let animFrameId = null;
+
+    // 音效合成器 (Web Audio API 零依賴，純離線運作)
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now); // A3
+          osc.frequency.linearRampToValueAtTime(146.83, now + 0.18); // D3
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // 音效失敗時靜默忽略
+      }
+    }
+
+    /**
+     * 選項點擊切換與聚焦邏輯
+     */
+    function selectOption(opt) {
+      currentOption = opt;
+      document.getElementById('currentFocusIndicator').textContent = `OPTION-${opt}`;
+
+      // 清除所有選項高亮樣式
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active', 'border-sky-500', 'border-brand-500', 'border-red-500', 'border-amber-500');
+      });
+
+      // 隱藏所有視圖
+      document.getElementById('view-key-analysis').classList.add('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const targetBtn = document.getElementById(`btn-opt-${opt}`);
+      const stageBadge = document.getElementById('stageBadge');
+      const stageSubtitle = document.getElementById('stageSubtitle');
+
+      if (targetBtn) {
+        targetBtn.classList.add('option-active');
+      }
+
+      // 依選項設定右側內容與狀態
+      if (opt === 'A') {
+        document.getElementById('view-opt-A').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-red-500/20 text-red-400 border border-red-500/30';
+        stageBadge.textContent = '選項 (A) 診斷';
+        stageSubtitle.textContent = '❌ 酸鹼性觀念錯誤';
+        playSound('wrong');
+      } else if (opt === 'B') {
+        document.getElementById('view-opt-B').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+        stageBadge.textContent = '選項 (B) 診斷';
+        stageSubtitle.textContent = '✅ 秒殺正解';
+        switchSimMode('electric');
+        playSound('correct');
+      } else if (opt === 'C') {
+        document.getElementById('view-opt-C').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-red-500/20 text-red-400 border border-red-500/30';
+        stageBadge.textContent = '選項 (C) 診斷';
+        stageSubtitle.textContent = '❌ 個數不相等盲點';
+        playSound('wrong');
+      } else if (opt === 'D') {
+        document.getElementById('view-opt-D').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        stageBadge.textContent = '選項 (D) 診斷';
+        stageSubtitle.textContent = '⚠️ 最大誘答陷阱：電中性鐵律';
+        switchSimMode('scale');
+        playSound('wrong');
+      }
+    }
+
+    /**
+     * 重設回關鍵解析總覽
+     */
+    function showKeyAnalysis() {
+      currentOption = null;
+      document.getElementById('currentFocusIndicator').textContent = 'KEY-ANALYSIS';
+      
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      document.getElementById('view-key-analysis').classList.remove('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const stageBadge = document.getElementById('stageBadge');
+      stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30';
+      stageBadge.textContent = '關鍵解析';
+      document.getElementById('stageSubtitle').textContent = '點擊左側選項查看「大字號深度診斷與迷思拆解」';
+      playSound('click');
+    }
+
+    /**
+     * 微觀模擬器模式切換
+     */
+    function switchSimMode(mode) {
+      simMode = mode;
+      const elecBtn = document.getElementById('simModeElecBtn');
+      const scaleBtn = document.getElementById('simModeScaleBtn');
+      const elecSvg = document.getElementById('electricSvg');
+      const scaleSvg = document.getElementById('scaleSvg');
+      const descText = document.getElementById('simDescText');
+
+      if (mode === 'electric') {
+        elecBtn.className = 'px-2.5 py-1 rounded font-medium bg-brand-600 text-white transition-all';
+        scaleBtn.className = 'px-2.5 py-1 rounded font-medium text-slate-400 hover:text-slate-200 transition-all';
+        elecSvg.classList.remove('hidden');
+        scaleSvg.classList.add('hidden');
+        descText.textContent = '💡 異性相吸：陽離子 (Ca²⁺) 游向負極，陰離子 (OH⁻) 游向正極';
+      } else {
+        scaleBtn.className = 'px-2.5 py-1 rounded font-medium bg-amber-600 text-white transition-all';
+        elecBtn.className = 'px-2.5 py-1 rounded font-medium text-slate-400 hover:text-slate-200 transition-all';
+        scaleSvg.classList.remove('hidden');
+        elecSvg.classList.add('hidden');
+        descText.textContent = '⚖️ 電中性鐵律：左盤 1×(+2) ＝ 右盤 2×(-1)，總電量比必為 1:1！';
+      }
+    }
+
+    /**
+     * 泳動動態動畫開關與逐格移動
+     */
+    let ionOffset = 0;
+    function startIonAnimation() {
+      function animate() {
+        if (isAnimPlaying && simMode === 'electric') {
+          ionOffset = (ionOffset + 0.4) % 40;
+          // Ca2+ 向右 (負極) 飄移
+          document.querySelectorAll('.ca-ion').forEach((el, idx) => {
+            const base = idx === 0 ? 160 : 190;
+            const yBase = idx === 0 ? 110 : 150;
+            el.setAttribute('transform', `translate(${base + (ionOffset * 1.5)}, ${yBase})`);
+          });
+          // OH- 向左 (正極) 飄移
+          document.querySelectorAll('.oh-ion').forEach((el, idx) => {
+            const baseMap = [230, 260, 150, 210];
+            const yMap = [95, 125, 160, 175];
+            el.setAttribute('transform', `translate(${baseMap[idx] - (ionOffset * 1.5)}, ${yMap[idx]})`);
+          });
+        }
+        animFrameId = requestAnimationFrame(animate);
+      }
+      animFrameId = requestAnimationFrame(animate);
+    }
+    startIonAnimation();
+
+    function toggleIonAnimation() {
+      isAnimPlaying = !isAnimPlaying;
+      const btn = document.getElementById('animPlayBtn');
+      if (isAnimPlaying) {
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> 暫停動態';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> 播放動態';
+      }
+    }
+
+    /**
+     * 防劇透遮蔽切換
+     */
+    function toggleSpoilerMask() {
+      isSpoilerMasked = !isSpoilerMasked;
+      const maskBtn = document.getElementById('maskToggleBtn');
+      const maskIcon = document.getElementById('maskIcon');
+      const maskText = document.getElementById('maskText');
+      const opts = document.querySelectorAll('.option-btn');
+
+      if (isSpoilerMasked) {
+        maskBtn.classList.add('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye text-amber-400';
+        maskText.textContent = '已遮蔽';
+        showKeyAnalysis();
+      } else {
+        maskBtn.classList.remove('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye-slash text-sky-400';
+        maskText.textContent = '防劇透';
+      }
+    }
+
+    /**
+     * 編輯模式切換 (contenteditable)
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('editToggleBtn');
+      const btnText = document.getElementById('editBtnText');
+      const editables = document.querySelectorAll('[editable="true"]');
+
+      if (isEditMode) {
+        btn.classList.add('bg-amber-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '完成編輯';
+        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+      } else {
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '編輯內容';
+        editables.forEach(el => el.removeAttribute('contenteditable'));
+      }
+    }
+
+    /**
+     * 方案 B：打包匯出全新單檔 HTML
+     */
+    function exportUpdatedHTML(filename = 'q01.html') {
+      // 匯出前自動關閉編輯模式邊框
+      if (isEditMode) toggleEditMode();
+      
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    /**
+     * 黑板投影 (Dark) / 講義白底 (Light) 切換
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+      }
+    }
+
+    /**
+     * 鍵盤快捷鍵監聽
+     */
+    window.addEventListener('keydown', (e) => {
+      // 若正在編輯文字中，不干擾打字
+      if (isEditMode && document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') {
+        return;
+      }
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        showKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEditMode();
+      }
+    });
+  </script>
+</body>
+</html>

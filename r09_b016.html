@@ -1,0 +1,360 @@
+<!--
+  功能：國中理化平時測驗單題互動教學看板 (q16.html) - 酸、鹼、鹽的重要性質與辨析
+  代碼產生時間：2026-12-05 10:26
+  架構：方案 B (黑板投影模式 / 左題右解 / 實驗現象沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
+-->
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q16 互動教學看板 - 酸、鹼、鹽的敘述辨析</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { chalkboard: '#0f172a', chalkboardCard: '#1e293b' } } }
+    }
+  </script>
+  <style>
+    .font-math { font-family: 'Cambria Math', 'Times New Roman', serif; }
+    .spoiler-hidden { filter: blur(7px); user-select: none; transition: filter 0.2s ease; }
+    .spoiler-hidden:hover { filter: blur(0px); }
+    [contenteditable="true"]:focus { outline: 2px dashed #38bdf8; background: rgba(56,189,248,0.08); border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-chalkboard text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+  <!-- 頂部功能導航列 -->
+  <header class="bg-slate-900/90 border-b border-slate-700/60 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 backdrop-blur">
+    <div class="flex items-center gap-3">
+      <span class="bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-md tracking-wider">理化・酸鹼鹽特性</span>
+      <h1 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+        <span>題號 16</span>
+        <span class="text-xs text-slate-400 font-normal">| 常見酸、鹼、鹽的化學與物理性質</span>
+      </h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">🌓 模式切換</button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700">👁️ 防劇透：<span id="spoiler-status">開</span></button>
+      <button onclick="toggleEditMode()" id="btn-edit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700">✏️ 編輯 (E)</button>
+      <button onclick="exportUpdatedHTML('q16.html')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-md">💾 匯出 HTML</button>
+    </div>
+  </header>
+
+  <!-- 主舞台 (左 5 : 右 7) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側 5 欄 -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+      <div class="bg-chalkboardCard p-5 rounded-xl border border-slate-700/70 shadow-lg">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-semibold text-emerald-400 tracking-wide uppercase">Question Stem (選正確)</span>
+          <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text">
+          16. 有關酸、鹼、鹽的敘述，下列何者<span class="text-emerald-400 underline decoration-2 underline-offset-4">正確</span>？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+          <span>點擊選項查看診斷（快捷鍵 A / B / C / D）</span>
+          <button onclick="resetToKeyAnalysis()" class="text-sky-400 hover:underline">返回關鍵解析 (Esc)</button>
+        </div>
+
+        <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">A</span>
+            <span class="text-base md:text-lg text-slate-200">鹽酸與氫氧化鈣溶液混合後，將溶液蒸乾可得到食鹽</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">產物為氯化鈣</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-emerald-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-emerald-400 font-bold flex items-center justify-center border border-slate-700">B</span>
+            <span class="text-base md:text-lg text-slate-200">氧化鈣又稱為石灰，常作為食品包裝內的乾燥劑</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 spoiler-target">本題正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">C</span>
+            <span class="text-base md:text-lg text-slate-200">濃鹽酸具有強烈的脫水性</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">濃硫酸才脫水</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">D</span>
+            <span class="text-base md:text-lg text-slate-200">將濃醋酸的瓶蓋打開時會產生酸霧</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">濃鹽酸才起霧</span>
+        </button>
+      </div>
+
+      <!-- 實驗沙盒：常見化學物質特徵動態展示 -->
+      <div class="bg-chalkboardCard p-4 rounded-xl border border-slate-700/70 shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sky-400 flex items-center gap-1.5">🔬 實驗沙盒：物質特徵與反應動態</span>
+          <div class="flex gap-1.5 text-xs">
+            <button onclick="setSandboxFeature('cao')" id="sb-btn-cao" class="px-2 py-1 rounded bg-emerald-600 text-white font-medium">① 生石灰乾燥劑</button>
+            <button onclick="setSandboxFeature('hcl')" id="sb-btn-hcl" class="px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium">② 濃鹽酸酸霧</button>
+            <button onclick="setSandboxFeature('h2so4')" id="sb-btn-h2so4" class="px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium">③ 濃硫酸脫水</button>
+          </div>
+        </div>
+
+        <div class="h-44 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center p-2 relative overflow-hidden">
+          <svg class="w-full h-full" viewBox="0 0 360 160">
+            <!-- 動態繪圖區 -->
+            <g id="sandbox-svg-content"></g>
+            <!-- 狀態文字說明 -->
+            <rect x="10" y="130" width="340" height="24" rx="4" fill="rgba(15,23,42,0.85)"/>
+            <text id="feature-desc" x="180" y="146" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">
+              氧化鈣 (CaO) 吸水生成熟石灰並大量放熱，廣泛用於海苔等乾燥劑
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側 7 欄 -->
+    <section class="lg:col-span-7 bg-chalkboardCard rounded-xl border border-slate-700/70 p-6 shadow-xl min-h-[560px] flex flex-col justify-between">
+      <div id="display-container">
+        
+        <!-- 預設：關鍵解析 -->
+        <div id="view-default" class="flex flex-col gap-5">
+          <div class="border-b border-slate-700 pb-3 flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-sky-400">🎯 核心關鍵解析 (Key Analysis)</h2>
+            <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded">快篩矩陣</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-slate-700">
+            <table class="w-full text-left text-sm text-slate-300">
+              <thead class="bg-slate-800/80 text-xs text-slate-400">
+                <tr><th class="p-2.5">選項</th><th class="p-2.5">敘述項目</th><th class="p-2.5">正確科學事實與反應式</th><th class="p-2.5">正誤判定</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900/40 text-xs">
+                <tr>
+                  <td class="p-2.5 font-bold">(A)</td>
+                  <td class="p-2.5">鹽酸 + 氫氧化鈣</td>
+                  <td class="p-2.5 font-math text-slate-300">2HCl + Ca(OH)₂ → CaCl₂ (氯化鈣) + 2H₂O，非食鹽 (NaCl)</td>
+                  <td class="p-2.5 text-rose-400 font-bold">錯誤</td>
+                </tr>
+                <tr class="bg-emerald-950/20 font-medium">
+                  <td class="p-2.5 font-bold text-emerald-400">(B)</td>
+                  <td class="p-2.5 text-slate-100 font-bold">氧化鈣 (CaO)</td>
+                  <td class="p-2.5 text-emerald-300">俗稱生石灰/石灰，極易吸水放熱生成 Ca(OH)₂，常用於食品乾燥劑</td>
+                  <td class="p-2.5 text-emerald-400 font-bold">正確 (正解)</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">(C)</td>
+                  <td class="p-2.5">強烈脫水性</td>
+                  <td class="p-2.5 text-slate-300">為<strong>「濃硫酸 (H₂SO₄)」</strong>特有性質（可將方糖碳化）；濃鹽酸具揮發性</td>
+                  <td class="p-2.5 text-rose-400 font-bold">錯誤</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold">(D)</td>
+                  <td class="p-2.5">開蓋產生酸霧</td>
+                  <td class="p-2.5 text-slate-300"><strong>「濃鹽酸 (HCl)」</strong>易揮發氣體遇水氣結成酸霧；濃醋酸有嗆鼻味但不起霧</td>
+                  <td class="p-2.5 text-rose-400 font-bold">錯誤</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="text-sm font-bold text-slate-200">💡 國中理化「濃酸特徵」秒殺必背口訣：</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                <div class="font-bold text-sky-300">濃鹽酸 (HCl)</div>
+                <div class="text-slate-300 mt-1">• 具揮發性，開蓋逸出 HCl 氣體<br>• 遇空氣中水氣形成<strong>「白色酸霧」</strong></div>
+              </div>
+              <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                <div class="font-bold text-amber-300">濃硫酸 (H₂SO₄)</div>
+                <div class="text-slate-300 mt-1">• 沸點高、不揮發、無酸霧<br>• 具強烈<strong>「脫水性」</strong>（將含氫氧的有機物脫水碳化）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-950/30 border border-emerald-800/60 p-4 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-emerald-400 font-bold uppercase">秒殺判準</span>
+              <p class="text-base font-semibold text-slate-200 mt-0.5">生石灰 (CaO) 便宜且吸水力強，是日常餅乾、海苔包裝中最常見的白色乾燥劑塊！</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400">本題正解</span>
+              <div class="text-2xl font-black text-emerald-400 spoiler-target">(B)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 選項 B 診斷 (正解) -->
+        <div id="view-B" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-emerald-500/40 pb-3">
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">B</span>
+              選項 (B) 氧化鈣又稱為石灰，常作為乾燥劑
+            </h3>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">正確選項</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
+            <span class="text-xs font-bold text-emerald-400 tracking-wider">科學推導與事實</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100">
+              氧化鈣 (<span class="font-math text-sky-300">CaO</span>) 俗稱<span class="text-emerald-300 font-bold">「生石灰」</span>或石灰，對水有極強的親和力，能與水化合生成熟石灰：
+            </p>
+            <div class="text-lg font-math text-amber-300 py-1 bg-slate-800/80 px-3 rounded border border-slate-700">
+              CaO + H₂O → Ca(OH)₂ + 熱量
+            </div>
+            <p class="text-base text-slate-300 mt-1">因此常包裝於密封袋中，用作膨化食品、海苔的平價吸水乾燥劑。</p>
+          </div>
+        </div>
+
+        <!-- 選項 A 診斷 -->
+        <div id="view-A" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
+            <h3 class="text-xl font-bold text-slate-100">選項 (A) 鹽酸與氫氧化鈣混合蒸乾得食鹽</h3>
+            <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">敘述錯誤</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 text-lg leading-relaxed text-slate-200">
+            鹽酸 (<span class="font-math text-sky-300">HCl</span>) 與氫氧化鈣 (<span class="font-math text-sky-300">Ca(OH)₂</span>) 反應生成的鹽類是<span class="text-rose-400 font-bold">氯化鈣 (CaCl₂)</span>，並非食鹽！<br>
+            若要得到食鹽 (<span class="font-math text-emerald-300">NaCl</span>)，必須使用鹽酸與<span class="text-emerald-300 font-bold">氫氧化鈉 (NaOH)</span> 反應。
+          </div>
+          <div class="bg-amber-950/20 border-l-4 border-amber-400 p-4 rounded-r-xl">
+            <div class="text-sm font-bold text-amber-300">⚠️【常見】直覺盲點：</div>
+            <p class="text-base text-slate-300 mt-1">學生看到「鹽酸」與「氫氧化某」，直覺背誦「酸鹼中和產生水和食鹽」，誤把所有中和反應的產物都當成食鹽。</p>
+          </div>
+        </div>
+
+        <!-- 選項 C 診斷 -->
+        <div id="view-C" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
+            <h3 class="text-xl font-bold text-slate-100">選項 (C) 濃鹽酸具有強烈的脫水性</h3>
+            <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">敘述錯誤</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 text-lg leading-relaxed text-slate-200">
+            具強烈脫水性的是<span class="text-amber-300 font-bold">濃硫酸 (H₂SO₄)</span>，能將碳水化合物中的 H、O 元素依 2:1 的比例脫去，使糖脫水變黑碳化的現象稱為脫水性。濃鹽酸並無脫水性。
+          </div>
+        </div>
+
+        <!-- 選項 D 診斷 -->
+        <div id="view-D" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
+            <h3 class="text-xl font-bold text-slate-100">選項 (D) 濃醋酸開蓋會產生酸霧</h3>
+            <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">敘述錯誤</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 text-lg leading-relaxed text-slate-200">
+            開蓋能產生「酸霧」的是<span class="text-sky-300 font-bold">濃鹽酸</span>。因為氯化氫氣體具高揮發性，逸出後立即溶於空氣中的微小水滴形成鹽酸小液滴（白霧）。濃醋酸雖具刺鼻醋味，但在常溫下不會產生明顯酸霧。
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div>快捷鍵：<kbd class="bg-slate-800 px-1 py-0.5 rounded">A</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">B</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">C</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">D</kbd> 選項 | <kbd class="bg-slate-800 px-1 py-0.5 rounded">Esc</kbd> 總覽</div>
+        <div>國中理化平時測驗教學看板</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let isSpoilerHidden = true, isEditing = false;
+    function selectOption(opt) {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-2', k === opt);
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-sky-400', k === opt);
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.toggle('hidden', k !== opt); view.classList.toggle('flex', k === opt); }
+      });
+      document.getElementById('view-default').classList.add('hidden');
+    }
+    function resetToKeyAnalysis() {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.remove('ring-2', 'ring-sky-400');
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.add('hidden'); view.classList.remove('flex'); }
+      });
+      document.getElementById('view-default').classList.remove('hidden');
+    }
+    function setSandboxFeature(type) {
+      ['cao','hcl','h2so4'].forEach(t => {
+        const btn = document.getElementById('sb-btn-' + t);
+        btn.className = (t === type) ? 'px-2 py-1 rounded bg-emerald-600 text-white font-medium' : 'px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium';
+      });
+      const svg = document.getElementById('sandbox-svg-content');
+      const desc = document.getElementById('feature-desc');
+
+      if (type === 'cao') {
+        desc.textContent = '氧化鈣 (CaO) 吸水生成熟石灰並大量放熱，廣泛用於食品乾燥劑';
+        desc.setAttribute('fill', '#34d399');
+        svg.innerHTML = `
+          <rect x="80" y="45" width="200" height="70" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+          <text x="180" y="70" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">【食品乾燥劑小包】</text>
+          <text x="180" y="90" text-anchor="middle" fill="#38bdf8" font-size="11">主成分：CaO (生石灰塊狀)</text>
+          <text x="180" y="105" text-anchor="middle" fill="#facc15" font-size="10">遇水反應：CaO + H₂O → Ca(OH)₂ + 熱</text>
+        `;
+      } else if (type === 'hcl') {
+        desc.textContent = '濃鹽酸揮發出 HCl 氣體，遇空氣中水氣凝結成白色小酸滴（酸霧）';
+        desc.setAttribute('fill', '#38bdf8');
+        svg.innerHTML = `
+          <rect x="150" y="70" width="60" height="55" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+          <text x="180" y="102" text-anchor="middle" fill="#ffffff" font-size="10">濃 HCl</text>
+          <g class="animate-pulse">
+            <circle cx="165" cy="45" r="14" fill="#cbd5e1" fill-opacity="0.4"/>
+            <circle cx="185" cy="35" r="18" fill="#cbd5e1" fill-opacity="0.5"/>
+            <circle cx="205" cy="48" r="12" fill="#cbd5e1" fill-opacity="0.3"/>
+            <text x="180" y="25" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">逸出白霧 (酸霧)</text>
+          </g>
+        `;
+      } else if (type === 'h2so4') {
+        desc.textContent = '濃硫酸將方糖脫水：奪取 H、O 生成黑色碳柱膨脹碳化';
+        desc.setAttribute('fill', '#f59e0b');
+        svg.innerHTML = `
+          <rect x="145" y="75" width="70" height="50" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+          <path d="M 160 75 L 160 40 L 200 40 L 200 75 Z" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+          <text x="180" y="60" text-anchor="middle" fill="#94a3b8" font-size="10">碳化碳柱</text>
+          <text x="180" y="105" text-anchor="middle" fill="#f59e0b" font-size="10">脫水碳化</text>
+        `;
+      }
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('bg-chalkboard');
+      document.body.classList.toggle('bg-slate-100');
+      document.body.classList.toggle('text-slate-100');
+      document.body.classList.toggle('text-slate-900');
+    }
+    function toggleSpoiler() {
+      isSpoilerHidden = !isSpoilerHidden;
+      document.getElementById('spoiler-status').textContent = isSpoilerHidden ? '開' : '關';
+      document.querySelectorAll('.spoiler-target').forEach(el => el.classList.toggle('spoiler-hidden', isSpoilerHidden));
+    }
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      document.getElementById('btn-edit').textContent = isEditing ? '💾 結束編輯' : '✏️ 編輯 (E)';
+      document.querySelectorAll('#stem-text, [contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+    }
+    function exportUpdatedHTML(filename) {
+      if (isEditing) toggleEditMode();
+      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.target.isContentEditable) return;
+      const k = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(k)) selectOption(k);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (k === 'E') { e.preventDefault(); toggleEditMode(); }
+    });
+    setSandboxFeature('cao');
+    toggleSpoiler();
+  </script>
+</body>
+</html>

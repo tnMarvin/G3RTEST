@@ -1,0 +1,619 @@
+<!--
+  功能：國中理化平時測驗單題互動教學看板 (q12.html) - 氫氧化鈉潮解與變質
+  代碼產生時間：2026-12-04 22:07
+  架構：方案 B (黑板投影模式 / 左題右解 / 微觀實驗沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
+-->
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q12 互動教學看板 - 氫氧化鈉的潮解與變質</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            chalkboard: '#0f172a',
+            chalkboardCard: '#1e293b'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .font-math { font-family: 'Cambria Math', 'Times New Roman', serif; }
+    .spoiler-hidden { filter: blur(7px); user-select: none; transition: filter 0.2s ease; }
+    .spoiler-hidden:hover { filter: blur(0px); }
+    [contenteditable="true"]:focus {
+      outline: 2px dashed #38bdf8;
+      background-color: rgba(56, 189, 248, 0.08);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-chalkboard text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+  <!-- 頂部功能導航列 -->
+  <header class="bg-slate-900/90 border-b border-slate-700/60 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 backdrop-blur">
+    <div class="flex items-center gap-3">
+      <span class="bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-md tracking-wider">理化・酸鹼鹽</span>
+      <h1 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+        <span>題號 12</span>
+        <span class="text-xs text-slate-400 font-normal">| 氫氧化鈉的保存與反應特性</span>
+      </h1>
+    </div>
+
+    <!-- 課堂投影功能控制鈕 -->
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" id="btn-theme" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition">
+        <span>🌓</span> 模式切換
+      </button>
+      <button onclick="toggleSpoiler()" id="btn-spoiler" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition">
+        <span>👁️</span> 防劇透：<span id="spoiler-status">開</span>
+      </button>
+      <button onclick="toggleEditMode()" id="btn-edit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700 flex items-center gap-1.5 transition">
+        <span>✏️</span> 編輯內容 (E)
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-md flex items-center gap-1.5 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主舞台：左題右解 (5:7 網格架構) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- ==================== 左側 5 欄：題目、選項與微觀實驗沙盒 ==================== -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 題幹卡片 -->
+      <div class="bg-chalkboardCard p-5 rounded-xl border border-slate-700/70 shadow-lg">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-semibold text-sky-400 tracking-wide uppercase">Question Stem</span>
+          <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text" contenteditable="false">
+          12. 實驗室的氫氧化鈉不使用時，必須密封保存，主要是避免吸收空氣中的何種成分而變質？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕（嚴格依 A -> B -> C -> D 排列） -->
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+          <span>點擊選項查看診斷（快捷鍵 A / B / C / D）</span>
+          <button onclick="resetToKeyAnalysis()" class="text-sky-400 hover:underline">返回關鍵解析 (Esc)</button>
+        </div>
+
+        <!-- 選項 A -->
+        <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-sky-400 font-bold flex items-center justify-center border border-slate-700 group-hover:border-sky-500">A</span>
+            <span class="text-lg font-semibold text-slate-200">水氣</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 spoiler-target">正確答案</span>
+        </button>
+
+        <!-- 選項 B -->
+        <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700 group-hover:border-rose-500">B</span>
+            <span class="text-lg font-semibold text-slate-200">氮氣</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">迷思分析</span>
+        </button>
+
+        <!-- 選項 C -->
+        <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-amber-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700 group-hover:border-amber-500">C</span>
+            <span class="text-lg font-semibold text-slate-200">氧氣</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">常見直覺盲點</span>
+        </button>
+
+        <!-- 選項 D -->
+        <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700 group-hover:border-rose-500">D</span>
+            <span class="text-lg font-semibold text-slate-200">氫氣</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">迷思分析</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 (SVG 互動模擬) -->
+      <div class="bg-chalkboardCard p-4 rounded-xl border border-slate-700/70 shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔬</span> 微觀實驗沙盒：暴露空氣中的動態變化
+          </span>
+          <div class="flex gap-1.5 text-xs">
+            <button onclick="setSandboxState('wet')" id="sb-btn-wet" class="px-2 py-1 rounded bg-sky-600 text-white font-medium transition">① 潮解(水氣)</button>
+            <button onclick="setSandboxState('co2')" id="sb-btn-co2" class="px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 transition">② 變質(CO₂)</button>
+            <button onclick="setSandboxState('seal')" id="sb-btn-seal" class="px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 transition">③ 密封保存</button>
+          </div>
+        </div>
+
+        <!-- 視覺呈現區 -->
+        <div class="h-44 bg-slate-900 rounded-lg border border-slate-800 relative overflow-hidden flex items-center justify-center">
+          <svg id="sandbox-svg" class="w-full h-full" viewBox="0 0 400 180">
+            <!-- 培養皿底座 -->
+            <ellipse cx="200" cy="140" rx="140" ry="25" fill="#334155" stroke="#64748b" stroke-width="2"/>
+            <ellipse cx="200" cy="138" rx="130" ry="20" fill="#1e293b"/>
+            
+            <!-- NaOH 固體顆粒群 (初始狀態) -->
+            <g id="naoh-pellets">
+              <ellipse cx="180" cy="135" rx="16" ry="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+              <ellipse cx="215" cy="134" rx="18" ry="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <ellipse cx="200" cy="130" rx="15" ry="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+              <ellipse cx="160" cy="137" rx="14" ry="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+              <ellipse cx="235" cy="137" rx="15" ry="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+            </g>
+
+            <!-- 潮解液體層 (透明水膜) -->
+            <ellipse id="deliquescent-pool" cx="200" cy="136" rx="90" ry="16" fill="#38bdf8" fill-opacity="0.35" class="transition-all duration-500"/>
+
+            <!-- 動態微觀粒子群 -->
+            <g id="floating-particles">
+              <!-- 水氣分子 H2O (藍色) -->
+              <g class="animate-pulse">
+                <circle cx="120" cy="50" r="5" fill="#38bdf8"/>
+                <text x="130" y="54" fill="#7dd3fc" font-size="11" font-family="sans-serif">H₂O 水氣</text>
+                <path d="M 120 60 L 160 110" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3"/>
+              </g>
+              <g class="animate-pulse">
+                <circle cx="280" cy="40" r="5" fill="#38bdf8"/>
+                <text x="290" y="44" fill="#7dd3fc" font-size="11" font-family="sans-serif">H₂O</text>
+                <path d="M 280 50 L 230 115" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3"/>
+              </g>
+            </g>
+
+            <!-- 狀態文字說明 -->
+            <rect x="10" y="10" width="380" height="26" rx="5" fill="rgba(15, 23, 42, 0.85)"/>
+            <text id="sandbox-desc" x="200" y="27" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">
+              【步驟一：潮解】吸收空氣中水氣，固體表面融化為飽和強鹼水溶液
+            </text>
+          </svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 右側 7 欄：主舞台（關鍵解析 / 聚焦診斷） ==================== -->
+    <section class="lg:col-span-7 bg-chalkboardCard rounded-xl border border-slate-700/70 p-6 shadow-xl min-h-[560px] flex flex-col justify-between">
+      
+      <!-- 內容展示容器 -->
+      <div id="display-container" class="custom-scrollbar overflow-y-auto pr-1">
+
+        <!-- ===== 預設狀態：關鍵解析 ===== -->
+        <div id="view-default" class="flex flex-col gap-5">
+          <div class="border-b border-slate-700 pb-3 flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-sky-400 flex items-center gap-2">
+              <span>🎯</span> 核心關鍵解析 (Key Analysis)
+            </h2>
+            <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded">觀念總整理</span>
+          </div>
+
+          <!-- 核心條件拆解 -->
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 flex flex-col gap-2">
+            <div class="text-sm font-bold text-slate-300 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              題幹關鍵字拆解：為什麼必須「密封」？
+            </div>
+            <p class="text-base text-slate-300 leading-relaxed pl-4">
+              氫氧化鈉 (<span class="font-math text-sky-300">NaOH</span>) 暴露於空氣中會依序發生兩大現象：
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-1">
+              <div class="bg-slate-800/70 p-3 rounded-lg border-l-4 border-sky-400">
+                <div class="text-sm font-bold text-sky-300">① 物理變化：潮解</div>
+                <div class="text-xs text-slate-300 mt-1">極易吸收空氣中的<strong>「水氣」</strong>，表面逐漸潮濕溶解成高濃度強鹼溶液。</div>
+              </div>
+              <div class="bg-slate-800/70 p-3 rounded-lg border-l-4 border-rose-400">
+                <div class="text-sm font-bold text-rose-300">② 化學變化：變質</div>
+                <div class="text-xs text-slate-300 mt-1">潮解後的水溶液進一步吸收空氣中<strong>「二氧化碳」</strong>，生成白色碳酸鈉固體：</div>
+                <div class="text-xs font-math text-amber-300 mt-1">2NaOH + CO₂ → Na₂CO₃ + H₂O</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 秒殺快篩矩陣 -->
+          <div class="flex flex-col gap-2">
+            <div class="text-sm font-bold text-slate-300 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              選項成分與氫氧化鈉反應快篩矩陣
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-slate-700">
+              <table class="w-full text-left text-sm text-slate-300">
+                <thead class="bg-slate-800/80 text-xs text-slate-400 uppercase">
+                  <tr>
+                    <th class="px-4 py-2.5">選項</th>
+                    <th class="px-4 py-2.5">空氣成分</th>
+                    <th class="px-4 py-2.5">是否被 NaOH 吸收？</th>
+                    <th class="px-4 py-2.5">結果說明</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 bg-slate-900/50">
+                  <tr class="bg-emerald-950/20 font-medium">
+                    <td class="px-4 py-2.5 text-emerald-400 font-bold">(A)</td>
+                    <td class="px-4 py-2.5 text-slate-100 font-bold">水氣 (H₂O)</td>
+                    <td class="px-4 py-2.5 text-emerald-400 font-bold">✓ 強烈吸收</td>
+                    <td class="px-4 py-2.5 text-slate-300">產生潮解，促成變質的第一步</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-slate-400 font-bold">(B)</td>
+                    <td class="px-4 py-2.5">氮氣 (N₂)</td>
+                    <td class="px-4 py-2.5 text-rose-400">✗ 不吸收</td>
+                    <td class="px-4 py-2.5 text-slate-400">三鍵安定，常溫下不反應</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-slate-400 font-bold">(C)</td>
+                    <td class="px-4 py-2.5">氧氣 (O₂)</td>
+                    <td class="px-4 py-2.5 text-rose-400">✗ 不吸收</td>
+                    <td class="px-4 py-2.5 text-slate-400">NaOH 非還原劑，不被氧化</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-slate-400 font-bold">(D)</td>
+                    <td class="px-4 py-2.5">氫氣 (H₂)</td>
+                    <td class="px-4 py-2.5 text-rose-400">✗ 不吸收</td>
+                    <td class="px-4 py-2.5 text-slate-400">含量極微，且常溫不反應</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 解題結論 -->
+          <div class="bg-sky-950/40 border border-sky-800/60 p-4 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-sky-400 font-bold uppercase tracking-wider">破題結論</span>
+              <p class="text-base font-semibold text-slate-200 mt-0.5">
+                選項中無二氧化碳，吸收空氣中的<strong>「水氣」</strong>是導致其潮解變質的直接關鍵成分！
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400">本題正解</span>
+              <div class="text-2xl font-black text-emerald-400 spoiler-target">(A) 水氣</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 選項 A 聚焦診斷 ===== -->
+        <div id="view-A" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-emerald-500/40 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 font-black text-xl flex items-center justify-center border border-emerald-500/30">A</span>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (A) 水氣</h3>
+                <span class="text-xs text-emerald-400 font-semibold">【正解】科學推導正確</span>
+              </div>
+            </div>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">正確選項</span>
+          </div>
+
+          <!-- 核心推導大字體展示 -->
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-3">
+            <span class="text-xs font-bold text-emerald-400 tracking-wider uppercase">科學推導與現象</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100" contenteditable="false">
+              固體氫氧化鈉具有極強的<span class="text-sky-300 font-bold">吸濕性</span>。暴露於空氣中會迅速吸收空氣中的<span class="text-emerald-300 font-bold">水氣</span>而「潮解」，隨後溶解的水溶液吸收二氧化碳生成碳酸鈉而變質。
+            </p>
+          </div>
+
+          <!-- 【常見】直覺盲點 -->
+          <div class="bg-amber-950/20 border-l-4 border-amber-400 p-4 rounded-r-xl">
+            <div class="text-sm font-bold text-amber-300 flex items-center gap-2">
+              <span>⚠️</span>【常見】審題陷阱與迷思盲點
+            </div>
+            <p class="text-base text-slate-300 mt-2 leading-relaxed" contenteditable="false">
+              許多學生死記「氫氧化鈉變質是吸收二氧化碳」，看到題目四個選項沒有二氧化碳時便不知所措。請注意：<strong>潮解（吸水）是促使變質的第一步</strong>，本題選項中唯一能被氫氧化鈉主動吸收的空氣成分就是「水氣」！
+            </p>
+          </div>
+        </div>
+
+        <!-- ===== 選項 B 聚焦診斷 ===== -->
+        <div id="view-B" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 font-black text-xl flex items-center justify-center border border-rose-500/30">B</span>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (B) 氮氣</h3>
+                <span class="text-xs text-rose-400 font-semibold">【錯誤】化學性質安定</span>
+              </div>
+            </div>
+            <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">非誘因</span>
+          </div>
+
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-3">
+            <span class="text-xs font-bold text-rose-400 tracking-wider uppercase">核心漏洞</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100" contenteditable="false">
+              空氣中雖然含有約 78% 的氮氣 (<span class="font-math text-sky-300">N₂</span>)，但氮分子內具強固的<span class="text-rose-300 font-bold">氮氮三鍵</span>，常溫下化學性質極不活潑，完全不會與氫氧化鈉反應。
+            </p>
+          </div>
+
+          <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700">
+            <div class="text-sm font-bold text-slate-300">【常見】直覺盲點：</div>
+            <p class="text-base text-slate-400 mt-1 leading-relaxed" contenteditable="false">
+              學生容易有「空氣中含量最多的成分最容易產生反應」的直覺誤區，忽略了物質本身的化學活性。
+            </p>
+          </div>
+        </div>
+
+        <!-- ===== 選項 C 聚焦診斷 ===== -->
+        <div id="view-C" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-amber-500/40 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 font-black text-xl flex items-center justify-center border border-amber-500/30">C</span>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (C) 氧氣</h3>
+                <span class="text-xs text-amber-400 font-semibold">【最常見誘答陷阱】</span>
+              </div>
+            </div>
+            <span class="text-xs bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full font-bold">高頻錯選</span>
+          </div>
+
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-3">
+            <span class="text-xs font-bold text-amber-400 tracking-wider uppercase">核心漏洞</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100" contenteditable="false">
+              氫氧化鈉中的鈉已處於最高價態 (<span class="font-math text-sky-300">+1</span>)，變質過程為<span class="text-amber-300 font-bold">非氧化還原反應</span>，常溫下根本不與氧氣發生化學反應！
+            </p>
+          </div>
+
+          <div class="bg-amber-950/20 border-l-4 border-amber-400 p-4 rounded-r-xl">
+            <div class="text-sm font-bold text-amber-300 flex items-center gap-2">
+              <span>⚠️</span>【常見】生活經驗造成的認知偏誤
+            </div>
+            <p class="text-base text-slate-300 mt-2 leading-relaxed" contenteditable="false">
+              生活中的「鐵生鏽變質」、「食物腐敗」多半與空氣中的「氧氣」氧化有關，造成許多學生只要看到「變質」兩個字就直覺聯想氧氣，是本題最主要的誘答陷阱！
+            </p>
+          </div>
+        </div>
+
+        <!-- ===== 選項 D 聚焦診斷 ===== -->
+        <div id="view-D" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 font-black text-xl flex items-center justify-center border border-rose-500/30">D</span>
+              <div>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (D) 氫氣</h3>
+                <span class="text-xs text-rose-400 font-semibold">【錯誤】含量極微且不反應</span>
+              </div>
+            </div>
+            <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">非誘因</span>
+          </div>
+
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-3">
+            <span class="text-xs font-bold text-rose-400 tracking-wider uppercase">核心漏洞</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100" contenteditable="false">
+              乾燥空氣中氫氣 (<span class="font-math text-sky-300">H₂</span>) 體積分數僅約 <span class="text-slate-300 font-bold">0.00005%</span>，含量極低，且與氫氧化鈉不起化學作用。
+            </p>
+          </div>
+
+          <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700">
+            <div class="text-sm font-bold text-slate-300">【常見】字面直覺聯想：</div>
+            <p class="text-base text-slate-400 mt-1 leading-relaxed" contenteditable="false">
+              部分學生看到「氫」氧化鈉字面上有「氫」，產生無根據的文字配對聯想。
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 底部操作提示列 -->
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div>快捷鍵：<kbd class="bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">A</kbd> <kbd class="bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">B</kbd> <kbd class="bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">C</kbd> <kbd class="bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">D</kbd> 切換選項 | <kbd class="bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">Esc</kbd> 總覽</div>
+        <div class="text-slate-400">國中自然平時測驗教學看板</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript 核心互動邏輯 -->
+  <script>
+    let isSpoilerHidden = true;
+    let isEditing = false;
+    let currentOpt = null;
+
+    // 選項切換邏輯
+    function selectOption(opt) {
+      currentOpt = opt;
+      playBeep(440, 0.05);
+
+      // 按鈕外觀高亮切換
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const btn = document.getElementById('btn-opt-' + k);
+        if (k === opt) {
+          btn.classList.add('ring-2', 'ring-sky-400', 'bg-slate-800');
+        } else {
+          btn.classList.remove('ring-2', 'ring-sky-400', 'bg-slate-800');
+        }
+      });
+
+      // 右側顯示區域切換
+      document.getElementById('view-default').classList.add('hidden');
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const view = document.getElementById('view-' + k);
+        if (k === opt) {
+          view.classList.remove('hidden');
+          view.classList.add('flex');
+        } else {
+          view.classList.add('hidden');
+          view.classList.remove('flex');
+        }
+      });
+    }
+
+    // 重設回關鍵解析
+    function resetToKeyAnalysis() {
+      currentOpt = null;
+      playBeep(330, 0.04);
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const btn = document.getElementById('btn-opt-' + k);
+        btn.classList.remove('ring-2', 'ring-sky-400', 'bg-slate-800');
+        const view = document.getElementById('view-' + k);
+        view.classList.add('hidden');
+        view.classList.remove('flex');
+      });
+      const def = document.getElementById('view-default');
+      def.classList.remove('hidden');
+      def.classList.add('flex');
+    }
+
+    // 微觀實驗沙盒狀態切換
+    function setSandboxState(state) {
+      playBeep(520, 0.05);
+      const desc = document.getElementById('sandbox-desc');
+      const pool = document.getElementById('deliquescent-pool');
+      const particles = document.getElementById('floating-particles');
+      
+      // 按鈕樣式
+      ['wet', 'co2', 'seal'].forEach(s => {
+        const b = document.getElementById('sb-btn-' + s);
+        if (s === state) {
+          b.className = 'px-2 py-1 rounded bg-sky-600 text-white font-medium transition';
+        } else {
+          b.className = 'px-2 py-1 rounded bg-slate-800 text-slate-300 font-medium hover:bg-slate-700 transition';
+        }
+      });
+
+      if (state === 'wet') {
+        desc.textContent = '【步驟一：潮解】固體吸水氣，表面融化為高濃度強鹼水溶液';
+        desc.setAttribute('fill', '#38bdf8');
+        pool.setAttribute('fill', '#38bdf8');
+        pool.setAttribute('fill-opacity', '0.45');
+        particles.innerHTML = `
+          <g class="animate-pulse">
+            <circle cx="120" cy="50" r="5" fill="#38bdf8"/>
+            <text x="130" y="54" fill="#7dd3fc" font-size="11">H₂O 水氣</text>
+            <path d="M 120 60 L 160 110" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3"/>
+          </g>
+          <g class="animate-pulse">
+            <circle cx="280" cy="40" r="5" fill="#38bdf8"/>
+            <text x="290" y="44" fill="#7dd3fc" font-size="11">H₂O</text>
+            <path d="M 280 50 L 230 115" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3"/>
+          </g>
+        `;
+      } else if (state === 'co2') {
+        desc.textContent = '【步驟二：變質】強鹼水溶液吸收 CO₂ 生成白色 Na₂CO₃ 固體沉澱';
+        desc.setAttribute('fill', '#f43f5e');
+        pool.setAttribute('fill', '#f1f5f9');
+        pool.setAttribute('fill-opacity', '0.75');
+        particles.innerHTML = `
+          <g class="animate-pulse">
+            <circle cx="150" cy="45" r="5" fill="#f43f5e"/>
+            <text x="160" y="49" fill="#fda4af" font-size="11">CO₂ 二氧化碳</text>
+            <path d="M 150 55 L 180 120" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3,3"/>
+          </g>
+          <g class="animate-pulse">
+            <circle cx="250" cy="45" r="5" fill="#f43f5e"/>
+            <text x="260" y="49" fill="#fda4af" font-size="11">CO₂</text>
+            <path d="M 250 55 L 220 120" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3,3"/>
+          </g>
+        `;
+      } else if (state === 'seal') {
+        desc.textContent = '【密封保護】隔絕空氣中的水氣與二氧化碳，保持固體乾燥安定';
+        desc.setAttribute('fill', '#10b981');
+        pool.setAttribute('fill-opacity', '0');
+        particles.innerHTML = `
+          <rect x="90" y="70" width="220" height="2" fill="#10b981"/>
+          <text x="200" y="65" text-anchor="middle" fill="#34d399" font-size="11">── 密封屏障（隔絕氣體接觸）──</text>
+        `;
+      }
+    }
+
+    // 黑板投影與講義明亮模式切換
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        document.body.classList.remove('bg-chalkboard', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+      } else {
+        html.classList.add('dark');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        document.body.classList.add('bg-chalkboard', 'text-slate-100');
+      }
+    }
+
+    // 防劇透遮蔽切換
+    function toggleSpoiler() {
+      isSpoilerHidden = !isSpoilerHidden;
+      document.getElementById('spoiler-status').textContent = isSpoilerHidden ? '開' : '關';
+      document.querySelectorAll('.spoiler-target').forEach(el => {
+        if (isSpoilerHidden) {
+          el.classList.add('spoiler-hidden');
+        } else {
+          el.classList.remove('spoiler-hidden');
+        }
+      });
+    }
+
+    // 編輯模式
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('btn-edit');
+      btn.innerHTML = isEditing ? '<span>💾</span> 結束編輯' : '<span>✏️</span> 編輯內容 (E)';
+      btn.classList.toggle('bg-amber-600', isEditing);
+
+      const editables = document.querySelectorAll('#stem-text, [contenteditable]');
+      editables.forEach(el => {
+        el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+      });
+    }
+
+    // 一鍵匯出全新 HTML（免後端 Blob 下載）
+    function exportUpdatedHTML() {
+      if (isEditing) toggleEditMode();
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "q12.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // 鍵盤快捷鍵支援
+    window.addEventListener('keydown', (e) => {
+      if (e.target.isContentEditable || ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        e.preventDefault();
+        toggleEditMode();
+      }
+    });
+
+    // Web Audio API 離線操作音效（免加載音頻檔）
+    function playBeep(freq, duration) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (err) {}
+    }
+
+    // 初始化防劇透遮蔽
+    toggleSpoiler();
+  </script>
+</body>
+</html>

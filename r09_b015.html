@@ -1,0 +1,304 @@
+<!--
+  功能：國中理化平時測驗單題互動教學看板 (q15.html) - 鈉原子(Na)與鈉離子(Na+)微觀比較
+  代碼產生時間：2026-12-04 22:15
+  架構：方案 B (黑板投影模式 / 左題右解 / 原子模型微觀沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
+-->
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q15 互動教學看板 - 鈉離子與鈉原子的比較</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { chalkboard: '#0f172a', chalkboardCard: '#1e293b' } } }
+    }
+  </script>
+  <style>
+    .font-math { font-family: 'Cambria Math', 'Times New Roman', serif; }
+    .spoiler-hidden { filter: blur(7px); user-select: none; transition: filter 0.2s ease; }
+    .spoiler-hidden:hover { filter: blur(0px); }
+    [contenteditable="true"]:focus { outline: 2px dashed #38bdf8; background: rgba(56,189,248,0.08); border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-chalkboard text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+  <header class="bg-slate-900/90 border-b border-slate-700/60 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 backdrop-blur">
+    <div class="flex items-center gap-3">
+      <span class="bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-md tracking-wider">理化・微觀原子結構</span>
+      <h1 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+        <span>題號 15</span>
+        <span class="text-xs text-slate-400 font-normal">| 鈉原子 (Na) vs 鈉離子 (Na⁺)</span>
+      </h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">🌓 模式切換</button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700">👁️ 防劇透：<span id="spoiler-status">開</span></button>
+      <button onclick="toggleEditMode()" id="btn-edit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700">✏️ 編輯 (E)</button>
+      <button onclick="exportUpdatedHTML('q15.html')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-md">💾 匯出 HTML</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側 5 欄 -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+      <div class="bg-chalkboardCard p-5 rounded-xl border border-slate-700/70 shadow-lg">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-semibold text-rose-400 tracking-wide uppercase">Question Stem (選錯誤)</span>
+          <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text">
+          15. 有關鈉離子(Na⁺)和鈉原子(Na)的比較，下列敘述何者<span class="text-rose-400 underline decoration-2 underline-offset-4">錯誤</span>？
+        </p>
+      </div>
+
+      <!-- 選項群 -->
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+          <span>點擊選項查看診斷（快捷鍵 A / B / C / D）</span>
+          <button onclick="resetToKeyAnalysis()" class="text-sky-400 hover:underline">返回關鍵解析 (Esc)</button>
+        </div>
+
+        <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">A</span>
+            <span class="text-lg text-slate-200">兩者具有相同的質子數</span>
+          </div>
+          <span class="text-xs font-math text-slate-400">皆為 11 (正確)</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">B</span>
+            <span class="text-lg text-slate-200">兩者的化學性質不同</span>
+          </div>
+          <span class="text-xs font-medium text-slate-400">電子數不同 (正確)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">C</span>
+            <span class="text-lg text-slate-200">Na⁺ 比 Na 少一個電子</span>
+          </div>
+          <span class="text-xs font-math text-slate-400">10 vs 11 (正確)</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-rose-400 font-bold flex items-center justify-center border border-slate-700">D</span>
+            <span class="text-lg text-slate-200">Na⁺ 比 Na 更容易與水反應</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 spoiler-target">本題正解</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒：電子層與活性對照 -->
+      <div class="bg-chalkboardCard p-4 rounded-xl border border-slate-700/70 shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sky-400 flex items-center gap-1.5">🔬 微觀沙盒：電子排列與活性</span>
+          <div class="flex gap-1.5 text-xs">
+            <button onclick="setAtomState('na')" id="btn-state-na" class="px-2.5 py-1 rounded bg-amber-600 text-white font-medium">鈉原子 (Na)</button>
+            <button onclick="setAtomState('na_plus')" id="btn-state-naplus" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-medium">鈉離子 (Na⁺)</button>
+          </div>
+        </div>
+
+        <div class="h-44 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center p-2 relative">
+          <svg class="w-full h-full" viewBox="0 0 360 160">
+            <!-- 原子核 -->
+            <circle cx="180" cy="80" r="16" fill="#e11d48"/>
+            <text x="180" y="84" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">11 P⁺</text>
+            <!-- 內軌道 (2e) -->
+            <circle cx="180" cy="80" r="30" fill="none" stroke="#475569" stroke-width="1.5"/>
+            <!-- 第二層軌道 (8e) -->
+            <circle cx="180" cy="80" r="48" fill="none" stroke="#475569" stroke-width="1.5"/>
+            <!-- 最外層軌道 (1e or none) -->
+            <circle id="outer-orbit" cx="180" cy="80" r="64" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <!-- 價電子 -->
+            <g id="valence-electron">
+              <circle cx="244" cy="80" r="5" fill="#facc15"/>
+              <text x="252" y="84" fill="#facc15" font-size="10">1e⁻ (活性極高)</text>
+            </g>
+            <!-- 狀態說明文字 -->
+            <rect x="10" y="132" width="340" height="24" rx="4" fill="rgba(15,23,42,0.85)"/>
+            <text id="atom-desc" x="180" y="148" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="bold">
+              鈉原子 Na：具有 1 個價電子，極不穩定，遇水劇烈反應產生 H₂！
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側 7 欄 -->
+    <section class="lg:col-span-7 bg-chalkboardCard rounded-xl border border-slate-700/70 p-6 shadow-xl min-h-[560px] flex flex-col justify-between">
+      <div id="display-container">
+        
+        <!-- 預設：關鍵解析 -->
+        <div id="view-default" class="flex flex-col gap-5">
+          <div class="border-b border-slate-700 pb-3 flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-sky-400">🎯 核心關鍵解析 (Key Analysis)</h2>
+            <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded">微觀結構對照</span>
+          </div>
+
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="text-sm font-bold text-slate-200">⚛️ 鈉原子與鈉離子核心對照表：</div>
+            <div class="overflow-x-auto rounded-lg border border-slate-700">
+              <table class="w-full text-left text-sm text-slate-300">
+                <thead class="bg-slate-800/80 text-xs text-slate-400">
+                  <tr><th class="p-2.5">比較項目</th><th class="p-2.5">鈉原子 (Na)</th><th class="p-2.5">鈉離子 (Na⁺)</th><th class="p-2.5">科學說明</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 bg-slate-900/50 text-xs">
+                  <tr><td class="p-2.5 font-bold">質子數 (原子序)</td><td class="p-2.5 font-math">11</td><td class="p-2.5 font-math">11</td><td class="p-2.5 text-slate-400">同為鈉元素，質子數必相同</td></tr>
+                  <tr><td class="p-2.5 font-bold">電子數</td><td class="p-2.5 font-math">11 個 (2, 8, 1)</td><td class="p-2.5 font-math">10 個 (2, 8)</td><td class="p-2.5 text-sky-300">Na⁺ 失去 1 個最外層價電子</td></tr>
+                  <tr><td class="p-2.5 font-bold">電性</td><td class="p-2.5">電中性</td><td class="p-2.5">帶 1 個正電荷</td><td class="p-2.5 text-slate-400">質子數 > 電子數</td></tr>
+                  <tr class="bg-rose-950/20"><td class="p-2.5 font-bold text-rose-400">與水反應活性</td><td class="p-2.5 font-bold text-amber-300">劇烈反應，產生 H₂</td><td class="p-2.5 font-bold text-emerald-400">極安定，穩定溶於水</td><td class="p-2.5 text-rose-300">Na⁺ 已具鈍氣安定排列</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-rose-950/30 border border-rose-800/50 p-4 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-rose-400 font-bold uppercase">秒殺判準</span>
+              <p class="text-base font-semibold text-slate-200 mt-0.5">食鹽水中的就是 Na⁺，每天喝都非常安全；但丟一塊金屬 Na 入水會劇烈起火爆炸！</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400">本題選錯誤者</span>
+              <div class="text-2xl font-black text-rose-400 spoiler-target">(D)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 選項 D 診斷 (正解) -->
+        <div id="view-D" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-9 h-9 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold">D</span>
+              選項 (D) Na⁺ 比 Na 更容易與水反應
+            </h3>
+            <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">敘述錯誤</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
+            <span class="text-xs font-bold text-rose-400 tracking-wider">核心科學漏洞</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100">
+              <span class="text-amber-300 font-bold">金屬鈉 (Na)</span> 活性極大，遇水立即起火燃燒產生 <span class="font-math text-sky-300">H₂</span>；而 <span class="text-emerald-400 font-bold">鈉離子 (Na⁺)</span> 最外層已填滿 8 個電子，結構如鈍氣氖 (<span class="font-math">Ne</span>) 般極度安定，可<span class="text-sky-300 font-bold">穩定存在於水中</span>不發生反應！
+            </p>
+          </div>
+          <div class="bg-amber-950/20 border-l-4 border-amber-400 p-4 rounded-r-xl">
+            <div class="text-sm font-bold text-amber-300">⚠️【常見】直覺盲點：</div>
+            <p class="text-base text-slate-300 mt-1">許多學生常將「金屬鈉遇水的劇烈爆炸性」直接移植到「鈉離子」上，誤以為離子活性一定比原子大，忘記生活中食鹽水 (<span class="font-math">NaCl</span>) 裡充滿了鈉離子。</p>
+          </div>
+        </div>
+
+        <!-- 選項 A 診斷 -->
+        <div id="view-A" class="hidden flex-col gap-4">
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (A) 兩者具有相同的質子數</h3>
+          <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
+            正確。決定元素種類的是<span class="text-sky-300 font-bold">原子核內的質子數</span>。只要是「鈉」，其原子序必為 11，質子數均為 11，形成離子僅涉及外層電子得失，核內質子數不變。
+          </p>
+        </div>
+
+        <!-- 選項 B 診斷 -->
+        <div id="view-B" class="hidden flex-col gap-4">
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (B) 兩者的化學性質不同</h3>
+          <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
+            正確。化學性質主要由<span class="text-amber-300 font-bold">最外層價電子數</span>決定。Na 最外層有 1 個電子，活潑易失電子；Na⁺ 最外層為 8 電子安定鈍氣構型，故兩者化學性質截然不同。
+          </p>
+        </div>
+
+        <!-- 選項 C 診斷 -->
+        <div id="view-C" class="hidden flex-col gap-4">
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (C) Na⁺ 比 Na 少一個電子</h3>
+          <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
+            正確。鈉原子 (<span class="font-math">Na</span>) 有 11 個電子，失去 1 個帶負電的電子後帶 1 個正電荷，形成鈉離子 (<span class="font-math text-sky-300">Na⁺</span>，含 10 個電子)。
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div>快捷鍵：<kbd class="bg-slate-800 px-1 py-0.5 rounded">A</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">B</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">C</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">D</kbd> 選項 | <kbd class="bg-slate-800 px-1 py-0.5 rounded">Esc</kbd> 總覽</div>
+        <div>國中理化平時測驗教學看板</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let isSpoilerHidden = true, isEditing = false;
+    function selectOption(opt) {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-2', k === opt);
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-sky-400', k === opt);
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.toggle('hidden', k !== opt); view.classList.toggle('flex', k === opt); }
+      });
+      document.getElementById('view-default').classList.add('hidden');
+    }
+    function resetToKeyAnalysis() {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.remove('ring-2', 'ring-sky-400');
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.add('hidden'); view.classList.remove('flex'); }
+      });
+      document.getElementById('view-default').classList.remove('hidden');
+    }
+    function setAtomState(state) {
+      const outerOrbit = document.getElementById('outer-orbit');
+      const valElec = document.getElementById('valence-electron');
+      const desc = document.getElementById('atom-desc');
+      const btnNa = document.getElementById('btn-state-na');
+      const btnNaPlus = document.getElementById('btn-state-naplus');
+      if (state === 'na') {
+        outerOrbit.style.display = 'block';
+        valElec.style.display = 'block';
+        desc.textContent = '鈉原子 Na：具有 1 個最外層價電子，極易失去電子，遇水劇烈反應產生 H₂！';
+        desc.setAttribute('fill', '#f59e0b');
+        btnNa.className = 'px-2.5 py-1 rounded bg-amber-600 text-white font-medium';
+        btnNaPlus.className = 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-medium';
+      } else {
+        outerOrbit.style.display = 'none';
+        valElec.style.display = 'none';
+        desc.textContent = '鈉離子 Na⁺：已失去最外層電子，具 8 電子鈍氣安定排列，穩定溶於水！';
+        desc.setAttribute('fill', '#10b981');
+        btnNa.className = 'px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-medium';
+        btnNaPlus.className = 'px-2.5 py-1 rounded bg-emerald-600 text-white font-medium';
+      }
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('bg-chalkboard');
+      document.body.classList.toggle('bg-slate-100');
+      document.body.classList.toggle('text-slate-100');
+      document.body.classList.toggle('text-slate-900');
+    }
+    function toggleSpoiler() {
+      isSpoilerHidden = !isSpoilerHidden;
+      document.getElementById('spoiler-status').textContent = isSpoilerHidden ? '開' : '關';
+      document.querySelectorAll('.spoiler-target').forEach(el => el.classList.toggle('spoiler-hidden', isSpoilerHidden));
+    }
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      document.getElementById('btn-edit').textContent = isEditing ? '💾 結束編輯' : '✏️ 編輯 (E)';
+      document.querySelectorAll('#stem-text, [contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+    }
+    function exportUpdatedHTML(filename) {
+      if (isEditing) toggleEditMode();
+      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.target.isContentEditable) return;
+      const k = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(k)) selectOption(k);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (k === 'E') { e.preventDefault(); toggleEditMode(); }
+    });
+    toggleSpoiler();
+  </script>
+</body>
+</html>

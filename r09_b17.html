@@ -1,0 +1,342 @@
+<!--
+  功能：國中理化平時測驗單題互動教學看板 (q17.html) - 鹼性溶液加水稀釋之 pH 值漸近規律
+  代碼產生時間：2026-12-05 10:26
+  架構：方案 B (黑板投影模式 / 左題右解 / 稀釋漸近曲線沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
+-->
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q17 互動教學看板 - 鹼液稀釋與 pH 值的極限變化</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { chalkboard: '#0f172a', chalkboardCard: '#1e293b' } } }
+    }
+  </script>
+  <style>
+    .font-math { font-family: 'Cambria Math', 'Times New Roman', serif; }
+    .spoiler-hidden { filter: blur(7px); user-select: none; transition: filter 0.2s ease; }
+    .spoiler-hidden:hover { filter: blur(0px); }
+    [contenteditable="true"]:focus { outline: 2px dashed #38bdf8; background: rgba(56,189,248,0.08); border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-chalkboard text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
+
+  <!-- 頂部功能導航列 -->
+  <header class="bg-slate-900/90 border-b border-slate-700/60 px-6 py-3 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 backdrop-blur">
+    <div class="flex items-center gap-3">
+      <span class="bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-md tracking-wider">理化・pH值與水溶液稀釋</span>
+      <h1 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+        <span>題號 17</span>
+        <span class="text-xs text-slate-400 font-normal">| 氫氧化鈉水溶液稀釋的漸近極限</span>
+      </h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">🌓 模式切換</button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700">👁️ 防劇透：<span id="spoiler-status">開</span></button>
+      <button onclick="toggleEditMode()" id="btn-edit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700">✏️ 編輯 (E)</button>
+      <button onclick="exportUpdatedHTML('q17.html')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-md">💾 匯出 HTML</button>
+    </div>
+  </header>
+
+  <!-- 主舞台 (左 5 : 右 7) -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側 5 欄 -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+      <div class="bg-chalkboardCard p-5 rounded-xl border border-slate-700/70 shadow-lg">
+        <div class="flex justify-between items-center mb-3">
+          <span class="text-xs font-semibold text-emerald-400 tracking-wide uppercase">Question Stem (選正確)</span>
+          <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text">
+          17. 將氫氧化鈉溶液一直加水稀釋，當水加得越多時，關於溶液pH值變化的敘述，下列何者<span class="text-emerald-400 underline decoration-2 underline-offset-4">正確</span>？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 -->
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+          <span>點擊選項查看診斷（快捷鍵 A / B / C / D）</span>
+          <button onclick="resetToKeyAnalysis()" class="text-sky-400 hover:underline">返回關鍵解析 (Esc)</button>
+        </div>
+
+        <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">A</span>
+            <span class="text-lg text-slate-200">pH值越來越大，有可能大於7</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">方向相反</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">B</span>
+            <span class="text-lg text-slate-200">pH值越來越大，但不會大於7</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">方向相反</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-amber-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">C</span>
+            <span class="text-lg text-slate-200">pH值越來越小，有可能小於7</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">常見高頻盲點</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-emerald-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-emerald-400 font-bold flex items-center justify-center border border-slate-700">D</span>
+            <span class="text-lg text-slate-200">pH值越來越小，但不會小於7</span>
+          </div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 spoiler-target">本題正解</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒：稀釋曲線與極限漸近線 -->
+      <div class="bg-chalkboardCard p-4 rounded-xl border border-slate-700/70 shadow-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sky-400 flex items-center gap-1.5">🔬 稀釋過程動態模擬 (pH 漸近線)</span>
+          <div class="flex gap-1 text-xs">
+            <button onclick="setDilutionStep(1)" id="dil-btn-1" class="px-2 py-0.5 rounded bg-sky-600 text-white font-medium">原液(pH 13)</button>
+            <button onclick="setDilutionStep(2)" id="dil-btn-2" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">加水10倍</button>
+            <button onclick="setDilutionStep(3)" id="dil-btn-3" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">加水萬倍</button>
+            <button onclick="setDilutionStep(4)" id="dil-btn-4" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">無限加水</button>
+          </div>
+        </div>
+
+        <div class="h-44 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center p-2 relative">
+          <svg class="w-full h-full" viewBox="0 0 360 160">
+            <!-- 坐標軸 -->
+            <line x1="40" y1="20" x2="40" y2="135" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="40" y1="135" x2="340" y2="135" stroke="#64748b" stroke-width="1.5"/>
+            <text x="35" y="15" text-anchor="end" fill="#94a3b8" font-size="10">pH</text>
+            <text x="340" y="150" text-anchor="end" fill="#94a3b8" font-size="10">加水量 (V)</text>
+
+            <!-- pH 刻度 -->
+            <text x="32" y="32" fill="#38bdf8" font-size="9" text-anchor="end">14</text>
+            <text x="32" y="42" fill="#7dd3fc" font-size="9" text-anchor="end">13</text>
+            <text x="32" y="85" fill="#facc15" font-size="9" text-anchor="end">7</text>
+            <text x="32" y="132" fill="#f43f5e" font-size="9" text-anchor="end">0</text>
+
+            <!-- 中性基準漸近線 pH = 7 (黃色虛線) -->
+            <line x1="40" y1="82" x2="330" y2="82" stroke="#eab308" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <text x="280" y="76" fill="#facc15" font-size="9">中性極限 (pH = 7)</text>
+
+            <!-- 稀釋曲線 (向下彎曲但永不穿透 y=82) -->
+            <path id="curve-path" d="M 40 42 Q 120 78, 330 81" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+
+            <!-- 當前指示點 -->
+            <circle id="indicator-point" cx="40" cy="42" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+
+            <!-- 狀態文字 -->
+            <rect x="55" y="100" width="280" height="26" rx="4" fill="rgba(15,23,42,0.9)"/>
+            <text id="dil-desc" x="195" y="117" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">
+              初始強鹼原液：[OH⁻] 很高，pH = 13
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側 7 欄 -->
+    <section class="lg:col-span-7 bg-chalkboardCard rounded-xl border border-slate-700/70 p-6 shadow-xl min-h-[560px] flex flex-col justify-between">
+      <div id="display-container">
+        
+        <!-- 預設：關鍵解析 -->
+        <div id="view-default" class="flex flex-col gap-5">
+          <div class="border-b border-slate-700 pb-3 flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-sky-400">🎯 核心關鍵解析 (Key Analysis)</h2>
+            <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded">觀念建立</span>
+          </div>
+
+          <div class="bg-slate-900/80 p-5 rounded-xl border border-slate-800 space-y-3">
+            <div class="text-sm font-bold text-slate-200">📉 稀釋的本質與 pH 連鎖效應：</div>
+            <div class="flex items-center justify-around py-3 bg-slate-800/80 rounded-lg border border-slate-700 text-center text-xs md:text-sm">
+              <div>加水稀釋 ➔<br><span class="text-sky-300 font-bold">溶液體積增加</span></div>
+              <div class="text-slate-500 text-lg">➔</div>
+              <div>[OH⁻] 濃度 ➔<br><span class="text-rose-400 font-bold">逐漸變小</span></div>
+              <div class="text-slate-500 text-lg">➔</div>
+              <div>鹼性 ➔<br><span class="text-amber-300 font-bold">逐漸減弱</span></div>
+              <div class="text-slate-500 text-lg">➔</div>
+              <div>pH 值 ➔<br><span class="text-emerald-400 font-bold">越來越小 (趨近7)</span></div>
+            </div>
+            
+            <div class="text-sm text-slate-300 leading-relaxed pt-1">
+              <strong>為何絕不可能小於 7？</strong><br>
+              水本身的解離：<span class="font-math text-sky-300">H₂O ⇌ H⁺ + OH⁻</span>。在常溫 25°C 下，純水自解離的 <span class="font-math">[H⁺] = 10⁻⁷ M</span>。<br>
+              加純水稀釋只能讓溶液「越來越接近純水（中性）」，<strong>加水絕不可能憑空生出多餘的 H⁺ 把它變成酸性水溶液！</strong>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-slate-800/60 p-3 rounded-lg border-l-4 border-sky-400">
+              <span class="font-bold text-sky-300">鹼液加水稀釋規則：</span>
+              <p class="text-slate-300 mt-1">鹼性變弱，pH 越來越小，以 <span class="text-amber-300 font-bold">pH = 7 為極限漸近線</span>（永不小於 7）。</p>
+            </div>
+            <div class="bg-slate-800/60 p-3 rounded-lg border-l-4 border-rose-400">
+              <span class="font-bold text-rose-300">酸液加水稀釋規則（對照）：</span>
+              <p class="text-slate-300 mt-1">酸性變弱，pH 越來越大，同樣以 <span class="text-amber-300 font-bold">pH = 7 為極限漸近線</span>（永不大於 7）。</p>
+            </div>
+          </div>
+
+          <div class="bg-emerald-950/30 border border-emerald-800/60 p-4 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-emerald-400 font-bold uppercase">秒殺判準</span>
+              <p class="text-base font-semibold text-slate-200 mt-0.5">加中性的水，結果只能趨向中性（pH 逼近 7），絕不可能逆轉成酸性！</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400">本題正解</span>
+              <div class="text-2xl font-black text-emerald-400 spoiler-target">(D)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 選項 D 診斷 (正解) -->
+        <div id="view-D" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-emerald-500/40 pb-3">
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">D</span>
+              選項 (D) pH值越來越小，但不會小於7
+            </h3>
+            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">正確選項</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
+            <span class="text-xs font-bold text-emerald-400 tracking-wider">科學推導與定論</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100">
+              鹼性溶液加水稀釋時，單位體積內的 <span class="font-math text-sky-300">OH⁻</span> 數目減少，鹼性減弱，因此 <span class="text-emerald-300 font-bold">pH 值逐漸下降</span>；但加水僅能逼近中性純水，在 25°C 下 <span class="text-amber-300 font-bold">極限值為 7，絕不可能小於 7</span>。
+            </p>
+          </div>
+        </div>
+
+        <!-- 選項 C 診斷 (最大誘答陷阱) -->
+        <div id="view-C" class="hidden flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-amber-500/40 pb-3">
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">C</span>
+              選項 (C) pH值越來越小，有可能小於7
+            </h3>
+            <span class="text-xs bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full font-bold">高頻直覺陷阱</span>
+          </div>
+          <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
+            <span class="text-xs font-bold text-rose-400 tracking-wider">核心科學漏洞</span>
+            <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100">
+              加水是稀釋，不是加酸！如果加水能讓 pH 小於 7，豈不是代表「把氫氧化鈉加水稀釋會自動變成鹽酸」？這完全違背物質守恆定律！
+            </p>
+          </div>
+          <div class="bg-amber-950/20 border-l-4 border-amber-400 p-4 rounded-r-xl">
+            <div class="text-sm font-bold text-amber-300">⚠️【常見】直覺盲點：</div>
+            <p class="text-base text-slate-300 mt-1">許多學生在數學思考上習慣將直線外推，以為「一直加水一直變小」，數值就會一路降穿 7 掉到酸性區間，忽略了水自解離平衡的化學物理界限。</p>
+          </div>
+        </div>
+
+        <!-- 選項 A / B 診斷 -->
+        <div id="view-A" class="hidden flex-col gap-4">
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (A) pH值越來越大，有可能大於7</h3>
+          <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
+            錯誤。pH 值越來越大代表「鹼性越來越強」，加水稀釋只會讓鹼性變弱，pH 值必然是「變小」。
+          </p>
+        </div>
+        <div id="view-B" class="hidden flex-col gap-4">
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (B) pH值越來越大，但不會大於7</h3>
+          <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
+            錯誤。氫氧化鈉原本就是強鹼（pH 原本就大於 7），且稀釋方向是 pH 變小，非變大。
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <div>快捷鍵：<kbd class="bg-slate-800 px-1 py-0.5 rounded">A</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">B</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">C</kbd> <kbd class="bg-slate-800 px-1 py-0.5 rounded">D</kbd> 選項 | <kbd class="bg-slate-800 px-1 py-0.5 rounded">Esc</kbd> 總覽</div>
+        <div>國中理化平時測驗教學看板</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let isSpoilerHidden = true, isEditing = false;
+    function selectOption(opt) {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-2', k === opt);
+        document.getElementById('btn-opt-' + k).classList.toggle('ring-sky-400', k === opt);
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.toggle('hidden', k !== opt); view.classList.toggle('flex', k === opt); }
+      });
+      document.getElementById('view-default').classList.add('hidden');
+      if (opt === 'D') setDilutionStep(4);
+      else if (opt === 'C') setDilutionStep(3);
+    }
+    function resetToKeyAnalysis() {
+      ['A','B','C','D'].forEach(k => {
+        document.getElementById('btn-opt-' + k).classList.remove('ring-2', 'ring-sky-400');
+        const view = document.getElementById('view-' + k);
+        if (view) { view.classList.add('hidden'); view.classList.remove('flex'); }
+      });
+      document.getElementById('view-default').classList.remove('hidden');
+    }
+    function setDilutionStep(step) {
+      [1,2,3,4].forEach(s => {
+        const btn = document.getElementById('dil-btn-1'.replace('1', s));
+        btn.className = (s === step) ? 'px-2 py-0.5 rounded bg-sky-600 text-white font-medium' : 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium';
+      });
+      const pt = document.getElementById('indicator-point');
+      const desc = document.getElementById('dil-desc');
+
+      if (step === 1) {
+        pt.setAttribute('cx', '40'); pt.setAttribute('cy', '42');
+        desc.textContent = '初始強鹼原液：[OH⁻] 很高，pH = 13';
+        desc.setAttribute('fill', '#38bdf8');
+      } else if (step === 2) {
+        pt.setAttribute('cx', '110'); pt.setAttribute('cy', '52');
+        desc.textContent = '稀釋 10 倍：[OH⁻] 降低，pH 下降至 12';
+        desc.setAttribute('fill', '#7dd3fc');
+      } else if (step === 3) {
+        pt.setAttribute('cx', '220'); pt.setAttribute('cy', '72');
+        desc.textContent = '稀釋 1 萬倍：pH 降至約 9，仍持續變小';
+        desc.setAttribute('fill', '#facc15');
+      } else if (step === 4) {
+        pt.setAttribute('cx', '310'); pt.setAttribute('cy', '81');
+        desc.textContent = '極限稀釋：受水自解離極限限制，無限逼近 7，絕不小於 7！';
+        desc.setAttribute('fill', '#34d399');
+      }
+    }
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      document.body.classList.toggle('bg-chalkboard');
+      document.body.classList.toggle('bg-slate-100');
+      document.body.classList.toggle('text-slate-100');
+      document.body.classList.toggle('text-slate-900');
+    }
+    function toggleSpoiler() {
+      isSpoilerHidden = !isSpoilerHidden;
+      document.getElementById('spoiler-status').textContent = isSpoilerHidden ? '開' : '關';
+      document.querySelectorAll('.spoiler-target').forEach(el => el.classList.toggle('spoiler-hidden', isSpoilerHidden));
+    }
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      document.getElementById('btn-edit').textContent = isEditing ? '💾 結束編輯' : '✏️ 編輯 (E)';
+      document.querySelectorAll('#stem-text, [contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
+    }
+    function exportUpdatedHTML(filename) {
+      if (isEditing) toggleEditMode();
+      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.target.isContentEditable) return;
+      const k = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(k)) selectOption(k);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (k === 'E') { e.preventDefault(); toggleEditMode(); }
+    });
+    toggleSpoiler();
+  </script>
+</body>
+</html>

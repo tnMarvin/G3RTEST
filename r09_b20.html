@@ -1,0 +1,561 @@
+<!-- 功能：國中理化平時測驗 Q20 互動教學看板（完全中和之氫離子與氫氧根離子莫耳數守恆） | 產生時間：2026-12-05 02:45 (修復模板字串跳脫問題) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - Q20</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode {
+      background-color: #121826;
+      color: #F3F4F6;
+    }
+    .light-mode {
+      background-color: #F8FAFC;
+      color: #1F2937;
+    }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .card-dark {
+      background-color: #1F293D;
+      border: 1px solid #374151;
+    }
+    .card-light {
+      background-color: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .option-btn {
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover {
+      transform: translateX(4px);
+    }
+    .option-btn.active {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 2px #38BDF8;
+    }
+    [contenteditable="true"]:focus {
+      outline: 2px dashed #38BDF8;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">國中理化・酸鹼鹽</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">第 20 題：完全中和的化學計量實質</h1>
+    </div>
+    
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總攬 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" id="themeBtn" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" id="spoilerBtn" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" id="editBtn" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 題幹區塊 -->
+      <div class="card-dark p-5 rounded-2xl" id="questionCard">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2 py-0.8 rounded bg-gray-700 text-gray-300">單一選擇題</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed mb-1" id="questionText" contenteditable="false">
+          20. 當酸和鹼發生中和反應，並完全中和時，下列敘述何者正確？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (A)(B)(C)(D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">A</span>
+            <span class="text-lg md:text-xl font-semibold">(A) 酸的體積等於鹼的體積</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">(B) 酸的質量等於鹼的質量</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">(C) 酸的莫耳數等於鹼的莫耳數</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">最大誘答</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">D</span>
+            <span class="text-lg md:text-xl font-bold">(D) 氫離子的莫耳數等於氫氧根離子的莫耳數</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="card-dark p-4 rounded-2xl flex-grow flex flex-col justify-between" id="sandboxCard">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚖️</span> 酸鹼粒子配對平衡天平
+          </span>
+          <div class="flex gap-1.5">
+            <button onclick="setPairingMode('monoprotic')" id="btnMono" class="text-xs px-2.5 py-1 rounded bg-sky-600 text-white font-medium">1價酸配1價鹼 (HCl+NaOH)</button>
+            <button onclick="setPairingMode('diprotic')" id="btnDi" class="text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium">2價酸配1價鹼 (H₂SO₄+NaOH)</button>
+          </div>
+        </div>
+
+        <!-- 互動視覺天平畫布 (SVG) -->
+        <div class="relative w-full h-48 bg-gray-900/90 rounded-xl overflow-hidden border border-gray-700 flex items-center justify-center p-2">
+          <svg id="sandboxSvg" viewBox="0 0 420 180" class="w-full h-full">
+            <!-- 天平支架 -->
+            <polygon points="210,50 195,150 225,150" fill="#475569"/>
+            <rect x="180" y="150" width="60" height="12" rx="4" fill="#334155"/>
+            <!-- 橫桿 (水平平衡狀態) -->
+            <rect x="50" y="46" width="320" height="8" rx="4" fill="#94A3B8"/>
+            <circle cx="210" cy="50" r="6" fill="#38BDF8"/>
+
+            <!-- 左秤盤 (H+ 提供端) -->
+            <g transform="translate(100, 50)">
+              <line x1="0" y1="4" x2="-35" y2="55" stroke="#94A3B8" stroke-width="1.5"/>
+              <line x1="0" y1="4" x2="35" y2="55" stroke="#94A3B8" stroke-width="1.5"/>
+              <ellipse cx="0" cy="55" rx="48" ry="10" fill="#334155" stroke="#64748B"/>
+              
+              <!-- 左盤粒子容器 -->
+              <g id="leftParticles">
+                <!-- 動態注入 -->
+              </g>
+              <text x="0" y="80" font-size="12" fill="#F87171" font-weight="bold" text-anchor="middle" id="leftLabel">酸解離出 H⁺</text>
+            </g>
+
+            <!-- 右秤盤 (OH- 提供端) -->
+            <g transform="translate(320, 50)">
+              <line x1="0" y1="4" x2="-35" y2="55" stroke="#94A3B8" stroke-width="1.5"/>
+              <line x1="0" y1="4" x2="35" y2="55" stroke="#94A3B8" stroke-width="1.5"/>
+              <ellipse cx="0" cy="55" rx="48" ry="10" fill="#334155" stroke="#64748B"/>
+              
+              <!-- 右盤粒子容器 -->
+              <g id="rightParticles">
+                <!-- 動態注入 -->
+              </g>
+              <text x="0" y="80" font-size="12" fill="#60A5FA" font-weight="bold" text-anchor="middle" id="rightLabel">鹼解離出 OH⁻</text>
+            </g>
+
+            <!-- 中間完全中和平衡標籤 -->
+            <text x="210" y="28" font-size="13" fill="#10B981" font-weight="bold" text-anchor="middle">
+              ★ 完全中和鐵則：莫耳數 n(H⁺) ＝ n(OH⁻)
+            </text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          平衡的核心是「H⁺ 與 OH⁻ 顆粒數相等」，酸與鹼分子的數量不一定要相同！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="card-dark p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between" id="rightStage">
+        
+        <div id="stageContent" class="spoiler-content">
+          <!-- 預設載入關鍵解析 -->
+        </div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <div class="text-xs text-gray-400 flex items-center gap-2">
+            <span>點選左側 (A)~(D) 檢視選項剖析</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "完全中和的唯一真理：n(H⁺) ＝ n(OH⁻)",
+        bodyHtml: `
+          <div class="space-y-6">
+            <!-- 核心黃金定律 -->
+            <div class="p-5 rounded-xl bg-gray-800/80 border border-gray-700">
+              <h4 class="text-base font-bold text-sky-300 mb-2">完全中和的科學本質</h4>
+              <p class="text-2xl font-mono text-emerald-300 font-bold tracking-wide">
+                1 個 H⁺ ＋ 1 個 OH⁻ → 1 個 H₂O
+              </p>
+              <p class="text-lg text-gray-200 mt-2 leading-relaxed">
+                完全中和意指水溶液中的 <strong class="text-rose-400">H⁺ 總莫耳數</strong> 恰好等於 <strong class="text-sky-400">OH⁻ 總莫耳數</strong>，兩者完全耗盡生成水。
+              </p>
+            </div>
+
+            <!-- 四維快篩矩陣 -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-700 text-base">
+                <thead>
+                  <tr class="bg-gray-800 text-gray-200 font-bold">
+                    <th class="p-3 border border-gray-700">物理化學量</th>
+                    <th class="p-3 border border-gray-700">完全中和時是否必相等？</th>
+                    <th class="p-3 border border-gray-700">反例 / 關鍵原因</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="text-gray-300">
+                    <td class="p-3 border border-gray-700 font-bold">(A) 溶液體積</td>
+                    <td class="p-3 border border-gray-700 text-rose-400 font-semibold">❌ 不一定相等</td>
+                    <td class="p-3 border border-gray-700">由配製濃度決定（如 2M 鹽酸只需 1M 鹼的一半體積）</td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="p-3 border border-gray-700 font-bold">(B) 物質質量</td>
+                    <td class="p-3 border border-gray-700 text-rose-400 font-semibold">❌ 不一定相等</td>
+                    <td class="p-3 border border-gray-700">各酸與鹼的分子量不同（質量 = 莫耳數 × 分子量）</td>
+                  </tr>
+                  <tr class="text-gray-300">
+                    <td class="p-3 border border-gray-700 font-bold">(C) 酸鹼莫耳數</td>
+                    <td class="p-3 border border-gray-700 text-amber-400 font-semibold">❌ 不一定相等 (陷阱)</td>
+                    <td class="p-3 border border-gray-700">1 莫耳 H₂SO₄ (提供 2 莫耳 H⁺) 需要 <strong>2 莫耳</strong> NaOH 才能中和！</td>
+                  </tr>
+                  <tr class="bg-emerald-900/20 text-emerald-300 font-bold">
+                    <td class="p-3 border border-gray-700">(D) 離子莫耳數</td>
+                    <td class="p-3 border border-gray-700 text-emerald-400 font-black">✅ 必定嚴格相等</td>
+                    <td class="p-3 border border-gray-700">離子反應本質就是 1:1 結合成水：n(H⁺) = n(OH⁻)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 課堂口訣 -->
+            <div class="p-4 rounded-xl bg-sky-950/30 border border-sky-500/30">
+              <span class="text-xs font-bold text-sky-400 uppercase tracking-wider block mb-1">秒殺口訣</span>
+              <p class="text-xl font-bold text-sky-200">「比離子莫耳數，不比酸鹼瓶子數；莫耳相等才中和，體積質量看配方！」</p>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 酸的體積等於鹼的體積【錯誤・體積受濃度影響】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-300 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                溶液體積的大小取決於該溶液的<strong>濃度 (M)</strong>：<br>
+                <span class="text-amber-300 font-bold">莫耳數 ＝ 體積 (L) × 體積莫耳濃度 (M)</span><br>
+                若用 2M 鹽酸去中和 1M 氫氧化鈉，酸只需 <strong>一半的體積</strong> 就能提供等量的 H⁺。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-300 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                學生在日常生活直覺中常以為「中和就是一人倒一半、等體積對調」，忽略了濃度不同的酸鹼溶液體積絕不會相等。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 酸的質量等於鹼的質量【錯誤・分子量各不相同】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-300 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                化學反應遵循的是<strong>「粒子個數（莫耳數）」</strong>，不是宏觀的質量：<br>
+                <span class="text-amber-300 font-bold">質量 ＝ 莫耳數 × 分子量</span><br>
+                例如 HCl 分子量為 36.5，NaOH 分子量為 40。即使以 1:1 莫耳數完全中和，反應掉的 HCl 是 36.5克，NaOH 是 40克，質量根本不相等！
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-300 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                混淆了「質量守恆定律」與「反應物彼此質量相等」。質量守恆是「反應前總質量 = 反應後總質量」，絕不代表參與反應的酸與鹼質量必須一樣重。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見最大誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 酸的莫耳數等於鹼的莫耳數【常見誘答・忽略酸鹼元數】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-300 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                並非所有的酸和鹼都是「1:1」提供離子！<br>
+                • <strong>一元酸/鹼：</strong>HCl、HNO₃、NaOH 各提供 1 個 H⁺ 或 OH⁻。<br>
+                • <strong>二元酸/鹼：</strong>H₂SO₄、Ca(OH)₂ 各提供 <strong>2 個</strong> H⁺ 或 OH⁻。<br>
+                【致命反例】：<br>
+                <span class="text-amber-300 font-bold">1 莫耳 H₂SO₄ 需要 2 莫耳 NaOH 才能完全中和！</span><br>
+                此時酸的莫耳數 (1 mol) ≠ 鹼的莫耳數 (2 mol)！
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-300 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                這是<strong>全卷失分率最高的陷阱選項</strong>！<br>
+                學生背誦了「中和反應莫耳數相等」，卻<strong>偷換概念</strong>，把「氫離子莫耳數 ＝ 氫氧根離子莫耳數」腦補成「酸的莫耳數 ＝ 鹼的莫耳數」，直接跳過二元酸的係數陷阱。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 氫離子的莫耳數等於氫氧根離子的莫耳數【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-300 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed text-gray-200">
+                1. <strong>實質定義：</strong>酸鹼中和的淨離子方程式為：<br>
+                <span class="text-amber-300 font-bold text-2xl">H⁺ + OH⁻ → H₂O</span><br>
+                2. 每 1 個 H⁺ 必定恰好消耗 1 個 OH⁻。<br>
+                3. 所謂「完全中和」，即溶液中的 H⁺ 與 OH⁻ 彼此完全反應耗盡，因此酸所解離出的 <strong>H⁺ 總莫耳數</strong>，必定<strong>嚴格等於</strong>鹼解離出的 <strong>OH⁻ 總莫耳數</strong>！
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-gray-800/80 border border-gray-700">
+              <span class="text-sm font-bold text-sky-400 block mb-1">計算公式推導</span>
+              <p class="text-lg text-gray-300 font-mono">
+                n(H⁺) = 酸莫耳數 × (每個酸分子解離出的 H⁺ 數)<br>
+                n(OH⁻) = 鹼莫耳數 × (每個鹼分子解離出的 OH⁻ 數)<br>
+                完全中和時：n(H⁺) ＝ n(OH⁻) 恆成立！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const btn = document.getElementById('btn' + k);
+        btn.classList.remove('active', 'border-sky-400', 'bg-sky-500/10');
+      });
+      const activeBtn = document.getElementById('btn' + opt);
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'border-sky-400', 'bg-sky-500/10');
+      }
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const btn = document.getElementById('btn' + k);
+        btn.classList.remove('active', 'border-sky-400', 'bg-sky-500/10');
+      });
+      renderStage('default');
+    }
+
+    function setPairingMode(mode) {
+      const leftP = document.getElementById('leftParticles');
+      const rightP = document.getElementById('rightParticles');
+      const leftL = document.getElementById('leftLabel');
+      const rightL = document.getElementById('rightLabel');
+      const btnMono = document.getElementById('btnMono');
+      const btnDi = document.getElementById('btnDi');
+      const caption = document.getElementById('sandboxCaption');
+
+      if (mode === 'monoprotic') {
+        btnMono.className = 'text-xs px-2.5 py-1 rounded bg-sky-600 text-white font-medium';
+        btnDi.className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium';
+        leftL.textContent = '1 mol HCl (提供 1 mol H⁺)';
+        rightL.textContent = '1 mol NaOH (提供 1 mol OH⁻)';
+        caption.textContent = '【一價酸配一價鹼】：酸與鹼 1:1，此時酸莫耳數剛好等於鹼莫耳數。';
+        
+        leftP.innerHTML = `
+          <circle cx="0" cy="40" r="14" fill="#EF4444" opacity="0.9"/>
+          <text x="0" y="44" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+        `;
+        rightP.innerHTML = `
+          <circle cx="0" cy="40" r="14" fill="#3B82F6" opacity="0.9"/>
+          <text x="0" y="44" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">OH⁻</text>
+        `;
+      } else {
+        btnDi.className = 'text-xs px-2.5 py-1 rounded bg-sky-600 text-white font-medium';
+        btnMono.className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium';
+        leftL.textContent = '1 mol H₂SO₄ (提供 2 mol H⁺)';
+        rightL.textContent = '2 mol NaOH (提供 2 mol OH⁻)';
+        caption.textContent = '【二價酸配一價鹼】：需要 2 瓶 NaOH 才能中和 1 瓶 H₂SO₄！酸鹼莫耳數 1≠2，但 H⁺與OH⁻仍為 2=2。';
+        
+        leftP.innerHTML = `
+          <circle cx="-16" cy="40" r="12" fill="#EF4444" opacity="0.9"/>
+          <text x="-16" y="44" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+          <circle cx="16" cy="40" r="12" fill="#EF4444" opacity="0.9"/>
+          <text x="16" y="44" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+        `;
+        rightP.innerHTML = `
+          <circle cx="-16" cy="40" r="12" fill="#3B82F6" opacity="0.9"/>
+          <text x="-16" y="44" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">OH⁻</text>
+          <circle cx="16" cy="40" r="12" fill="#3B82F6" opacity="0.9"/>
+          <text x="16" y="44" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">OH⁻</text>
+        `;
+      }
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      const qCard = document.getElementById('questionCard');
+      const sCard = document.getElementById('sandboxCard');
+      const rStage = document.getElementById('rightStage');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeText = document.getElementById('themeText');
+
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.className = 'light-mode min-h-screen flex flex-col p-4 md:p-6';
+        qCard.className = 'card-light p-5 rounded-2xl';
+        sCard.className = 'card-light p-4 rounded-2xl flex-grow flex flex-col justify-between';
+        rStage.className = 'card-light p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between';
+        themeIcon.textContent = '🌙';
+        themeText.textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.className = 'dark-mode min-h-screen flex flex-col p-4 md:p-6';
+        qCard.className = 'card-dark p-5 rounded-2xl';
+        sCard.className = 'card-dark p-4 rounded-2xl flex-grow flex flex-col justify-between';
+        rStage.className = 'card-dark p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between';
+        themeIcon.textContent = '☀️';
+        themeText.textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      const btnText = document.getElementById('editText');
+      const qText = document.getElementById('questionText');
+      const title = document.getElementById('pageTitle');
+      
+      qText.contentEditable = isEditing;
+      title.contentEditable = isEditing;
+      btnText.textContent = isEditing ? '完成編輯' : '編輯內容';
+      if (currentSelectedOption) {
+        renderStage(currentSelectedOption);
+      } else {
+        renderStage('default');
+      }
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "q20.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setPairingMode('diprotic');
+    };
+  </script>
+</body>
+</html>

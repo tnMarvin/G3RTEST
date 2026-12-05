@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 2 題 (Q02) 解析・電解質的定義與判別 - 國中自然科單元測驗</title>
+  <!--
+    功能：國中理化【電解質定義與物質分類判別】單題互動教學看板 (Q02)
+    代碼產生日期與時間：2026-12-04 12:55
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              900: '#14532d'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    [contenteditable="true"] {
+      outline: 2px dashed #38bdf8 !important;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(56, 189, 248, 0.08) !important;
+      cursor: text;
+    }
+    .option-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.15) !important;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transform: translateX(6px);
+    }
+    .bulb-glow {
+      filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 35px rgba(250, 204, 21, 0.6));
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- 頂部功能導航列 -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50 px-5 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- 左側題號與單元資訊 -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-all shadow-sm">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>返回入口網</span>
+        </a>
+        <div class="h-5 w-px bg-slate-700"></div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-black font-mono-code tracking-wider uppercase">Q02</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">國中理化・電解質與酸鹼鹽</span>
+          <h1 class="text-sm md:text-base font-bold text-white hidden sm:inline" editable="true">第 2 題：電解質的定義與判別原則</h1>
+        </div>
+      </div>
+
+      <!-- 右側工具區 -->
+      <div class="flex items-center gap-2">
+        <!-- 編輯模式切換 -->
+        <button id="editToggleBtn" onclick="toggleEditMode()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-amber-400 font-medium transition-colors">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span id="editBtnText">編輯內容</span>
+        </button>
+
+        <!-- 一鍵儲存匯出全新 HTML -->
+        <button onclick="exportUpdatedHTML('q02.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+          <i class="fa-solid fa-download"></i>
+          <span>匯出 q02.html</span>
+        </button>
+
+        <!-- 防劇透遮蔽開關 -->
+        <button id="maskToggleBtn" onclick="toggleSpoilerMask()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors" title="防劇透：遮蔽選項與正解">
+          <i id="maskIcon" class="fa-solid fa-eye-slash text-sky-400"></i>
+          <span id="maskText" class="hidden md:inline">防劇透</span>
+        </button>
+
+        <!-- 黑板投影/講義白底切換 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="切換黑板/白底模式">
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 主教學區：左側原題與檢驗沙盒，右側大字號選項聚焦 -->
+  <main class="max-w-7xl w-full mx-auto p-4 md:p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- 左側欄位：題目本文與視覺化實驗模擬器 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      
+      <!-- 試題卡片 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Question Content</span>
+          </div>
+          <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(A)</span>
+        </div>
+
+        <!-- 題幹文字 -->
+        <div class="space-y-3">
+          <p class="text-xl md:text-2xl font-black leading-relaxed text-slate-100" editable="true">
+            2. 下列有關電解質的敘述，何者正確？
+          </p>
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-sky-500/20 text-xs text-sky-300 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-sky-400"></i>
+            <span>考查重點：電解質三要素（化合物 ➔ 溶於水 ➔ 能導電）</span>
+          </div>
+        </div>
+
+        <!-- 四大選項按鈕組 -->
+        <div class="mt-5 space-y-2.5" id="optionsContainer">
+          
+          <!-- 選項 A (正解) -->
+          <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">A</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (A) 氯化氫通入水中後可以導電，故氯化氫是電解質
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[A]</span>
+          </button>
+
+          <!-- 選項 B -->
+          <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">B</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (B) 食鹽的晶體不能導電，故食鹽不是電解質
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[B]</span>
+          </button>
+
+          <!-- 選項 C -->
+          <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">C</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (C) 糖易溶於水，故糖水是電解質
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[C]</span>
+          </button>
+
+          <!-- 選項 D -->
+          <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-rose-500 group-hover:text-white transition-colors shrink-0">D</span>
+            <div class="flex-1">
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (D) 銀能夠導電，故銀是電解質
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[D]</span>
+          </button>
+
+        </div>
+
+        <!-- 快速重設回關鍵解析按鈕 -->
+        <button onclick="showKeyAnalysis()" class="mt-4 w-full py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/60 text-xs text-sky-400 font-medium flex items-center justify-center gap-1.5 transition-colors">
+          <i class="fa-solid fa-compass"></i>
+          <span>回到「關鍵解析」核心總覽 [Esc]</span>
+        </button>
+      </section>
+
+      <!-- 微觀實驗視覺模擬器：電解質三關濾網與導電度檢驗沙盒 -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-vial-circle-check text-brand-400"></i>
+            <span class="text-xs font-bold text-slate-300">物質導電與電解質檢驗儀</span>
+          </div>
+          <!-- 測試物質切換鈕 -->
+          <div class="flex rounded-lg bg-slate-950 p-1 border border-slate-800 text-xs">
+            <button id="testHclBtn" onclick="testSample('HCl')" class="px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all">
+              HCl水溶液
+            </button>
+            <button id="testNaclBtn" onclick="testSample('NaCl_solid')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              食鹽晶體
+            </button>
+            <button id="testSugarBtn" onclick="testSample('Sugar')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              糖水
+            </button>
+            <button id="testAgBtn" onclick="testSample('Ag')" class="px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all">
+              銀金屬
+            </button>
+          </div>
+        </div>
+
+        <!-- 畫布容器 -->
+        <div class="w-full h-56 bg-slate-950 rounded-xl border border-slate-800 relative overflow-hidden flex items-center justify-center">
+          
+          <svg id="circuitSvg" class="w-full h-full" viewBox="0 0 400 220">
+            <!-- 電源與導線 -->
+            <path d="M 120 70 L 120 25 L 280 25 L 280 70" stroke="#64748b" stroke-width="2.5" fill="none"/>
+            
+            <!-- 燈泡組 (置於頂部中央) -->
+            <g transform="translate(200, 25)">
+              <circle cx="0" cy="0" r="14" fill="#334155" id="bulbGlass" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M -5 10 L 5 10 L 3 15 L -3 15 Z" fill="#64748b"/>
+              <path d="M -4 2 Q 0 -6 4 2" stroke="#cbd5e1" stroke-width="1.5" fill="none" id="filament"/>
+              <text x="0" y="32" id="bulbStatusText" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="middle">不亮 (斷路/不導電)</text>
+            </g>
+
+            <!-- 兩側電極棒 -->
+            <rect x="112" y="70" width="16" height="90" rx="3" fill="#475569" stroke="#64748b" stroke-width="1"/>
+            <rect x="272" y="70" width="16" height="90" rx="3" fill="#475569" stroke="#64748b" stroke-width="1"/>
+            <text x="120" y="62" fill="#ef4444" font-size="11" font-weight="bold" text-anchor="middle">＋</text>
+            <text x="280" y="62" fill="#3b82f6" font-size="11" font-weight="bold" text-anchor="middle">－</text>
+
+            <!-- 測試容器/樣品台 (下方) -->
+            <rect x="80" y="100" width="240" height="95" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            
+            <!-- 樣品填色區塊 (可為水溶液或固體) -->
+            <path id="sampleBody" d="M 82 120 L 318 120 L 318 193 L 82 193 Z" fill="rgba(14, 165, 233, 0.2)"/>
+            
+            <!-- 樣品內部粒子/狀態示意文字 -->
+            <text x="200" y="145" id="sampleTitle" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">鹽酸 (HCl水溶液)</text>
+            <text x="200" y="168" id="sampleDesc" fill="#94a3b8" font-size="11" text-anchor="middle">解離出 H⁺ 與 Cl⁻ 自由離子 ➔ 形成通路</text>
+
+            <!-- 底部判定結果橫條 -->
+            <rect x="90" y="198" width="220" height="18" rx="4" id="judgmentBox" fill="#064e3b"/>
+            <text x="200" y="211" id="judgmentText" fill="#6ee7b7" font-size="10.5" font-weight="bold" text-anchor="middle">✅ 符合三要素：氯化氫是電解質！</text>
+          </svg>
+
+        </div>
+
+        <!-- 模擬器解說條 -->
+        <div class="mt-2 text-xs text-slate-400 flex items-center justify-between px-1">
+          <span id="simDesc">💡 點選上方樣品，即時驗證「是否為電解質」與「導電狀態」</span>
+          <span class="text-sky-400 font-mono text-[11px]">雙重條件：化合物 ＋ 溶水導電</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右側欄位：大字號單一選項深度診斷 / 關鍵解析主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl relative min-h-[580px] flex flex-col justify-between">
+        
+        <!-- 頂部標籤狀態 -->
+        <div>
+          <div class="flex items-center justify-between pb-4 border-b border-slate-800/80 mb-6">
+            <div class="flex items-center gap-3">
+              <span id="stageBadge" class="px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                關鍵解析
+              </span>
+              <span id="stageSubtitle" class="text-xs text-slate-400 font-medium">
+                點擊左側選項查看「大字號深度診斷與迷思拆解」
+              </span>
+            </div>
+            <button onclick="showKeyAnalysis()" class="text-xs text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-rotate-left"></i> 重設視圖
+            </button>
+          </div>
+
+          <!-- 動態置換內容舞台容器 -->
+          <div id="stageContent" class="space-y-6">
+            
+            <!-- 預設顯示：關鍵解析 -->
+            <div id="view-key-analysis" class="space-y-6">
+              
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl shrink-0">
+                  <i class="fa-solid fa-filter"></i>
+                </div>
+                <div>
+                  <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight" editable="true">
+                    電解質認證「黃金三關卡」
+                  </h2>
+                  <p class="text-base text-slate-400 mt-1" editable="true">
+                    判斷某物質是不是電解質，必須同時完全通過以下三層嚴格檢驗，缺一不可：
+                  </p>
+                </div>
+              </div>
+
+              <!-- 三大核心觀念拆解牌卡 (字體大、層次清晰) -->
+              <div class="grid grid-cols-1 gap-4 pt-2">
+                
+                <!-- 關卡 1 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-lg bg-sky-600/30 text-sky-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">關卡1</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-sky-300" editable="true">身分必須是「化合物」（純物質）</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      電解質一定是純物質中的<strong>化合物</strong>。<br>
+                      ❌ 元素單質直接出局：如金屬<strong>銀（Ag）</strong>、銅、石墨，雖然能導電但不是電解質！<br>
+                      ❌ 混合物直接出局：如<strong>糖水、食鹽水</strong>是溶液混合物，不能稱作電解質（電解質是溶質本體）！
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 關卡 2 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-lg bg-brand-600/30 text-brand-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">關卡2</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-brand-300" editable="true">狀態檢驗：溶於水（或熔融態）能導電</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      定義看的是<strong>「水溶液狀態」</strong>能否導電，而不是固態！<br>
+                      固態食鹽晶體（NaCl）離子被綁住不導電，但<strong>丟進水裡能導電</strong>，所以食鹽依然是電解質！
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 關卡 3 -->
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-lg bg-amber-600/30 text-amber-400 font-mono-code font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">關卡3</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-amber-300" editable="true">微觀本質：必須在水中「解離出離子」</h3>
+                    <p class="text-base text-slate-300 mt-1 leading-relaxed" editable="true">
+                      水能溶解並不等於能導電！<br>
+                      <strong>蔗糖、酒精</strong>雖然極易溶於水，但在水中以<strong>電中性分子</strong>分散，沒有離子，水溶液不導電，屬於「非電解質」。
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- 課堂引導提示 -->
+              <div class="p-3.5 rounded-xl bg-slate-800/40 border border-slate-700/60 text-xs md:text-sm text-slate-400 flex items-center justify-between">
+                <span>👉 請點選左側 <strong>(A)、(B)、(C)、(D)</strong> 進入個別選項的超大字號深度剖析！</span>
+                <span class="font-mono text-slate-500">快捷鍵：A / B / C / D / Esc</span>
+              </div>
+
+            </div>
+
+            <!-- 選項 A 專屬診斷 (正解) -->
+            <div id="view-opt-A" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">A</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">氯化氫通入水中可導電，故為電解質？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">符合電解質完整定義</p>
+                </div>
+              </div>
+
+              <!-- 正解核心推導 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-brand-950/20 border border-brand-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check"></i> 標準符合定義分析
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-brand-200 leading-relaxed" editable="true">
+                  氯化氫（HCl 氣體）是化合物，溶於水形成鹽酸，能完全解離導電，完全符合電解質定義！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-200">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                    <span><strong>第一關：</strong>HCl 氣體是由氫與氯化合而成的<strong>化合物</strong>（Pass）。</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                    <span><strong>第二關：</strong>通入水中形成水溶液（鹽酸），解離成 <code class="text-sky-300">H⁺</code> 與 <code class="text-red-300">Cl⁻</code> 自由離子，<strong>能夠導電</strong>（Pass）。</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 深度概念點撥 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-graduation-cap"></i> 老師隨堂提問補充
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  問學生：「純的乾燥 HCl 氣體或純液態 HCl 能不能導電？」<br>
+                  👉 答案是<strong>不能</strong>！因為分子化合物純液體中沒有自由離子。但只要<strong>「溶於水能導電」</strong>，它就是道道地地的電解質！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 B 專屬診斷 -->
+            <div id="view-opt-B" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">食鹽晶體不能導電，故不是電解質？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 觀念錯誤</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">固態不導電 vs 水溶液能導電的混淆</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 核心科學漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-red-200 leading-relaxed" editable="true">
+                  電解質「不是看固態導不導電」，而是看「溶於水形成水溶液」後能否導電！
+                </p>
+                <p class="text-base md:text-lg text-slate-300 mt-2 leading-relaxed" editable="true">
+                  食鹽晶體（NaCl 固體）雖然含有 <code class="text-sky-300">Na⁺</code> 與 <code class="text-red-300">Cl⁻</code>，但被強大離子鍵死死固定在晶格中，無法自由移動，因此<strong>固態不導電</strong>。<br>
+                  但只要將食鹽<strong>溶於水</strong>（或加熱熔化），離子散開自由移動即可導電，因此<strong>食鹽是標準的電解質</strong>！
+                </p>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-brain"></i> 學生常見直覺盲點
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  很多同學拿三用電表插食鹽罐，發現指針不動，就認定它不是電解質。請提醒同學：<strong>絕大多數離子化合物的固體本身都不導電</strong>，丟進水裡才是見真章的時刻！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 C 專屬診斷 -->
+            <div id="view-opt-C" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">C</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">糖易溶於水，故糖水是電解質？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">❌ 雙重錯誤</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">混合物誤稱 ＋ 溶水不導電</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 兩大致命邏輯盲點
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-amber-200 leading-relaxed" editable="true">
+                  錯誤一：糖水是混合物！錯誤二：溶解不代表會解離！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p><strong>1. 身分錯誤：</strong>「糖水」是糖加水的<strong>混合物</strong>，電解質必須是化合物（純物質），主體名稱就錯了！</p>
+                  <p><strong>2. 本質錯誤：</strong>「糖（蔗糖）」溶於水只是均勻散成電中性蔗糖分子（<code class="text-sky-300">C₁₂H₂₂O₁₁</code>），<strong>不會解離產生離子，水溶液完全不導電</strong>，屬於非電解質！</p>
+                </div>
+              </div>
+
+              <!-- 學生常見直覺迷思 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-skull-crossbones"></i> 考場陷阱語病
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  題目寫「易溶於水」純屬煙霧彈！<strong>「溶解度」與「導電度」毫無必然關係</strong>。例如硫酸鋇難溶於水，但微量溶於水部分完全解離，依然是電解質；糖極易溶解，卻是非電解質！
+                </p>
+              </div>
+            </div>
+
+            <!-- 選項 D 專屬診斷 (致命誘答) -->
+            <div id="view-opt-D" class="space-y-6 hidden">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center justify-center text-xl font-black font-mono-code">D</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">銀能夠導電，故銀是電解質？</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">⚠️ 全國常見大盲區</span>
+                  </div>
+                  <p class="text-sm text-slate-400 mt-0.5">金屬元素導電 vs 離子導電的本質差異</p>
+                </div>
+              </div>
+
+              <!-- 核心漏洞剖析 (22px 大字體) -->
+              <div class="p-5 rounded-2xl bg-rose-950/20 border border-rose-500/30 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 致命定義漏洞
+                </div>
+                <p class="text-xl md:text-2xl font-bold text-rose-200 leading-relaxed" editable="true">
+                  銀（Ag）是金屬「元素」，不是化合物！第一步就直接被刷掉！
+                </p>
+                <div class="pt-2 space-y-2 text-base md:text-lg text-slate-300">
+                  <p><strong>1. 定義第一條：</strong>電解質的前提是<strong>「化合物」</strong>。金屬（銀、銅、鐵）與石墨都是單質元素，絕不是電解質。</p>
+                  <p><strong>2. 導電機制根本不同：</strong></p>
+                  <ul class="list-disc list-inside ml-2 space-y-1 text-slate-200">
+                    <li>金屬（銀）導電：靠晶體中的<strong>「自由電子」</strong>流動（物理現象）。</li>
+                    <li>電解質水溶液導電：靠水中的<strong>「自由移動陰陽離子」</strong>泳動（伴隨化學反應）。</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 陷阱拆解 -->
+              <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-lightbulb"></i> 一秒打臉口訣
+                </div>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed" editable="true">
+                  <strong>「會導電的不一定是電解質；電解質自己固態時常常不會導電！」</strong><br>
+                  只要看到銀、銅、金、鋁、石墨等純元素，不用管它多會導電，在電解質題目裡直接打叉！
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 底部快捷按鈕組 -->
+        <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">快速切換：</span>
+            <button onclick="selectOption('A')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-brand-400 font-mono-code font-bold">A (正解)</button>
+            <button onclick="selectOption('B')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-mono-code font-bold">B</button>
+            <button onclick="selectOption('C')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-amber-400 font-mono-code font-bold">C</button>
+            <button onclick="selectOption('D')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-rose-400 font-mono-code font-bold">D (陷阱)</button>
+          </div>
+          <div class="text-xs text-slate-500 font-mono">
+            Focus: <span id="currentFocusIndicator" class="text-sky-400 font-bold">KEY-ANALYSIS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 底部版權 -->
+  <footer class="border-t border-slate-800 py-3 text-center text-xs text-slate-500 bg-slate-950">
+    <p>國中自然科互動解析系統 ｜ 零伺服器靜態架構 ｜ 支援 GitHub Pages 自動同步探針</p>
+  </footer>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    /**
+     * 狀態管理
+     */
+    let isEditMode = false;
+    let isSpoilerMasked = false;
+    let currentOption = null;
+    let currentSample = 'HCl';
+
+    // 音效合成器 (Web Audio API 零依賴，純離線運作)
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now); // A3
+          osc.frequency.linearRampToValueAtTime(146.83, now + 0.18); // D3
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {
+        // 音效失敗時靜默忽略
+      }
+    }
+
+    /**
+     * 選項點擊切換與聚焦邏輯
+     */
+    function selectOption(opt) {
+      currentOption = opt;
+      document.getElementById('currentFocusIndicator').textContent = `OPTION-${opt}`;
+
+      // 清除所有選項高亮樣式
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      // 隱藏所有視圖
+      document.getElementById('view-key-analysis').classList.add('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const targetBtn = document.getElementById(`btn-opt-${opt}`);
+      const stageBadge = document.getElementById('stageBadge');
+      const stageSubtitle = document.getElementById('stageSubtitle');
+
+      if (targetBtn) {
+        targetBtn.classList.add('option-active');
+      }
+
+      // 依選項設定右側內容與聯動沙盒
+      if (opt === 'A') {
+        document.getElementById('view-opt-A').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-brand-500/20 text-brand-400 border border-brand-500/30';
+        stageBadge.textContent = '選項 (A) 診斷';
+        stageSubtitle.textContent = '✅ 秒殺正解：符合電解質定義';
+        testSample('HCl');
+        playSound('correct');
+      } else if (opt === 'B') {
+        document.getElementById('view-opt-B').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-red-500/20 text-red-400 border border-red-500/30';
+        stageBadge.textContent = '選項 (B) 診斷';
+        stageSubtitle.textContent = '❌ 迷思拆解：固體不導電但水溶液導電';
+        testSample('NaCl_solid');
+        playSound('wrong');
+      } else if (opt === 'C') {
+        document.getElementById('view-opt-C').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        stageBadge.textContent = '選項 (C) 診斷';
+        stageSubtitle.textContent = '❌ 雙重錯誤：糖水為混合物且不解離';
+        testSample('Sugar');
+        playSound('wrong');
+      } else if (opt === 'D') {
+        document.getElementById('view-opt-D').classList.remove('hidden');
+        stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-rose-500/20 text-rose-400 border border-rose-500/30';
+        stageBadge.textContent = '選項 (D) 診斷';
+        stageSubtitle.textContent = '⚠️ 致命誘答：銀為金屬元素非化合物';
+        testSample('Ag');
+        playSound('wrong');
+      }
+    }
+
+    /**
+     * 重設回關鍵解析總覽
+     */
+    function showKeyAnalysis() {
+      currentOption = null;
+      document.getElementById('currentFocusIndicator').textContent = 'KEY-ANALYSIS';
+      
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        btn.classList.remove('option-active');
+      });
+
+      document.getElementById('view-key-analysis').classList.remove('hidden');
+      document.getElementById('view-opt-A').classList.add('hidden');
+      document.getElementById('view-opt-B').classList.add('hidden');
+      document.getElementById('view-opt-C').classList.add('hidden');
+      document.getElementById('view-opt-D').classList.add('hidden');
+
+      const stageBadge = document.getElementById('stageBadge');
+      stageBadge.className = 'px-3 py-1 rounded-lg text-xs font-black tracking-wide uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30';
+      stageBadge.textContent = '關鍵解析';
+      document.getElementById('stageSubtitle').textContent = '點擊左側選項查看「大字號深度診斷與迷思拆解」';
+      playSound('click');
+    }
+
+    /**
+     * 檢驗沙盒樣品切換
+     */
+    function testSample(sample) {
+      currentSample = sample;
+      const bulbGlass = document.getElementById('bulbGlass');
+      const filament = document.getElementById('filament');
+      const bulbStatusText = document.getElementById('bulbStatusText');
+      const sampleBody = document.getElementById('sampleBody');
+      const sampleTitle = document.getElementById('sampleTitle');
+      const sampleDesc = document.getElementById('sampleDesc');
+      const judgmentBox = document.getElementById('judgmentBox');
+      const judgmentText = document.getElementById('judgmentText');
+
+      // 按鈕樣式重設
+      ['testHclBtn', 'testNaclBtn', 'testSugarBtn', 'testAgBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        btn.className = 'px-2 py-0.5 rounded font-medium text-slate-400 hover:text-slate-200 transition-all';
+      });
+
+      if (sample === 'HCl') {
+        document.getElementById('testHclBtn').className = 'px-2 py-0.5 rounded font-medium bg-brand-600 text-white transition-all';
+        // 燈泡亮
+        bulbGlass.setAttribute('fill', '#facc15');
+        bulbGlass.classList.add('bulb-glow');
+        filament.setAttribute('stroke', '#ffffff');
+        bulbStatusText.textContent = '💡 燈泡發亮 (電解質水溶液導電)';
+        bulbStatusText.setAttribute('fill', '#facc15');
+        // 樣品
+        sampleBody.setAttribute('fill', 'rgba(14, 165, 233, 0.25)');
+        sampleTitle.textContent = '鹽酸水溶液 (HCl 通入水中)';
+        sampleTitle.setAttribute('fill', '#38bdf8');
+        sampleDesc.textContent = '化合物 ＋ 溶水解離 H⁺/Cl⁻ 離子 ➔ 燈泡發亮';
+        // 判定
+        judgmentBox.setAttribute('fill', '#064e3b');
+        judgmentText.setAttribute('fill', '#6ee7b7');
+        judgmentText.textContent = '✅ 化合物 ＋ 溶水導電 ＝ 電解質！';
+      } else if (sample === 'NaCl_solid') {
+        document.getElementById('testNaclBtn').className = 'px-2 py-0.5 rounded font-medium bg-sky-600 text-white transition-all';
+        // 燈泡不亮
+        bulbGlass.setAttribute('fill', '#334155');
+        bulbGlass.classList.remove('bulb-glow');
+        filament.setAttribute('stroke', '#cbd5e1');
+        bulbStatusText.textContent = '不亮 (固態離子受縛無法移動)';
+        bulbStatusText.setAttribute('fill', '#94a3b8');
+        // 樣品
+        sampleBody.setAttribute('fill', 'rgba(255, 255, 255, 0.15)');
+        sampleTitle.textContent = '食鹽晶體 (固態 NaCl)';
+        sampleTitle.setAttribute('fill', '#e2e8f0');
+        sampleDesc.textContent = '固態雖不導電，但溶於水後能導電 ➔ 依然是電解質';
+        // 判定
+        judgmentBox.setAttribute('fill', '#1e293b');
+        judgmentText.setAttribute('fill', '#38bdf8');
+        judgmentText.textContent = '💡 定義只要求「水溶液」能導電，故食鹽是電解質！';
+      } else if (sample === 'Sugar') {
+        document.getElementById('testSugarBtn').className = 'px-2 py-0.5 rounded font-medium bg-amber-600 text-white transition-all';
+        // 燈泡不亮
+        bulbGlass.setAttribute('fill', '#334155');
+        bulbGlass.classList.remove('bulb-glow');
+        filament.setAttribute('stroke', '#cbd5e1');
+        bulbStatusText.textContent = '不亮 (中性分子不導電)';
+        bulbStatusText.setAttribute('fill', '#94a3b8');
+        // 樣品
+        sampleBody.setAttribute('fill', 'rgba(251, 191, 36, 0.15)');
+        sampleTitle.textContent = '糖水 (蔗糖水溶液)';
+        sampleTitle.setAttribute('fill', '#fbbf24');
+        sampleDesc.textContent = '糖水是混合物；蔗糖以電中性分子溶解，無自由離子';
+        // 判定
+        judgmentBox.setAttribute('fill', '#451a03');
+        judgmentText.setAttribute('fill', '#fde68a');
+        judgmentText.textContent = '❌ 溶解不等於解離，水溶液不導電 ➔ 非電解質！';
+      } else if (sample === 'Ag') {
+        document.getElementById('testAgBtn').className = 'px-2 py-0.5 rounded font-medium bg-rose-600 text-white transition-all';
+        // 燈泡超亮
+        bulbGlass.setAttribute('fill', '#facc15');
+        bulbGlass.classList.add('bulb-glow');
+        filament.setAttribute('stroke', '#ffffff');
+        bulbStatusText.textContent = '💡 燈泡發亮 (金屬自由電子導電)';
+        bulbStatusText.setAttribute('fill', '#facc15');
+        // 樣品
+        sampleBody.setAttribute('fill', 'rgba(148, 163, 184, 0.35)');
+        sampleTitle.textContent = '銀金屬棒 (Ag 元素單質)';
+        sampleTitle.setAttribute('fill', '#cbd5e1');
+        sampleDesc.textContent = '能導電是靠自由電子，但銀是元素，不是化合物！';
+        // 判定
+        judgmentBox.setAttribute('fill', '#4c0519');
+        judgmentText.setAttribute('fill', '#fecdd3');
+        judgmentText.textContent = '❌ 銀是元素，第一關即出局 ➔ 絕非電解質！';
+      }
+    }
+
+    /**
+     * 防劇透遮蔽切換
+     */
+    function toggleSpoilerMask() {
+      isSpoilerMasked = !isSpoilerMasked;
+      const maskBtn = document.getElementById('maskToggleBtn');
+      const maskIcon = document.getElementById('maskIcon');
+      const maskText = document.getElementById('maskText');
+
+      if (isSpoilerMasked) {
+        maskBtn.classList.add('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye text-amber-400';
+        maskText.textContent = '已遮蔽';
+        showKeyAnalysis();
+      } else {
+        maskBtn.classList.remove('bg-amber-600/20', 'border-amber-500/40', 'text-amber-300');
+        maskIcon.className = 'fa-solid fa-eye-slash text-sky-400';
+        maskText.textContent = '防劇透';
+      }
+    }
+
+    /**
+     * 編輯模式切換 (contenteditable)
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('editToggleBtn');
+      const btnText = document.getElementById('editBtnText');
+      const editables = document.querySelectorAll('[editable="true"]');
+
+      if (isEditMode) {
+        btn.classList.add('bg-amber-600', 'text-white');
+        btn.classList.remove('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '完成編輯';
+        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+      } else {
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('bg-slate-800', 'text-amber-400');
+        btnText.textContent = '編輯內容';
+        editables.forEach(el => el.removeAttribute('contenteditable'));
+      }
+    }
+
+    /**
+     * 方案 B：打包匯出全新單檔 HTML
+     */
+    function exportUpdatedHTML(filename = 'q02.html') {
+      if (isEditMode) toggleEditMode();
+      
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    /**
+     * 黑板投影 (Dark) / 講義白底 (Light) 切換
+     */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        icon.className = 'fa-solid fa-sun text-amber-400';
+      }
+    }
+
+    /**
+     * 鍵盤快捷鍵監聽
+     */
+    window.addEventListener('keydown', (e) => {
+      if (isEditMode && document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') {
+        return;
+      }
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        showKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEditMode();
+      }
+    });
+  </script>
+</body>
+</html>
