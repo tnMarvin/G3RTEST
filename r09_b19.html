@@ -1,4 +1,4 @@
-<!-- 功能：國中理化平時測驗 Q19 互動教學看板（酸鹼中和實質參與反應離子與沉澱區別） | 產生時間：2026-12-05 02:45 (修復模板字串跳脫問題) -->
+<!-- 功能：國中理化平時測驗 Q19 互動教學看板（酸鹼中和實質參與反應離子與沉澱區別） | 產生時間：2026-12-06 10:37 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -94,9 +94,15 @@
           <span class="text-xs font-semibold px-2 py-0.8 rounded bg-gray-700 text-gray-300">單一選擇題</span>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
         </div>
-        <p class="text-xl md:text-2xl font-bold leading-relaxed mb-1" id="questionText" contenteditable="false">
-          19. 硫酸(H₂SO₄)與氫氧化鋇(Ba(OH)₂)水溶液進行酸鹼中和時，實際參與反應的是下列哪兩種離子？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 9 回・基礎第 19 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「硫酸(H₂……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (A)(B)(C)(D) -->
@@ -104,7 +110,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">A</span>
-            <span class="text-lg md:text-xl font-bold">(A) H⁺ 與 OH⁻</span>
+            <span class="text-lg md:text-xl font-bold">檢視選項 (A) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
         </button>
@@ -112,7 +118,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
-            <span class="text-lg md:text-xl font-semibold">(B) H⁺ 與 Ba²⁺</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
         </button>
@@ -120,7 +126,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
-            <span class="text-lg md:text-xl font-semibold">(C) SO₄²⁻ 與 OH⁻</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
         </button>
@@ -128,7 +134,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
-            <span class="text-lg md:text-xl font-semibold">(D) SO₄²⁻ 與 Ba²⁺</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">最大誘答</span>
         </button>
@@ -307,7 +313,7 @@
       A: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(A) H⁺ 與 OH⁻【正確無誤】",
+        title: "選項 (A) 剖析【正確無誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -331,7 +337,7 @@
       B: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(B) H⁺ 與 Ba²⁺【錯誤・正電荷同性相斥】",
+        title: "選項 (B) 剖析【錯誤・正電荷同性相斥】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -353,7 +359,7 @@
       C: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(C) SO₄²⁻ 與 OH⁻【錯誤・負電荷同性相斥】",
+        title: "選項 (C) 剖析【錯誤・負電荷同性相斥】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -375,7 +381,7 @@
       D: {
         badge: "選項剖析・常見最大誘答陷阱",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(D) SO₄²⁻ 與 Ba²⁺【常見誘答・張冠李戴】",
+        title: "選項 (D) 剖析【常見誘答・張冠李戴】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">

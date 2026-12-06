@@ -1,0 +1,488 @@
+<!-- 功能：國中理化第 9 回精熟第 4 題互動教學看板（氫氧化鈉水溶液滴入鹽酸之酸鹼中和 pH 變化） | 產生時間：2026-12-06 10:37 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第4題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 4 題：鹼中滴酸的 pH 值變化趨勢</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 9 回・精熟第 4 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「在25℃時……」</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">A</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">B</span>
+            <span class="text-lg md:text-xl font-bold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧪</span> 鹼中滴酸 pH 變化微觀沙盒
+          </span>
+          <div class="flex flex-wrap gap-1">
+            <button onclick="setTitrationStage(0)" id="sb0" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">1. 純 NaOH</button>
+            <button onclick="setTitrationStage(1)" id="sb1" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">2. 滴入少量酸</button>
+            <button onclick="setTitrationStage(2)" id="sb2" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">3. 完全中和</button>
+            <button onclick="setTitrationStage(3)" id="sb3" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">4. 鹽酸過量</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 420 190" class="w-full h-full">
+            <!-- 上方滴管 -->
+            <rect x="92" y="8" width="16" height="32" rx="4" fill="#475569" stroke="#94A3B8" stroke-width="1.5"/>
+            <polygon points="94,40 106,40 101,56 99,56" fill="#CBD5E1"/>
+            <text x="86" y="24" font-size="11" fill="#F87171" font-weight="bold" text-anchor="end">滴入 HCl</text>
+            <text x="86" y="38" font-size="10" fill="#FCA5A5" text-anchor="end">(酸性)</text>
+            <circle id="sbDrop" cx="100" cy="68" r="4" fill="#F87171" opacity="0"/>
+
+            <!-- 燒杯與溶液 -->
+            <path d="M 48 72 L 48 164 Q 48 172 56 172 L 144 172 Q 152 172 152 164 L 152 72" fill="none" stroke="#94A3B8" stroke-width="3"/>
+            <path id="sbBeakerLiquid" d="M 51 112 L 149 112 L 149 164 Q 149 169 144 169 L 56 169 Q 51 169 51 164 Z" fill="rgba(99, 102, 241, 0.55)"/>
+            <text id="sbBeakerLabel" x="100" y="144" font-size="11" fill="#E2E8F0" font-weight="bold" text-anchor="middle">OH⁻ 過剩</text>
+
+            <!-- 右側 pH 變化曲線 -->
+            <rect x="180" y="16" width="224" height="156" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="292" y="36" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">燒杯內溶液 pH 變化趨勢</text>
+            <!-- 座標軸與 pH=7 基準線 -->
+            <line x1="205" y1="50" x2="205" y2="146" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="205" y1="146" x2="386" y2="146" stroke="#64748B" stroke-width="1.5"/>
+            <line x1="205" y1="98" x2="386" y2="98" stroke="#22C55E" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="200" y="60" font-size="10" fill="#818CF8" text-anchor="end">13</text>
+            <text x="200" y="101" font-size="10" fill="#4ADE80" text-anchor="end">7</text>
+            <text x="200" y="143" font-size="10" fill="#F87171" text-anchor="end">1</text>
+
+            <!-- pH 下降曲線 -->
+            <path d="M 212 58 C 255 62, 282 70, 296 98 C 310 126, 336 135, 378 140" fill="none" stroke="#38BDF8" stroke-width="3"/>
+            <!-- 當前狀態點 -->
+            <circle id="sbDot" cx="212" cy="58" r="6" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2"/>
+            <text id="sbPhText" x="292" y="164" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">目前狀態：pH ≈ 13.0（鹼性）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (步驟 1) 燒杯最初裝的是氫氧化鈉水溶液，呈強鹼性，故最初 pH ＞ 7！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const titrationStages = [
+      {
+        liquidColor: "rgba(99, 102, 241, 0.58)",
+        liquidPath: "M 51 112 L 149 112 L 149 164 Q 149 169 144 169 L 56 169 Q 51 169 51 164 Z",
+        beakerLabel: "OH⁻ 過剩 (鹼性)",
+        dropOpacity: "0",
+        dotX: "212",
+        dotY: "58",
+        phText: "目前狀態：pH ≈ 13.0（最初 pH＞7）",
+        phColor: "#818CF8",
+        caption: "(步驟 1) 燒杯最初盛裝氫氧化鈉水溶液，屬於鹼性溶液，因此最初的 pH＞7。"
+      },
+      {
+        liquidColor: "rgba(56, 189, 248, 0.48)",
+        liquidPath: "M 51 104 L 149 104 L 149 164 Q 149 169 144 169 L 56 169 Q 51 169 51 164 Z",
+        beakerLabel: "OH⁻ 減少・生成水",
+        dropOpacity: "1",
+        dotX: "264",
+        dotY: "69",
+        phText: "目前狀態：pH ≈ 10.5（逐漸變小）",
+        phColor: "#38BDF8",
+        caption: "(步驟 2) 鹽酸中的 H⁺ 陸續中和燒杯中的 OH⁻，使 [OH⁻] 降低，pH 值逐漸變小。"
+      },
+      {
+        liquidColor: "rgba(34, 197, 94, 0.48)",
+        liquidPath: "M 51 96 L 149 96 L 149 164 Q 149 169 144 169 L 56 169 Q 51 169 51 164 Z",
+        beakerLabel: "H⁺、OH⁻ 恰好中和",
+        dropOpacity: "1",
+        dotX: "296",
+        dotY: "98",
+        phText: "目前狀態：pH ＝ 7.0（中性當量點）",
+        phColor: "#34D399",
+        caption: "(步驟 3) 當鹽酸與氫氧化鈉恰好完全中和時，25℃ 下溶液呈中性，pH 降至 7。"
+      },
+      {
+        liquidColor: "rgba(239, 68, 68, 0.50)",
+        liquidPath: "M 51 88 L 149 88 L 149 164 Q 149 169 144 169 L 56 169 Q 51 169 51 164 Z",
+        beakerLabel: "H⁺ 過量 (轉酸性)",
+        dropOpacity: "1",
+        dotX: "358",
+        dotY: "138",
+        phText: "目前狀態：pH ≈ 2.0（持續變小）",
+        phColor: "#F87171",
+        caption: "(步驟 4) 繼續滴入過量鹽酸，杯中 H⁺ 濃度上升，pH 值會繼續下降至小於 7。"
+      }
+    ];
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "兩段定位法：先看「燒杯原本裝什麼」，再看「滴入什麼」",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/30">
+                <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider block mb-1">第一步・最初 pH（看燒杯底）</span>
+                <p class="text-2xl font-black text-indigo-300">NaOH 水溶液 → pH ＞ 7</p>
+                <p class="text-base mt-1">燒杯原本盛有<strong>氫氧化鈉（強鹼）</strong>，在 25℃ 時最初 pH 必大於 7，立即淘汰 (C)、(D)！</p>
+              </div>
+              <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/30">
+                <span class="text-xs font-bold text-rose-400 uppercase tracking-wider block mb-1">第二步・變化趨勢（看滴入物）</span>
+                <p class="text-2xl font-black text-rose-300">滴入鹽酸 → pH 逐漸變小</p>
+                <p class="text-base mt-1">鹽酸中的 H⁺ 與 OH⁻ 發生中和（H⁺ ＋ OH⁻ → H₂O），鹼性減弱，pH 值不斷下降！</p>
+              </div>
+            </div>
+
+            <div class="stage-box p-4 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">秒殺口訣：被滴的人決定起點，滴下去的人決定方向</h4>
+              <p class="text-lg leading-relaxed">
+                • <strong>燒杯裡裝鹼（NaOH）</strong> → 起點在上方（<strong>pH ＞ 7</strong>）<br>
+                • <strong>滴入酸（HCl）</strong> → 酸使 pH 往下拉（<strong>pH 逐漸變小</strong>）<br>
+                • 若題目反過來寫「鹽酸燒杯中滴入氫氧化鈉」，才會是最初 pH＜7、逐漸變大 (C)。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (A) 剖析【錯誤・方向判讀相反】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                燒杯原本裝氫氧化鈉，最初 <strong>pH＞7</strong> 沒錯；但加入的是<strong>酸性</strong>的鹽酸，會消耗 OH⁻ 使溶液酸性增加，pH 應該往小於 7 的方向<strong>下降</strong>，不可能越加越大。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把「酸度變強」誤以為是「pH 變大」，或是誤以為「不斷加入液體，數值就會一直往上加」，忘記加酸會讓 pH 數值變小。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (B) 剖析【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                1. <strong>初始狀態：</strong>燒杯內為氫氧化鈉（NaOH）水溶液，25℃ 時屬鹼性，故最初 <strong>pH＞7</strong>。<br>
+                2. <strong>滴入過程：</strong>慢慢滴入鹽酸（HCl），發生中和反應：<br>
+                <span class="text-amber-400 font-bold font-mono">H⁺ ＋ OH⁻ → H₂O</span><br>
+                隨著 OH⁻ 漸少、H⁺ 相對增加，溶液鹼性減弱甚至轉為酸性，因此 <strong>pH 值不斷變小</strong>，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">進階提醒</span>
+              <p class="text-lg">若只加水稀釋氫氧化鈉，pH 也會變小但不會小於 7；本題因為加入的是<strong>鹽酸</strong>，只要酸過量，pH 就能降到 7 以下！</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (C) 剖析【錯誤・主客顛倒】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                這是「<strong>在鹽酸燒杯中滴入氫氧化鈉</strong>」才會出現的曲線！本題燒杯裡先裝的是<strong>氫氧化鈉</strong>，滴下去的才是鹽酸，兩者位置剛好寫反了。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                學生常背課本「在鹽酸中滴入氫氧化鈉，pH 從小於 7 漸增」的經典圖形，讀題時沒有看清楚「誰先在燒杯、誰被滴入」，直接套用背過的曲線而誤選。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (D) 剖析【錯誤・鹼性 pH 判讀錯】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                後半段「加入鹽酸後 pH 逐漸變小」方向正確，但前半段將氫氧化鈉水溶液誤判為 <strong>pH＜7</strong>，把鹼性溶液的 pH 範圍記反了。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                將 25℃ 下「酸性 pH＜7」與「鹼性 pH＞7」的區間記混，誤以為鹼性的氫氧化鈉 pH 小於 7。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setTitrationStage(idx) {
+      const cfg = titrationStages[idx];
+      document.getElementById('sbBeakerLiquid').setAttribute('fill', cfg.liquidColor);
+      document.getElementById('sbBeakerLiquid').setAttribute('d', cfg.liquidPath);
+      document.getElementById('sbBeakerLabel').textContent = cfg.beakerLabel;
+      document.getElementById('sbDrop').setAttribute('opacity', cfg.dropOpacity);
+      document.getElementById('sbDot').setAttribute('cx', cfg.dotX);
+      document.getElementById('sbDot').setAttribute('cy', cfg.dotY);
+      document.getElementById('sbPhText').textContent = cfg.phText;
+      document.getElementById('sbPhText').setAttribute('fill', cfg.phColor);
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      [0, 1, 2, 3].forEach(i => {
+        const b = document.getElementById('sb' + i);
+        b.className = i === idx
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (opt === 'B') setTitrationStage(2);
+      else if (opt === 'A') setTitrationStage(0);
+      else setTitrationStage(3);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setTitrationStage(0);
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m04.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setTitrationStage(0);
+    };
+  </script>
+</body>
+</html>

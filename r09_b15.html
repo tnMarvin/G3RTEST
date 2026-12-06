@@ -1,6 +1,6 @@
 <!--
   功能：國中理化平時測驗單題互動教學看板 (q15.html) - 鈉原子(Na)與鈉離子(Na+)微觀比較
-  代碼產生時間：2026-12-04 22:15
+  代碼產生時間：2026-12-06 10:37 (公開去題幹版) 
   架構：方案 B (黑板投影模式 / 左題右解 / 原子模型微觀沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
 -->
 <!DOCTYPE html>
@@ -50,9 +50,15 @@
           <span class="text-xs font-semibold text-rose-400 tracking-wide uppercase">Question Stem (選錯誤)</span>
           <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
         </div>
-        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text">
-          15. 有關鈉離子(Na⁺)和鈉原子(Na)的比較，下列敘述何者<span class="text-rose-400 underline decoration-2 underline-offset-4">錯誤</span>？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 9 回・基礎第 15 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「有關鈉離子……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 選項群 -->
@@ -65,7 +71,7 @@
         <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">A</span>
-            <span class="text-lg text-slate-200">兩者具有相同的質子數</span>
+            <span class="text-lg text-slate-200">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-math text-slate-400">皆為 11 (正確)</span>
         </button>
@@ -73,7 +79,7 @@
         <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">B</span>
-            <span class="text-lg text-slate-200">兩者的化學性質不同</span>
+            <span class="text-lg text-slate-200">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-medium text-slate-400">電子數不同 (正確)</span>
         </button>
@@ -81,7 +87,7 @@
         <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">C</span>
-            <span class="text-lg text-slate-200">Na⁺ 比 Na 少一個電子</span>
+            <span class="text-lg text-slate-200">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-math text-slate-400">10 vs 11 (正確)</span>
         </button>
@@ -89,7 +95,7 @@
         <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-rose-400 font-bold flex items-center justify-center border border-slate-700">D</span>
-            <span class="text-lg text-slate-200">Na⁺ 比 Na 更容易與水反應</span>
+            <span class="text-lg text-slate-200">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 spoiler-target">本題正解</span>
         </button>
@@ -174,10 +180,7 @@
         <!-- 選項 D 診斷 (正解) -->
         <div id="view-D" class="hidden flex-col gap-5">
           <div class="flex items-center justify-between border-b border-rose-500/40 pb-3">
-            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
-              <span class="w-9 h-9 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold">D</span>
-              選項 (D) Na⁺ 比 Na 更容易與水反應
-            </h3>
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">選項 (D) 剖析</h3>
             <span class="text-xs bg-rose-500/20 text-rose-300 px-3 py-1 rounded-full font-bold">敘述錯誤</span>
           </div>
           <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
@@ -194,7 +197,7 @@
 
         <!-- 選項 A 診斷 -->
         <div id="view-A" class="hidden flex-col gap-4">
-          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (A) 兩者具有相同的質子數</h3>
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (A) 剖析</h3>
           <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
             正確。決定元素種類的是<span class="text-sky-300 font-bold">原子核內的質子數</span>。只要是「鈉」，其原子序必為 11，質子數均為 11，形成離子僅涉及外層電子得失，核內質子數不變。
           </p>
@@ -202,7 +205,7 @@
 
         <!-- 選項 B 診斷 -->
         <div id="view-B" class="hidden flex-col gap-4">
-          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (B) 兩者的化學性質不同</h3>
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (B) 剖析</h3>
           <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
             正確。化學性質主要由<span class="text-amber-300 font-bold">最外層價電子數</span>決定。Na 最外層有 1 個電子，活潑易失電子；Na⁺ 最外層為 8 電子安定鈍氣構型，故兩者化學性質截然不同。
           </p>
@@ -210,7 +213,7 @@
 
         <!-- 選項 C 診斷 -->
         <div id="view-C" class="hidden flex-col gap-4">
-          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (C) Na⁺ 比 Na 少一個電子</h3>
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (C) 剖析</h3>
           <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
             正確。鈉原子 (<span class="font-math">Na</span>) 有 11 個電子，失去 1 個帶負電的電子後帶 1 個正電荷，形成鈉離子 (<span class="font-math text-sky-300">Na⁺</span>，含 10 個電子)。
           </p>
