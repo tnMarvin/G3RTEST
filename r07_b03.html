@@ -1,0 +1,514 @@
+<!-- 功能：國中理化第 7 回基礎第 3 題互動教學看板（鈍氣性質、用途與空氣中氣體分類辨析） | 產生時間：2026-12-11 10:55 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第7回 基礎第3題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 7 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 3 題：鈍氣特性與空氣氣體分類辨析</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 2・物質的世界</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          3. 鈍氣在空氣中的含量少，且化學活性小，則有關鈍氣的敘述，下列何者錯誤？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">氦氣的密度小，可填充飛船</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">在高溫下也極難與其他物質發生反應</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">在霓虹燈管內填入氖氣，可發出紅光</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">氮氣是空氣中含量最多的鈍氣</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(錯誤敘述)</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🎈</span> 鈍氣家族 vs. 氮氣 身分檢核沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setGasDemo('He')" id="sbHe" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">He 氦</button>
+            <button onclick="setGasDemo('Ne')" id="sbNe" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">Ne 氖</button>
+            <button onclick="setGasDemo('Ar')" id="sbAr" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">Ar 氬</button>
+            <button onclick="setGasDemo('N2')" id="sbN2" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">N₂ 氮</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：氣體球圖示 -->
+            <rect x="12" y="10" width="150" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <circle id="svgGasCircle" cx="87" cy="82" r="42" fill="#7F1D1D" stroke="#F87171" stroke-width="2.5"/>
+            <text id="svgGasSym" x="87" y="88" font-size="24" fill="#FFFFFF" font-weight="bold" text-anchor="middle">N₂</text>
+            <text id="svgGasGroup" x="87" y="150" font-size="11.5" fill="#FCA5A5" font-weight="bold" text-anchor="middle">第 15 族（非鈍氣！）</text>
+
+            <!-- 右側：性質檢核卡 -->
+            <rect x="174" y="10" width="244" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbGasName" x="296" y="34" font-size="14" fill="#F87171" font-weight="bold" text-anchor="middle">氮氣 (N₂) — 不是鈍氣</text>
+
+            <rect x="188" y="46" width="216" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbGasRole" x="296" y="66" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">空氣中含量第 1 多（約 78%）</text>
+
+            <text id="sbGasProp" x="296" y="106" font-size="11.5" fill="#E2E8F0" text-anchor="middle">常溫安定，但屬雙原子非鈍氣分子</text>
+            <text id="sbGasUse" x="296" y="130" font-size="11" fill="#CBD5E1" text-anchor="middle">用途：食品充氮包裝、液態氮冷卻</text>
+            <text id="sbGasVerdict" x="296" y="162" font-size="11.5" fill="#F87171" font-weight="bold" text-anchor="middle">❌ 含量最多的「鈍氣」應是氬氣 Ar</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (氮氣 N₂) 氮氣雖佔空氣 78%，但屬於第 15 族而非鈍氣；空氣中含量最多的鈍氣是第 18 族的「氬氣 (Ar)」。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const gasConfigs = {
+      He: {
+        sym: "He", fill: "#0369A1", stroke: "#38BDF8",
+        group: "第 18 族（鈍氣 ✅）", groupColor: "#7DD3FC",
+        name: "氦氣 (He) — 最輕的鈍氣", nameColor: "#38BDF8",
+        role: "密度僅次於氫氣，且不具可燃性",
+        prop: "高溫下亦極難與其他物質反應",
+        use: "用途：填充安全飛船、氣象氣球",
+        verdict: "✅ 選項 (A) 敘述正確", verdictColor: "#34D399",
+        caption: "(氦氣 He) 密度小且安全不可燃，比易燃的氫氣更適合填充飛船與氣球。"
+      },
+      Ne: {
+        sym: "Ne", fill: "#991B1B", stroke: "#FB7185",
+        group: "第 18 族（鈍氣 ✅）", groupColor: "#FDA4AF",
+        name: "氖氣 (Ne) — 霓虹燈主角", nameColor: "#FB7185",
+        role: "通電後可發出耀眼的紅光",
+        prop: "化學性質極安定，單原子氣體",
+        use: "用途：霓虹燈管、高壓指示燈",
+        verdict: "✅ 選項 (C) 敘述正確", verdictColor: "#34D399",
+        caption: "(氖氣 Ne) 在霓虹燈管內填入氖氣，通電後會發出鮮明的紅光。"
+      },
+      Ar: {
+        sym: "Ar", fill: "#4C1D95", stroke: "#A78BFA",
+        group: "第 18 族（鈍氣 ✅）", groupColor: "#C4B5FD",
+        name: "氬氣 (Ar) — 空氣中最多鈍氣", nameColor: "#A78BFA",
+        role: "空氣含量第 3 多（約 0.9%）",
+        prop: "高溫下極難反應，具極佳保護性",
+        use: "用途：焊接保護氣、防止燈絲氧化",
+        verdict: "✅ 空氣中含量最多的鈍氣是 Ar！", verdictColor: "#34D399",
+        caption: "(氬氣 Ar) 空氣中含量排行：氮氣 78% ＞ 氧氣 21% ＞ 氬氣 0.9%（含量最多的鈍氣）。"
+      },
+      N2: {
+        sym: "N₂", fill: "#7F1D1D", stroke: "#F87171",
+        group: "第 15 族（非鈍氣！）", groupColor: "#FCA5A5",
+        name: "氮氣 (N₂) — 不是鈍氣", nameColor: "#F87171",
+        role: "空氣中含量第 1 多（約 78%）",
+        prop: "常溫安定，但屬雙原子非鈍氣分子",
+        use: "用途：食品充氮包裝、液態氮冷卻",
+        verdict: "❌ 含量最多的「鈍氣」應是氬氣 Ar", verdictColor: "#F87171",
+        caption: "(氮氣 N₂) 氮氣雖佔空氣 78%，但屬於第 15 族而非鈍氣；空氣中含量最多的鈍氣是第 18 族的「氬氣 (Ar)」。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "抓出「何者錯誤」：氮氣 (N₂) 不是鈍氣，氬氣 (Ar) 才是！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「何者錯誤」 ➔ 本題要挑出<strong>不正確</strong>的敘述，切勿看到對的就秒選</li>
+                <li>• 「鈍氣（第 18 族）」 ➔ 氦 (He)、氖 (Ne)、氬 (Ar) 等，皆為單原子氣體，高溫下仍極難反應</li>
+                <li>• 「空氣中含量最多的鈍氣」 ➔ 氮氣是最多氣體（非鈍氣），最多的<strong>鈍氣</strong>其實是<strong>氬氣 (Ar)</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">常見三種鈍氣必考用途</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>氦氣（He）：</strong>密度小（僅次於氫）且不可燃 → 填充飛船與安全氣球。<br>
+                2. <strong>氖氣（Ne）：</strong>通電發紅光 → 霓虹燈管。<br>
+                3. <strong>氬氣（Ar）：</strong>空氣中含量最多的鈍氣（約 0.9%，整體第 3 多）→ 焊接金屬防氧化、填充燈泡。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">氣體核對</th>
+                    <th class="p-3 border border-gray-600/60 text-center">是否為本題答案</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 氦氣密度小可充飛船</td>
+                    <td class="p-3 border border-gray-600/60">He 輕且不可燃，敘述正確</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">敘述正確（不選）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 高溫下極難反應</td>
+                    <td class="p-3 border border-gray-600/60">鈍氣活性極小，敘述正確</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">敘述正確（不選）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 氖氣霓虹燈發紅光</td>
+                    <td class="p-3 border border-gray-600/60">Ne 通電發紅光，敘述正確</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">敘述正確（不選）</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 氮氣是最多鈍氣</td>
+                    <td class="p-3 border border-gray-600/60">氮氣非鈍氣！應為氬氣 (Ar)</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 錯誤（本題正解）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・敘述正確（非本題正解）",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(A) 氦氣可填充飛船【敘述正確・不符合「錯誤」要求】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學事實驗證</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                氦氣（He）的密度遠小於空氣（僅略大於氫氣），且屬於鈍氣、<strong>不可燃也不助燃</strong>，用來填充飛船與氣球既能上升又非常安全，因此本敘述完全正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                沒看清楚題目最後問的是「何者<strong>錯誤</strong>」，看到 (A) 很正確就直接作答。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・敘述正確（非本題正解）",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(B) 高溫下極難反應【敘述正確・不符合「錯誤」要求】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學事實驗證</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鈍氣又稱惰性氣體，其化學活性極低，即使在高溫環境下（如金屬焊接或高溫燈絲周圍）也極難與其他物質反應，因此常作為高溫焊接時的保護氣體（如氬焊）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                容易將「氮氣（高溫下可與氧或金屬反應）」與「鈍氣（高溫下也極難反應）」混為一談。正因氬氣高溫也不反應，焊接才用氬氣而非氮氣。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・敘述正確（非本題正解）",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(C) 氖氣霓虹燈發紅光【敘述正確・不符合「錯誤」要求】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學事實驗證</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                霓虹燈（Neon lamp）的名稱即來自<strong>氖氣（Ne, Neon）</strong>，玻璃管內充入低壓氖氣並通高壓電時，會發出明亮的紅光，故此敘述正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                忘記「霓虹燈＝氖氣＝紅光」的對應關係，可記「<strong>氖</strong>」與「<strong>霓</strong>虹」皆為 n 音開頭。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・錯誤敘述抓漏",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 氮氣並非鈍氣【本敘述錯誤・為本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                氮氣（N₂）雖然是空氣中含量最多的氣體（約佔 78%），但氮元素位於週期表<strong>第 15 族</strong>，<strong>不屬於鈍氣</strong>！空氣中含量最多的鈍氣應為第 18 族的<strong>氬氣（Ar，約佔 0.9%）</strong>，故 (D) 敘述錯誤，為本題正解。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">常考對比表</span>
+              <p class="text-lg">・空氣中含量第 1 多的<strong>氣體</strong>：<strong>氮氣（N₂，約 78%）</strong><br>・空氣中含量第 1 多的<strong>鈍氣</strong>：<strong>氬氣（Ar，約 0.9%）</strong></p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setGasDemo(gas) {
+      const cfg = gasConfigs[gas];
+      const circle = document.getElementById('svgGasCircle');
+      circle.setAttribute('fill', cfg.fill);
+      circle.setAttribute('stroke', cfg.stroke);
+      document.getElementById('svgGasSym').textContent = cfg.sym;
+
+      const grp = document.getElementById('svgGasGroup');
+      grp.textContent = cfg.group;
+      grp.setAttribute('fill', cfg.groupColor);
+
+      const nm = document.getElementById('sbGasName');
+      nm.textContent = cfg.name;
+      nm.setAttribute('fill', cfg.nameColor);
+
+      document.getElementById('sbGasRole').textContent = cfg.role;
+      document.getElementById('sbGasProp').textContent = cfg.prop;
+      document.getElementById('sbGasUse').textContent = cfg.use;
+
+      const vEl = document.getElementById('sbGasVerdict');
+      vEl.textContent = cfg.verdict;
+      vEl.setAttribute('fill', cfg.verdictColor);
+
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['He', 'Ne', 'Ar', 'N2'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === gas
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (opt === 'A') setGasDemo('He');
+      else if (opt === 'B') setGasDemo('Ar');
+      else if (opt === 'C') setGasDemo('Ne');
+      else setGasDemo('N2');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setGasDemo('N2');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r07_b03.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setGasDemo('N2');
+    };
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 9 回精熟第 6 題互動教學看板（會考素養題：酸雨中和所需氫氧化鈉體積與酸度比較） | 產生時間：2026-12-06 10:37 (公開去題幹版) -->
+<!-- 功能：國中理化第 9 回精熟第 6 題互動教學看板（會考素養題：酸雨中和所需氫氧化鈉體積與酸度比較） | 產生時間：2026-12-05 22:41 -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -78,15 +78,9 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
         </div>
-        <div id="questionText" contenteditable="false" class="space-y-2.5">
-          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
-            <span>📄</span> 請翻開紙本考卷「第 9 回・精熟第 6 題」對照作答
-          </p>
-          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
-            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
-            <p class="text-2xl font-black tracking-wider text-white">「在四個不同……」</p>
-          </div>
-        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed mb-3" id="questionText" contenteditable="false">
+          6. 在四個不同地區收集雨水，再以固定濃度的氫氧化鈉溶液中和，各地區雨水完全中和時所需氫氧化鈉溶液的體積如下表所示，試問哪一地區的酸雨情形最嚴重？
+        </p>
 
         <!-- 題幹實驗數據表 -->
         <div class="overflow-x-auto rounded-xl border border-slate-600/70">
@@ -129,7 +123,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">A</span>
-            <span class="text-lg md:text-xl font-semibold">檢視選項 (A) 剖析</span>
+            <span class="text-lg md:text-xl font-semibold">(A) 甲</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
         </button>
@@ -137,7 +131,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
-            <span class="text-lg md:text-xl font-semibold">檢視選項 (B) 剖析</span>
+            <span class="text-lg md:text-xl font-semibold">(B) 乙</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
         </button>
@@ -145,7 +139,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
-            <span class="text-lg md:text-xl font-semibold">檢視選項 (C) 剖析</span>
+            <span class="text-lg md:text-xl font-semibold">(C) 丙</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
         </button>
@@ -153,7 +147,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">D</span>
-            <span class="text-lg md:text-xl font-bold">檢視選項 (D) 剖析</span>
+            <span class="text-lg md:text-xl font-bold">(D) 丁</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
         </button>
@@ -343,7 +337,7 @@
       A: {
         badge: "選項剖析・常見誘答陷阱",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "選項 (A) 剖析【錯誤・甲區酸雨最輕微】",
+        title: "(A) 甲【錯誤・甲區酸雨最輕微】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -364,7 +358,7 @@
       B: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "選項 (B) 剖析【錯誤・所需 NaOH 用量僅排第三】",
+        title: "(B) 乙【錯誤・所需 NaOH 用量僅排第三】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -385,7 +379,7 @@
       C: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "選項 (C) 剖析【錯誤・所需 NaOH 用量仍少於丁】",
+        title: "(C) 丙【錯誤・所需 NaOH 用量仍少於丁】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -406,7 +400,7 @@
       D: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "選項 (D) 剖析【正確無誤】",
+        title: "(D) 丁【正確無誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">

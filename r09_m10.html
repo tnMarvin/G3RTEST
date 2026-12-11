@@ -1,0 +1,546 @@
+<!-- 功能：國中理化第 9 回精熟第 10 題互動教學看板（題組：鹽酸與氫氧化鈉酸鹼中和之溫度變化與放熱反應） | 產生時間：2026-12-09 22:01 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第10題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 10 題：酸鹼中和的溫度變化與反應熱</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">題組 (8～12 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          10. 滴入氫氧化鈉水溶液的過程中，錐形瓶內溶液的溫度變化為何？是吸熱還是放熱反應？（題組情境：先在錐形瓶中裝入鹽酸與數滴酚酞指示劑，再以滴管慢慢將氫氧化鈉水溶液滴入錐形瓶內，直到酚酞變色。）
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">A</span>
+            <span class="text-lg md:text-xl font-semibold">溫度升高，吸熱反應</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">B</span>
+            <span class="text-lg md:text-xl font-bold">溫度升高，放熱反應</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">溫度下降，吸熱反應</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">觀念記反</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
+            <span class="text-lg md:text-xl font-semibold">溫度下降，放熱反應</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">邏輯矛盾</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🌡️</span> 中和反應熱與溫度計變化沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setHeatDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 升/吸</button>
+            <button onclick="setHeatDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">(B) 升/放</button>
+            <button onclick="setHeatDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 降/吸</button>
+            <button onclick="setHeatDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 降/放</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：錐形瓶＋溫度計 -->
+            <rect x="12" y="12" width="164" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="94" y="30" font-size="11" fill="#94A3B8" font-weight="bold" text-anchor="middle">錐形瓶內溫度計觀測</text>
+
+            <!-- 錐形瓶 -->
+            <path d="M 64 56 L 64 78 L 36 132 Q 34 139 42 139 L 114 139 Q 122 139 120 132 L 92 78 L 92 56" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+            <path id="sbFlaskLiquid" d="M 48 106 L 108 106 L 118 130 Q 120 136 113 136 L 43 136 Q 36 136 38 130 Z" fill="rgba(249, 115, 22, 0.35)"/>
+
+            <!-- 溫度計外管 -->
+            <rect x="134" y="42" width="14" height="92" rx="7" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5"/>
+            <circle cx="141" cy="138" r="10" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.5"/>
+            <!-- 溫度計液柱（動態高度） -->
+            <rect id="sbThermBar" x="138" y="56" width="6" height="78" rx="3" fill="#EF4444"/>
+            <text id="sbTempText" x="94" y="164" font-size="11.5" fill="#FDBA74" font-weight="bold" text-anchor="middle">液溫上升 ↑（變溫熱）</text>
+
+            <!-- 右側：熱量流動與邏輯診斷 -->
+            <rect x="188" y="12" width="230" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbHeatBadge" x="303" y="34" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle">✅ 酸鹼中和：放熱反應</text>
+
+            <rect x="204" y="48" width="198" height="44" rx="8" fill="#0F172A" stroke="#334155"/>
+            <text id="sbHeatFlow" x="303" y="68" font-size="12" fill="#F8FAFC" font-weight="bold" text-anchor="middle">H⁺ ＋ OH⁻ → H₂O ＋ 熱量</text>
+            <text id="sbHeatDir" x="303" y="84" font-size="10.5" fill="#FDBA74" text-anchor="middle">反應釋放熱量 → 溶液吸熱升溫</text>
+
+            <text id="sbRuleLine1" x="303" y="116" font-size="11" fill="#E2E8F0" text-anchor="middle">放熱反應 ＝ 反應釋熱給周圍環境</text>
+            <text id="sbRuleLine2" x="303" y="136" font-size="11" fill="#CBD5E1" text-anchor="middle">手摸瓶壁感覺溫熱、溫度計讀數上升</text>
+            <text id="sbVerdict" x="303" y="164" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">結論：溫度升高、放熱反應 (B)</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          ((B) 溫度升高，放熱反應) 酸鹼中和會放出熱量，使周圍的水溶液吸收熱量而溫度升高。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const heatConfigs = {
+      A: {
+        liquidFill: "rgba(249, 115, 22, 0.35)",
+        thermY: 56,
+        thermH: 78,
+        thermColor: "#EF4444",
+        tempText: "溫度升高 ↑（與吸熱矛盾）",
+        tempColor: "#FBBF24",
+        badge: "❌ 邏輯自相矛盾（升溫 ≠ 吸熱）",
+        badgeColor: "#FBBF24",
+        flow: "若反應「吸熱」→ 會奪走溶液熱量",
+        dir: "溶液失去熱量時，溫度計應下降！",
+        dirColor: "#FCA5A5",
+        line1: "常見混淆：誤以為溫度計吸熱＝吸熱反應",
+        line2: "正確判斷：以「化學反應本身」為主體",
+        verdict: "錯誤：升溫對應的是「放熱反應」",
+        verdictColor: "#F87171",
+        caption: "((A) 溫度升高，吸熱反應) 化學反應放出熱量，溶液與溫度計才會升溫；吸熱反應會讓溶液降溫，兩者互相矛盾。"
+      },
+      B: {
+        liquidFill: "rgba(249, 115, 22, 0.38)",
+        thermY: 56,
+        thermH: 78,
+        thermColor: "#EF4444",
+        tempText: "液溫上升 ↑（變溫熱）",
+        tempColor: "#FDBA74",
+        badge: "✅ 酸鹼中和：放熱反應",
+        badgeColor: "#34D399",
+        flow: "H⁺ ＋ OH⁻ → H₂O ＋ 熱量",
+        dir: "反應釋放熱量 → 溶液吸熱升溫",
+        dirColor: "#FDBA74",
+        line1: "放熱反應 ＝ 反應釋熱給周圍環境",
+        line2: "手摸瓶壁感覺溫熱、溫度計讀數上升",
+        verdict: "結論：溫度升高、放熱反應 (B)",
+        verdictColor: "#34D399",
+        caption: "((B) 溫度升高，放熱反應) 酸鹼中和會放出熱量，使周圍的水溶液吸收熱量而溫度升高。"
+      },
+      C: {
+        liquidFill: "rgba(56, 189, 248, 0.32)",
+        thermY: 96,
+        thermH: 38,
+        thermColor: "#38BDF8",
+        tempText: "液溫下降 ↓（變冰涼）",
+        tempColor: "#7DD3FC",
+        badge: "❌ 性質記反（中和不是吸熱）",
+        badgeColor: "#F87171",
+        flow: "吸熱反應：從溶液吸走熱量",
+        dir: "例如：瞬間冰敷袋（硝酸銨溶於水）",
+        dirColor: "#7DD3FC",
+        line1: "雖然「降溫＋吸熱」邏輯一致",
+        line2: "但所有酸鹼中和皆屬於「放熱反應」",
+        verdict: "錯誤：中和反應會放熱升溫，不會降溫",
+        verdictColor: "#F87171",
+        caption: "((C) 溫度下降，吸熱反應) 溫度下降確實屬於吸熱反應，但酸鹼中和屬於放熱反應，瓶內溫度會升高。"
+      },
+      D: {
+        liquidFill: "rgba(56, 189, 248, 0.32)",
+        thermY: 96,
+        thermH: 38,
+        thermColor: "#38BDF8",
+        tempText: "溫度下降 ↓（與放熱矛盾）",
+        tempColor: "#F87171",
+        badge: "❌ 邏輯自相矛盾（降溫 ≠ 放熱）",
+        badgeColor: "#F87171",
+        flow: "若反應「放熱」→ 熱量傳給溶液",
+        dir: "溶液得到熱量後，溫度必然升高！",
+        dirColor: "#FCA5A5",
+        line1: "放熱反應一定使周圍環境溫度升高",
+        line2: "不可能放出熱量卻讓溶液變冷",
+        verdict: "錯誤：前後敘述互相矛盾",
+        verdictColor: "#F87171",
+        caption: "((D) 溫度下降，放熱反應) 放熱反應會把熱量釋放到溶液中，使溶液溫度上升，不可能溫度下降。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "酸鹼中和必放熱＋先刪矛盾組合（升溫配放熱、降溫配吸熱）",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">秒殺兩大鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>主體定義鐵律：</strong>吸熱／放熱是以「<strong>化學反應本身</strong>」為主角！<br>
+                　 ・反應<strong>放熱</strong> → 熱量跑進溶液與溫度計 → <strong>溫度升高</strong><br>
+                　 ・反應<strong>吸熱</strong> → 從溶液搶走熱量 → <strong>溫度下降</strong><br>
+                2. <strong>必背反應熱：</strong>國中理化常見的<strong>酸鹼中和（H⁺＋OH⁻→H₂O＋熱）</strong>一律為<strong>放熱反應</strong>，故溶液溫度會升高！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項</th>
+                    <th class="p-3 border border-gray-600/60">前後邏輯是否合理</th>
+                    <th class="p-3 border border-gray-600/60 text-center">是否符合酸鹼中和</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 溫度升高，吸熱反應</td>
+                    <td class="p-3 border border-gray-600/60 text-amber-400">❌ 邏輯矛盾</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 溫度升高，放熱反應</td>
+                    <td class="p-3 border border-gray-600/60">✅ 合理（放熱→升溫）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 溫度下降，吸熱反應</td>
+                    <td class="p-3 border border-gray-600/60">✅ 合理（吸熱→降溫）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 中和為放熱</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 溫度下降，放熱反應</td>
+                    <td class="p-3 border border-gray-600/60 text-rose-400">❌ 邏輯矛盾</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(A) 溫度升高，吸熱反應【錯誤・弄反吸放熱主角】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                溶液溫度升高，代表<strong>化學反應放出熱量</strong>給周圍的水與溫度計，因此這一定是「<strong>放熱反應</strong>」，絕不是吸熱反應。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                很多同學想成「水吸收了熱量才變熱，所以是吸熱反應」！切記：吸熱或放熱是指<strong>反應物變成生成物時吸收或放出熱量</strong>；溫度計變高＝反應「放熱」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 溫度升高，放熱反應【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鹽酸與氫氧化鈉的酸鹼中和反應（H⁺＋OH⁻→H₂O＋熱）屬於<strong>放熱反應</strong>。反應進行時會持續釋放熱量至錐形瓶內的水溶液中，因此溶液的<strong>溫度會升高</strong>，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">延伸複習：常見放熱變化</span>
+              <p class="text-lg">國中理化必考四大放熱：① <strong>酸鹼中和</strong>、② 濃硫酸／氫氧化鈉溶於水、③ 氧化鈣（生石灰）加水、④ 燃燒反應（如暖暖包鐵粉氧化）。</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 溫度下降，吸熱反應【錯誤・把中和反應熱記反】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                雖然「吸熱反應會造成周圍溫度下降」的物理關係本身是對的，但<strong>酸鹼中和反應是放熱反應</strong>，反應過程會釋出熱量，不會吸熱降溫。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                未能牢記酸鹼中和為放熱反應，容易在(B)與(C)兩個「邏輯自洽」的選項之間二選一猜錯。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 溫度下降，放熱反應【錯誤・前後邏輯互相矛盾】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                放熱反應會把熱量釋放到溶液中，溶液獲得熱量後溫度一定<strong>升高</strong>，不可能出現「放熱卻使溶液溫度下降」的情形。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤把「放出熱量」想成「整杯水把熱放掉所以變冷」，混淆了「反應系統放熱」與「整杯水散熱冷卻」的概念。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setHeatDemo(opt) {
+      const cfg = heatConfigs[opt];
+      document.getElementById('sbFlaskLiquid').setAttribute('fill', cfg.liquidFill);
+      const bar = document.getElementById('sbThermBar');
+      bar.setAttribute('y', cfg.thermY);
+      bar.setAttribute('height', cfg.thermH);
+      bar.setAttribute('fill', cfg.thermColor);
+
+      const tempEl = document.getElementById('sbTempText');
+      tempEl.textContent = cfg.tempText;
+      tempEl.setAttribute('fill', cfg.tempColor);
+
+      const badgeEl = document.getElementById('sbHeatBadge');
+      badgeEl.textContent = cfg.badge;
+      badgeEl.setAttribute('fill', cfg.badgeColor);
+
+      document.getElementById('sbHeatFlow').textContent = cfg.flow;
+      const dirEl = document.getElementById('sbHeatDir');
+      dirEl.textContent = cfg.dir;
+      dirEl.setAttribute('fill', cfg.dirColor);
+
+      document.getElementById('sbRuleLine1').textContent = cfg.line1;
+      document.getElementById('sbRuleLine2').textContent = cfg.line2;
+
+      const vEl = document.getElementById('sbVerdict');
+      vEl.textContent = cfg.verdict;
+      vEl.setAttribute('fill', cfg.verdictColor);
+
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setHeatDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setHeatDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m10.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setHeatDemo('B');
+    };
+  </script>
+</body>
+</html>

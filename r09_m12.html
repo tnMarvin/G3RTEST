@@ -1,0 +1,507 @@
+<!-- 功能：國中理化第 9 回精熟第 12 題互動教學看板（題組：鹽酸與氫氧化鈉中和反應生成之鹽類判定） | 產生時間：2026-12-09 22:07 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第12題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 12 題：酸鹼中和產生的鹽類判定</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">題組 (8～12 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          12. 此實驗會產生下列何種鹽類？（題組情境：先在錐形瓶中裝入鹽酸與數滴酚酞指示劑，再以滴管慢慢將氫氧化鈉水溶液滴入錐形瓶內，直到酚酞變色。）
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">A</span>
+            <span class="text-lg md:text-xl font-semibold">氧化鈣</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">元素不符</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">氧化鈉</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">氧化物陷阱</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">氯化鈣</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">錯認鹼種</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">D</span>
+            <span class="text-lg md:text-xl font-bold">氯化鈉</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧂</span> 鹽類配對與原子守恆檢核沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setSaltDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) CaO</button>
+            <button onclick="setSaltDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) Na₂O</button>
+            <button onclick="setSaltDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) CaCl₂</button>
+            <button onclick="setSaltDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">(D) NaCl</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：離子配對圖 -->
+            <rect x="10" y="10" width="202" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="111" y="29" font-size="11" fill="#94A3B8" font-weight="bold" text-anchor="middle">酸＋鹼 離子重新配對</text>
+
+            <rect x="22" y="42" width="76" height="28" rx="6" fill="#7F1D1D" stroke="#FCA5A5"/>
+            <text x="60" y="60" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">HCl (鹽酸)</text>
+            <text x="111" y="60" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">＋</text>
+            <rect x="124" y="42" width="76" height="28" rx="6" fill="#1E3A8A" stroke="#93C5FD"/>
+            <text x="162" y="60" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">NaOH (鹼)</text>
+
+            <text x="111" y="88" font-size="12" fill="#38BDF8" font-weight="bold" text-anchor="middle">↓ 交換配對 ↓</text>
+
+            <rect x="22" y="98" width="178" height="30" rx="6" fill="#0F172A" stroke="#38BDF8"/>
+            <text x="111" y="117" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">H⁺ ＋ OH⁻ → H₂O（水）</text>
+
+            <rect x="22" y="138" width="178" height="30" rx="6" fill="#064E3B" stroke="#34D399"/>
+            <text x="111" y="157" font-size="11" fill="#6EE7B7" font-weight="bold" text-anchor="middle">Na⁺ ＋ Cl⁻ → NaCl（鹽類）</text>
+
+            <!-- 右側：選項檢核卡 -->
+            <rect x="222" y="10" width="198" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbSaltName" x="321" y="34" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">氯化鈉 (NaCl)</text>
+
+            <rect x="236" y="46" width="170" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbElemCheck" x="321" y="66" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">元素核對：Na ✅  Cl ✅</text>
+
+            <text id="sbClassText" x="321" y="102" font-size="11" fill="#E2E8F0" text-anchor="middle">物質分類：鹽類（即食鹽）</text>
+            <text id="sbReasonText" x="321" y="126" font-size="10.5" fill="#CBD5E1" text-anchor="middle">鹼的 Na⁺ 與酸的 Cl⁻ 配對而成</text>
+            <text id="sbVerdict" x="321" y="160" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">✅ 符合原子守恆與鹽類定義</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          ((D) 氯化鈉 NaCl) HCl＋NaOH→H₂O＋NaCl，鹼的陽離子 Na⁺ 與酸的陰離子 Cl⁻ 組成鹽類「氯化鈉」。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const saltConfigs = {
+      A: {
+        name: "氧化鈣 (CaO)",
+        color: "#F87171",
+        elem: "元素核對：Ca ❌（無鈣元素）",
+        cls: "物質分類：金屬氧化物（生石灰）",
+        reason: "反應物 HCl、NaOH 均不含鈣",
+        verdict: "❌ 非本實驗產物，且非鹽類",
+        caption: "((A) 氧化鈣 CaO) 反應物是鹽酸 (HCl) 與氫氧化鈉 (NaOH)，完全沒有鈣原子 (Ca)，且 CaO 是氧化物而非鹽類。"
+      },
+      B: {
+        name: "氧化鈉 (Na₂O)",
+        color: "#FBBF24",
+        elem: "元素核對：缺 Cl ❌（非中和鹽）",
+        cls: "物質分類：金屬氧化物（非鹽類）",
+        reason: "Na₂O 溶於水會直接變 NaOH",
+        verdict: "❌ 氧化鈉不是酸鹼中和的鹽類",
+        caption: "((B) 氧化鈉 Na₂O) 雖然含鈉，但它屬於鹼性金屬氧化物而非鹽類；本反應的陰離子應來自鹽酸的 Cl⁻。"
+      },
+      C: {
+        name: "氯化鈣 (CaCl₂)",
+        color: "#F87171",
+        elem: "元素核對：Ca ❌  Cl ✅",
+        cls: "物質分類：鹽類（但陽離子錯）",
+        reason: "需用 Ca(OH)₂ 與 HCl 才會生成",
+        verdict: "❌ 本題用的是氫氧化鈉，不是鈣",
+        caption: "((C) 氯化鈣 CaCl₂) 鹽酸與氫氧化鈣中和才會產生氯化鈣；本實驗滴入的是氫氧化鈉 (NaOH)，故產生氯化鈉。"
+      },
+      D: {
+        name: "氯化鈉 (NaCl)",
+        color: "#34D399",
+        elem: "元素核對：Na ✅  Cl ✅",
+        cls: "物質分類：鹽類（即食鹽）",
+        reason: "鹼的 Na⁺ 與酸的 Cl⁻ 配對而成",
+        verdict: "✅ 符合原子守恆與鹽類定義",
+        caption: "((D) 氯化鈉 NaCl) HCl＋NaOH→H₂O＋NaCl，鹼的陽離子 Na⁺ 與酸的陰離子 Cl⁻ 組成鹽類「氯化鈉」。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "酸鹼中和通式：酸 ＋ 鹼 → 鹽類 ＋ 水（抓出剩餘離子配對）",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">秒殺配對公式</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>寫出完整反應式：</strong><span class="font-mono font-bold text-emerald-400">HCl ＋ NaOH → H₂O ＋ NaCl</span><br>
+                2. <strong>口訣「去水留鹽」：</strong>把酸的 <strong>H⁺</strong> 與鹼的 <strong>OH⁻</strong> 拿去合成水（H₂O），剩下的「鹼之陽離子 <strong>Na⁺</strong>」＋「酸之陰離子 <strong>Cl⁻</strong>」就是產生的鹽類 → <strong>氯化鈉（NaCl）</strong>！<br>
+                3. <strong>原子種類守恆快篩：</strong>反應物只含 H、Cl、Na、O 四種元素，凡出現「鈣（Ca）」的選項可直接刪除！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項物質</th>
+                    <th class="p-3 border border-gray-600/60">化學式</th>
+                    <th class="p-3 border border-gray-600/60">元素與分類快篩</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 氧化鈣</td>
+                    <td class="p-3 border border-gray-600/60 font-mono">CaO</td>
+                    <td class="p-3 border border-gray-600/60">無鈣元素，且屬氧化物</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 刪除</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 氧化鈉</td>
+                    <td class="p-3 border border-gray-600/60 font-mono">Na₂O</td>
+                    <td class="p-3 border border-gray-600/60">屬金屬氧化物，非鹽類</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 刪除</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 氯化鈣</td>
+                    <td class="p-3 border border-gray-600/60 font-mono">CaCl₂</td>
+                    <td class="p-3 border border-gray-600/60">無鈣元素（本題用 NaOH）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 刪除</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 氯化鈉</td>
+                    <td class="p-3 border border-gray-600/60 font-mono">NaCl</td>
+                    <td class="p-3 border border-gray-600/60">由 Na⁺ 與 Cl⁻ 構成之鹽類</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 氧化鈣【錯誤・無鈣元素且非鹽類】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                化學反應遵守「<strong>原子種類不滅</strong>」，本實驗反應物為鹽酸（HCl）與氫氧化鈉（NaOH），完全不含「鈣（Ca）」元素；且氧化鈣（CaO，俗稱生石灰）屬於<strong>金屬氧化物</strong>，並非鹽類。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                未檢查反應物中的金屬元素是「鈉」而非「鈣」，也沒有分辨「氧化物」與「鹽類」的命名差異。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 氧化鈉【錯誤・金屬氧化物並非中和鹽類】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                氧化鈉（Na₂O）是金屬鈉燃燒生成的<strong>金屬氧化物</strong>，不是酸鹼中和產生的鹽類；且氫氧化鈉中的氧原子（O）已與氫離子結合生成水（H₂O），剩餘與 Na⁺ 配對的是鹽酸中的氯離子（Cl⁻）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到題目有「氫<strong>氧化鈉</strong>」，就直覺把「氫」字去掉變成「氧化鈉」！記得：鹽類的名稱來自「<strong>酸的陰離子＋鹼的陽離子</strong>」，所以是「<strong>氯</strong>化<strong>鈉</strong>」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 氯化鈣【錯誤・錯把氫氧化鈉當成氫氧化鈣】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                氯化鈣（CaCl₂）是「鹽酸＋<strong>氫氧化鈣</strong>（石灰水）」中和才會產生的鹽類。本題滴入的是「<strong>氫氧化鈉</strong>（NaOH）」，反應物中沒有鈣元素，不可能生成氯化鈣。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                作答過快，只看到開頭都是「氯化…」就把「氯化鈣」當成「氯化鈉」選下去。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 氯化鈉【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鹽酸（HCl）與氫氧化鈉（NaOH）發生酸鹼中和反應：<br>
+                <span class="font-mono font-bold">HCl ＋ NaOH → H₂O ＋ NaCl</span><br>
+                其中 H⁺ 與 OH⁻ 結合生成水，而殘留於溶液中的 Na⁺ 與 Cl⁻ 組成鹽類<strong>氯化鈉（NaCl，即食鹽）</strong>；將中和後溶液水分蒸乾即可獲得白色食鹽晶體，故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">延伸練習：其他常見中和鹽類</span>
+              <p class="text-lg">・鹽酸＋氫氧化鈉 → <strong>氯化鈉（NaCl）</strong><br>・硫酸＋氫氧化鈣 → <strong>硫酸鈣（CaSO₄，白色沉澱）</strong><br>・硝酸＋氫氧化鉀 → <strong>硝酸鉀（KNO₃）</strong></p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setSaltDemo(opt) {
+      const cfg = saltConfigs[opt];
+      const nameEl = document.getElementById('sbSaltName');
+      nameEl.textContent = cfg.name;
+      nameEl.setAttribute('fill', cfg.color);
+
+      const elemEl = document.getElementById('sbElemCheck');
+      elemEl.textContent = cfg.elem;
+      elemEl.setAttribute('fill', cfg.color);
+
+      document.getElementById('sbClassText').textContent = cfg.cls;
+      document.getElementById('sbReasonText').textContent = cfg.reason;
+
+      const vEl = document.getElementById('sbVerdict');
+      vEl.textContent = cfg.verdict;
+      vEl.setAttribute('fill', opt === 'D' ? '#34D399' : '#F87171');
+
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setSaltDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setSaltDemo('D');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m12.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setSaltDemo('D');
+    };
+  </script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <!--
   功能：國中理化平時測驗單題互動教學看板 (q17.html) - 鹼性溶液加水稀釋之 pH 值漸近規律
-  代碼產生時間：2026-12-06 10:37 (公開去題幹版) 
+  代碼產生時間：2026-12-05 10:26
   架構：方案 B (黑板投影模式 / 左題右解 / 稀釋漸近曲線沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
 -->
 <!DOCTYPE html>
@@ -52,15 +52,9 @@
           <span class="text-xs font-semibold text-emerald-400 tracking-wide uppercase">Question Stem (選正確)</span>
           <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
         </div>
-        <div id="questionText" contenteditable="false" class="space-y-2.5">
-          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
-            <span>📄</span> 請翻開紙本考卷「第 9 回・基礎第 17 題」對照作答
-          </p>
-          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
-            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
-            <p class="text-2xl font-black tracking-wider text-white">「將氫氧化鈉……」</p>
-          </div>
-        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text">
+          17. 將氫氧化鈉溶液一直加水稀釋，當水加得越多時，關於溶液pH值變化的敘述，下列何者<span class="text-emerald-400 underline decoration-2 underline-offset-4">正確</span>？
+        </p>
       </div>
 
       <!-- 四大選項按鈕 -->
@@ -73,7 +67,7 @@
         <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">A</span>
-            <span class="text-lg text-slate-200">檢視選項 (A) 剖析</span>
+            <span class="text-lg text-slate-200">pH值越來越大，有可能大於7</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">方向相反</span>
         </button>
@@ -81,7 +75,7 @@
         <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">B</span>
-            <span class="text-lg text-slate-200">檢視選項 (B) 剖析</span>
+            <span class="text-lg text-slate-200">pH值越來越大，但不會大於7</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">方向相反</span>
         </button>
@@ -89,7 +83,7 @@
         <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-amber-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700">C</span>
-            <span class="text-lg text-slate-200">檢視選項 (C) 剖析</span>
+            <span class="text-lg text-slate-200">pH值越來越小，有可能小於7</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">常見高頻盲點</span>
         </button>
@@ -97,7 +91,7 @@
         <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-emerald-500 hover:bg-slate-800/80 transition text-left flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-emerald-400 font-bold flex items-center justify-center border border-slate-700">D</span>
-            <span class="text-lg text-slate-200">檢視選項 (D) 剖析</span>
+            <span class="text-lg text-slate-200">pH值越來越小，但不會小於7</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 spoiler-target">本題正解</span>
         </button>
@@ -205,7 +199,10 @@
         <!-- 選項 D 診斷 (正解) -->
         <div id="view-D" class="hidden flex-col gap-5">
           <div class="flex items-center justify-between border-b border-emerald-500/40 pb-3">
-            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">選項 (D) 剖析</h3>
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">D</span>
+              選項 (D) pH值越來越小，但不會小於7
+            </h3>
             <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold">正確選項</span>
           </div>
           <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
@@ -219,7 +216,10 @@
         <!-- 選項 C 診斷 (最大誘答陷阱) -->
         <div id="view-C" class="hidden flex-col gap-5">
           <div class="flex items-center justify-between border-b border-amber-500/40 pb-3">
-            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">選項 (C) 剖析</h3>
+            <h3 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">C</span>
+              選項 (C) pH值越來越小，有可能小於7
+            </h3>
             <span class="text-xs bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full font-bold">高頻直覺陷阱</span>
           </div>
           <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-2">
@@ -236,13 +236,13 @@
 
         <!-- 選項 A / B 診斷 -->
         <div id="view-A" class="hidden flex-col gap-4">
-          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (A) 剖析</h3>
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (A) pH值越來越大，有可能大於7</h3>
           <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
             錯誤。pH 值越來越大代表「鹼性越來越強」，加水稀釋只會讓鹼性變弱，pH 值必然是「變小」。
           </p>
         </div>
         <div id="view-B" class="hidden flex-col gap-4">
-          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (B) 剖析</h3>
+          <h3 class="text-xl font-bold text-slate-100 border-b border-slate-700 pb-2">選項 (B) pH值越來越大，但不會大於7</h3>
           <p class="text-lg leading-relaxed text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
             錯誤。氫氧化鈉原本就是強鹼（pH 原本就大於 7），且稀釋方向是 pH 變小，非變大。
           </p>

@@ -1,0 +1,532 @@
+<!-- 功能：國中理化第 9 回精熟第 9 題互動教學看板（題組：鹽酸中滴入氫氧化鈉時酚酞指示劑之變色情形） | 產生時間：2026-12-09 21:57 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第9題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 9 題：酸中滴鹼與酚酞變色判斷</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">題組 (8～12 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          9. 酚酞的變色情形應為下列何者？（題組情境：先在錐形瓶中裝入鹽酸與數滴酚酞指示劑，再以滴管慢慢將氫氧化鈉水溶液滴入錐形瓶內，直到酚酞變色。）
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">A</span>
+            <span class="text-lg md:text-xl font-bold">由無色變紅色</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">由紅色變無色</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">反向誘答</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">由紅色變藍色</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">石蕊混淆</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
+            <span class="text-lg md:text-xl font-semibold">由藍色變紅色</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">雙重混淆</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🎨</span> 滴定前後錐形瓶變色對照沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setColorDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">(A) 無→紅</button>
+            <button onclick="setColorDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 紅→無</button>
+            <button onclick="setColorDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 紅→藍</button>
+            <button onclick="setColorDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 藍→紅</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 標題列 -->
+            <rect x="14" y="10" width="402" height="28" rx="6" fill="#1E293B" stroke="#475569"/>
+            <text id="sbScenarioTitle" x="215" y="28" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">✅ 本題實驗：鹽酸中滴入氫氧化鈉（使用酚酞）</text>
+
+            <!-- 左瓶：滴定前 -->
+            <rect x="14" y="46" width="154" height="106" rx="10" fill="#1E293B" stroke="#475569"/>
+            <text id="sbBeforeTitle" x="91" y="63" font-size="11" fill="#E2E8F0" font-weight="bold" text-anchor="middle">滴定前（鹽酸＋酚酞）</text>
+            <path d="M 79 72 L 79 86 L 56 122 Q 54 128 61 128 L 121 128 Q 128 128 126 122 L 103 86 L 103 72" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+            <path id="sbBeforeLiquid" d="M 67 103 L 115 103 L 124 120 Q 126 125 120 125 L 62 125 Q 56 125 58 120 Z" fill="rgba(226, 232, 240, 0.18)"/>
+            <text id="sbBeforeColor" x="91" y="144" font-size="11" fill="#CBD5E1" font-weight="bold" text-anchor="middle">無色透明（酸性）</text>
+
+            <!-- 中間箭號：滴入試劑 -->
+            <text id="sbDropLabel" x="215" y="88" font-size="10.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">滴入 NaOH</text>
+            <line x1="176" y1="100" x2="248" y2="100" stroke="#38BDF8" stroke-width="2.5"/>
+            <polygon points="254,100 244,94 244,106" fill="#38BDF8"/>
+            <text id="sbPhShift" x="215" y="118" font-size="10" fill="#94A3B8" text-anchor="middle">pH 漸增</text>
+
+            <!-- 右瓶：滴定後 -->
+            <rect x="262" y="46" width="154" height="106" rx="10" fill="#1E293B" stroke="#475569"/>
+            <text id="sbAfterTitle" x="339" y="63" font-size="11" fill="#E2E8F0" font-weight="bold" text-anchor="middle">滴至變色（鹼性）</text>
+            <path d="M 327 72 L 327 86 L 304 122 Q 302 128 309 128 L 369 128 Q 376 128 374 122 L 351 86 L 351 72" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+            <path id="sbAfterLiquid" d="M 315 103 L 363 103 L 372 120 Q 374 125 368 125 L 310 125 Q 304 125 306 120 Z" fill="rgba(236, 72, 153, 0.85)"/>
+            <text id="sbAfterColor" x="339" y="144" font-size="11" fill="#F9A8D4" font-weight="bold" text-anchor="middle">紅色（酚酞遇鹼）</text>
+
+            <!-- 底部總結 -->
+            <text id="sbFooterNote" x="215" y="176" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">結論：溶液由酸性轉鹼性，酚酞由無色變紅色！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          ((A) 由無色變紅色) 錐形瓶原本為酸性（鹽酸），酚酞呈現無色；滴入 NaOH 直到中和並微過量轉為鹼性時，酚酞變為紅色。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const colorConfigs = {
+      A: {
+        title: "✅ 本題實驗：鹽酸中滴入氫氧化鈉（使用酚酞）",
+        titleColor: "#34D399",
+        beforeTitle: "滴定前（鹽酸＋酚酞）",
+        beforeLiquid: "rgba(226, 232, 240, 0.18)",
+        beforeColor: "無色透明（酸性）",
+        beforeTextColor: "#CBD5E1",
+        dropLabel: "滴入 NaOH",
+        phShift: "pH 由小變大",
+        afterTitle: "滴至變色（轉鹼性）",
+        afterLiquid: "rgba(236, 72, 153, 0.85)",
+        afterColor: "紅色（酚酞遇鹼）",
+        afterTextColor: "#F9A8D4",
+        footer: "結論：溶液由酸性轉鹼性，酚酞由無色變紅色！",
+        footerColor: "#34D399",
+        caption: "((A) 由無色變紅色) 錐形瓶原本為酸性（鹽酸），酚酞呈現無色；滴入 NaOH 直到中和並微過量轉為鹼性時，酚酞變為紅色。"
+      },
+      B: {
+        title: "❌ 方向搞反：這是「鹼中滴酸」＋酚酞的結果",
+        titleColor: "#FBBF24",
+        beforeTitle: "若改裝 NaOH＋酚酞",
+        beforeLiquid: "rgba(236, 72, 153, 0.85)",
+        beforeColor: "紅色（鹼性）",
+        beforeTextColor: "#F9A8D4",
+        dropLabel: "滴入 HCl",
+        phShift: "pH 由大變小",
+        afterTitle: "滴入過量鹽酸",
+        afterLiquid: "rgba(226, 232, 240, 0.18)",
+        afterColor: "無色（酸性）",
+        afterTextColor: "#CBD5E1",
+        footer: "錯誤：本題錐形瓶先裝「鹽酸」，是酸中滴鹼而非鹼中滴酸！",
+        footerColor: "#F87171",
+        caption: "((B) 由紅色變無色) 只有錐形瓶先裝「鹼（NaOH）」再滴「酸（鹽酸）」時，酚酞才會由紅色變無色。"
+      },
+      C: {
+        title: "❌ 指示劑混淆：紅變藍是「石蕊」，不是酚酞！",
+        titleColor: "#F87171",
+        beforeTitle: "酸中若誤用石蕊",
+        beforeLiquid: "rgba(239, 68, 68, 0.78)",
+        beforeColor: "紅色（石蕊遇酸）",
+        beforeTextColor: "#FCA5A5",
+        dropLabel: "滴入 NaOH",
+        phShift: "酸 → 鹼",
+        afterTitle: "轉鹼性（石蕊）",
+        afterLiquid: "rgba(37, 99, 235, 0.82)",
+        afterColor: "藍色（石蕊遇鹼）",
+        afterTextColor: "#93C5FD",
+        footer: "錯誤：酚酞在酸鹼中只會「無色 ↔ 紅色」，絕不會出現藍色！",
+        footerColor: "#F87171",
+        caption: "((C) 由紅色變藍色) 這是「石蕊指示劑」在酸中滴鹼的變色，題目明確寫的是「酚酞指示劑」。"
+      },
+      D: {
+        title: "❌ 雙重混淆：石蕊顏色＋滴定方向全反",
+        titleColor: "#F87171",
+        beforeTitle: "鹼中若誤用石蕊",
+        beforeLiquid: "rgba(37, 99, 235, 0.82)",
+        beforeColor: "藍色（石蕊遇鹼）",
+        beforeTextColor: "#93C5FD",
+        dropLabel: "滴入 HCl",
+        phShift: "鹼 → 酸",
+        afterTitle: "轉酸性（石蕊）",
+        afterLiquid: "rgba(239, 68, 68, 0.78)",
+        afterColor: "紅色（石蕊遇酸）",
+        afterTextColor: "#FCA5A5",
+        footer: "錯誤：既把酚酞當成石蕊，又把酸中滴鹼當成鹼中滴酸！",
+        footerColor: "#F87171",
+        caption: "((D) 由藍色變紅色) 藍變紅對應的是「鹼中滴酸＋石蕊指示劑」，與本題的器材與指示劑皆不相符。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "先定「初始酸鹼性」與「滴入方向」，再對照「酚酞變色表」",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">不失分判斷口訣</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>誰在錐形瓶裡？</strong> 先裝入的是 <strong>鹽酸（酸性）</strong> → 起點呈酸性。<br>
+                2. <strong>滴入什麼？</strong> 慢慢滴入 <strong>氫氧化鈉（鹼性）</strong> → 瓶內由酸性中和後轉為 <strong>鹼性</strong>。<br>
+                3. <strong>酚酞怎麼變？</strong> 酚酞口訣「<span class="text-pink-400 font-bold">酸無鹼紅</span>」 → 因此由<strong>無色變為紅色</strong>！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">指示劑</th>
+                    <th class="p-3 border border-gray-600/60">酸性中顏色</th>
+                    <th class="p-3 border border-gray-600/60">中性中顏色</th>
+                    <th class="p-3 border border-gray-600/60">鹼性中顏色</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">酚酞（本題）</td>
+                    <td class="p-3 border border-gray-600/60">無色（起點）</td>
+                    <td class="p-3 border border-gray-600/60">無色</td>
+                    <td class="p-3 border border-gray-600/60 font-black">紅色（終點）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">石蕊（對照組）</td>
+                    <td class="p-3 border border-gray-600/60 text-rose-400">紅色</td>
+                    <td class="p-3 border border-gray-600/60 text-purple-400">紫色</td>
+                    <td class="p-3 border border-gray-600/60 text-sky-400">藍色</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 由無色變紅色【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                1. 實驗一開始，錐形瓶內裝有<strong>鹽酸（酸性，pH＜7）</strong>與酚酞，因此溶液呈<strong>無色</strong>。<br>
+                2. 慢慢滴入<strong>氫氧化鈉水溶液（鹼性）</strong>後，瓶內溶液經酸鹼中和並逐步轉為<strong>鹼性（pH＞8.3～10.0）</strong>，酚酞隨即由<strong>無色變為紅色</strong>，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">實驗細節提醒</span>
+              <p class="text-lg">滴定過程中，在剛滴入的瞬間瓶內局部可能出現短暫粉紅，但搖晃均勻後又消失（因尚未完全中和）；直到「剛變色且搖晃後仍不褪色」即代表達到滴定終點。</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 由紅色變無色【錯誤・把酸與鹼的位置看反】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若要看到酚酞「由紅色變無色」，必須是錐形瓶一開始就裝<strong>氫氧化鈉（鹼性，呈紅色）</strong>，再滴入鹽酸使其轉為中性或酸性。但本題錐形瓶內先裝的是<strong>鹽酸</strong>，起點一定是無色！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                背熟了酚酞「無色 ↔ 紅色」卻沒看清楚題組圖中「誰在滴管、誰在錐形瓶」，導致變色方向寫反。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 由紅色變藍色【錯誤・錯把酚酞當成石蕊】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「酸性紅色、鹼性藍色」是<strong>石蕊試劑／石蕊試紙</strong>的變色規則；題目中使用的是<strong>酚酞指示劑</strong>，酚酞在任何酸鹼度下都不會呈現藍色。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                直覺把「鹼性＝藍色」套用到所有酸鹼指示劑上！務必區分：<strong>石蕊（酸紅鹼藍）</strong> vs <strong>酚酞（酸無鹼紅）</strong>。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 由藍色變紅色【錯誤・指示劑與方向皆錯】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「由藍色變紅色」對應的是「鹼中滴酸＋石蕊指示劑」的情境；本題不僅使用的是「酚酞」（不會變藍），而且是「酸中滴鹼」，兩項條件皆不符。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                同時混淆了指示劑種類（誤用石蕊）與反應前酸鹼性質（誤以為原本是鹼性）。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setColorDemo(opt) {
+      const cfg = colorConfigs[opt];
+      const titleEl = document.getElementById('sbScenarioTitle');
+      titleEl.textContent = cfg.title;
+      titleEl.setAttribute('fill', cfg.titleColor);
+
+      document.getElementById('sbBeforeTitle').textContent = cfg.beforeTitle;
+      document.getElementById('sbBeforeLiquid').setAttribute('fill', cfg.beforeLiquid);
+      const bColor = document.getElementById('sbBeforeColor');
+      bColor.textContent = cfg.beforeColor;
+      bColor.setAttribute('fill', cfg.beforeTextColor);
+
+      document.getElementById('sbDropLabel').textContent = cfg.dropLabel;
+      document.getElementById('sbPhShift').textContent = cfg.phShift;
+
+      document.getElementById('sbAfterTitle').textContent = cfg.afterTitle;
+      document.getElementById('sbAfterLiquid').setAttribute('fill', cfg.afterLiquid);
+      const aColor = document.getElementById('sbAfterColor');
+      aColor.textContent = cfg.afterColor;
+      aColor.setAttribute('fill', cfg.afterTextColor);
+
+      const footEl = document.getElementById('sbFooterNote');
+      footEl.textContent = cfg.footer;
+      footEl.setAttribute('fill', cfg.footerColor);
+
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setColorDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setColorDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m09.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setColorDemo('A');
+    };
+  </script>
+</body>
+</html>

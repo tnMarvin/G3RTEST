@@ -1,0 +1,552 @@
+<!-- 功能：國中理化第 9 回精熟第 8 題互動教學看板（題組：鹽酸與氫氧化鈉酸鹼中和淨離子反應式） | 產生時間：2026-12-09 21:54 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第8題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 8 題：酸鹼中和淨離子反應式</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">題組 (8～12 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          8. 下列何者可代表上述實驗的反應式？（題組情境：先在錐形瓶中裝入鹽酸與數滴酚酞指示劑，再以滴管慢慢將氫氧化鈉水溶液滴入錐形瓶內，直到酚酞變色。）
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">A</span>
+            <span class="text-lg md:text-xl font-bold">H⁺＋OH⁻→H₂O</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">H₂O→H⁺＋OH⁻</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">Na⁺＋Cl⁻→NaCl</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">旁觀離子誤區</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
+            <span class="text-lg md:text-xl font-semibold">HCl→H⁺＋Cl⁻</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">局部解離陷阱</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚗️</span> 酸鹼中和裝置與微觀反應沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setReactionDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">(A) 中和</button>
+            <button onclick="setReactionDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 逆向</button>
+            <button onclick="setReactionDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 旁觀</button>
+            <button onclick="setReactionDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 解離</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：題組實驗裝置圖（滴管＋錐形瓶） -->
+            <rect x="10" y="10" width="174" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="97" y="28" font-size="11" fill="#94A3B8" font-weight="bold" text-anchor="middle">題組實驗裝置示意圖</text>
+
+            <!-- 滴管 -->
+            <rect x="64" y="34" width="12" height="12" rx="4" fill="#38BDF8"/>
+            <path d="M 66 46 L 66 64 L 69 72 L 71 72 L 74 64 L 74 46 Z" fill="#93C5FD" stroke="#E2E8F0" stroke-width="1"/>
+            <line x1="76" y1="54" x2="94" y2="54" stroke="#94A3B8" stroke-width="1"/>
+            <text x="96" y="57" font-size="10" fill="#7DD3FC" font-weight="bold">氫氧化鈉水溶液</text>
+
+            <!-- 液滴 -->
+            <circle cx="70" cy="80" r="2.8" fill="#38BDF8"/>
+            <circle cx="70" cy="91" r="2.8" fill="#38BDF8"/>
+
+            <!-- 錐形瓶 -->
+            <path d="M 58 102 L 58 118 L 32 162 Q 30 168 37 168 L 103 168 Q 110 168 108 162 L 82 118 L 82 102" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+            <path d="M 44 140 L 96 140 L 106 160 Q 108 165 102 165 L 38 165 Q 32 165 34 160 Z" fill="rgba(244, 114, 182, 0.25)"/>
+            <text x="112" y="140" font-size="9.5" fill="#E2E8F0" font-weight="bold">鹽酸＋數滴</text>
+            <text x="112" y="153" font-size="9.5" fill="#F9A8D4" font-weight="bold">酚酞指示劑</text>
+
+            <!-- 右側：微觀離子反應解析 -->
+            <rect x="194" y="10" width="226" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbModeBadge" x="307" y="30" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">✅ 真正發生的淨離子反應</text>
+            <rect x="208" y="40" width="198" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEquation" x="307" y="61" font-size="14" fill="#F8FAFC" font-weight="bold" text-anchor="middle">H⁺ ＋ OH⁻ → H₂O</text>
+
+            <!-- 離子泡泡示意 -->
+            <g id="sbIonsGroup">
+              <circle cx="238" cy="102" r="14" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.5"/>
+              <text x="238" y="106" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+
+              <text x="262" y="106" font-size="13" fill="#94A3B8" font-weight="bold" text-anchor="middle">＋</text>
+
+              <circle cx="288" cy="102" r="14" fill="#3B82F6" stroke="#93C5FD" stroke-width="1.5"/>
+              <text x="288" y="106" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">OH⁻</text>
+
+              <text x="315" y="106" font-size="14" fill="#34D399" font-weight="bold" text-anchor="middle">→</text>
+
+              <rect x="330" y="88" width="66" height="28" rx="8" fill="#065F46" stroke="#34D399" stroke-width="1.5"/>
+              <text x="363" y="106" font-size="12" fill="#ECFDF5" font-weight="bold" text-anchor="middle">H₂O＋熱</text>
+            </g>
+
+            <text id="sbSubNote" x="307" y="142" font-size="10.5" fill="#CBD5E1" text-anchor="middle">Na⁺ 與 Cl⁻ 保持游離（旁觀離子不參與反應）</text>
+            <text id="sbVerdict" x="307" y="164" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">結論：酸鹼中和放熱生成水</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          ((A) H⁺＋OH⁻→H₂O) 鹽酸的 H⁺ 與氫氧化鈉的 OH⁻ 結合生成水分子 H₂O，這就是所有酸鹼中和的本質。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const reactionConfigs = {
+      A: {
+        badge: "✅ 真正發生的淨離子反應",
+        badgeColor: "#34D399",
+        eq: "H⁺ ＋ OH⁻ → H₂O",
+        ionsHtml: `
+          <circle cx="238" cy="102" r="14" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="238" y="106" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+          <text x="262" y="106" font-size="13" fill="#94A3B8" font-weight="bold" text-anchor="middle">＋</text>
+          <circle cx="288" cy="102" r="14" fill="#3B82F6" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="288" y="106" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">OH⁻</text>
+          <text x="315" y="106" font-size="14" fill="#34D399" font-weight="bold" text-anchor="middle">→</text>
+          <rect x="330" y="88" width="66" height="28" rx="8" fill="#065F46" stroke="#34D399" stroke-width="1.5"/>
+          <text x="363" y="106" font-size="12" fill="#ECFDF5" font-weight="bold" text-anchor="middle">H₂O＋熱</text>
+        `,
+        sub: "Na⁺ 與 Cl⁻ 保持游離（旁觀離子不參與反應）",
+        verdict: "結論：酸鹼中和放熱生成水",
+        verdictColor: "#34D399",
+        caption: "((A) H⁺＋OH⁻→H₂O) 鹽酸的 H⁺ 與氫氧化鈉的 OH⁻ 結合生成水分子 H₂O，這就是所有酸鹼中和的本質。"
+      },
+      B: {
+        badge: "❌ 方向寫反（水的微弱自我解離）",
+        badgeColor: "#FBBF24",
+        eq: "H₂O → H⁺ ＋ OH⁻",
+        ionsHtml: `
+          <rect x="216" y="88" width="52" height="28" rx="8" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="242" y="106" font-size="12" fill="#E2E8F0" font-weight="bold" text-anchor="middle">H₂O</text>
+          <text x="282" y="106" font-size="14" fill="#FBBF24" font-weight="bold" text-anchor="middle">→</text>
+          <circle cx="310" cy="102" r="13" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="310" y="106" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+          <text x="333" y="106" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">＋</text>
+          <circle cx="358" cy="102" r="13" fill="#3B82F6" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="358" y="106" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">OH⁻</text>
+        `,
+        sub: "純水只有極少數分子會解離，與滴入 NaOH 無關",
+        verdict: "錯誤：箭號方向與酸鹼中和剛好相反！",
+        verdictColor: "#F87171",
+        caption: "((B) H₂O→H⁺＋OH⁻) 這是水分子拆成離子的「水的解離」，反應方向與酸鹼中和完全相反。"
+      },
+      C: {
+        badge: "❌ 旁觀離子不會在水中結合成晶",
+        badgeColor: "#F87171",
+        eq: "Na⁺ ＋ Cl⁻ → NaCl (❌)",
+        ionsHtml: `
+          <circle cx="232" cy="102" r="13" fill="#8B5CF6" stroke="#C4B5FD" stroke-width="1.5"/>
+          <text x="232" y="106" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Na⁺</text>
+          <circle cx="272" cy="102" r="13" fill="#10B981" stroke="#6EE7B7" stroke-width="1.5"/>
+          <text x="272" y="106" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Cl⁻</text>
+          <text x="350" y="106" font-size="11.5" fill="#F87171" font-weight="bold" text-anchor="middle">各自游離・不沉澱！</text>
+        `,
+        sub: "氯化鈉易溶於水，必須將水蒸乾才會析出食鹽",
+        verdict: "錯誤：Na⁺ 與 Cl⁻ 在水溶液中仍維持離子態",
+        verdictColor: "#F87171",
+        caption: "((C) Na⁺＋Cl⁻→NaCl) 食鹽易溶於水，反應進行時 Na⁺ 和 Cl⁻ 依然自由游離於水中，不會直接結合成固體。"
+      },
+      D: {
+        badge: "❌ 僅是鹽酸本身的解離式",
+        badgeColor: "#F87171",
+        eq: "HCl → H⁺ ＋ Cl⁻",
+        ionsHtml: `
+          <rect x="216" y="88" width="52" height="28" rx="8" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="242" y="106" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">HCl</text>
+          <text x="282" y="106" font-size="14" fill="#94A3B8" font-weight="bold" text-anchor="middle">→</text>
+          <circle cx="310" cy="102" r="13" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="310" y="106" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H⁺</text>
+          <text x="333" y="106" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">＋</text>
+          <circle cx="358" cy="102" r="13" fill="#10B981" stroke="#6EE7B7" stroke-width="1.5"/>
+          <text x="358" y="106" font-size="10.5" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Cl⁻</text>
+        `,
+        sub: "此式發生在滴入氫氧化鈉「之前」，僅描述鹽酸溶於水",
+        verdict: "錯誤：式子中完全沒有出現鹼（OH⁻）",
+        verdictColor: "#F87171",
+        caption: "((D) HCl→H⁺＋Cl⁻) 這是鹽酸溶於水的解離反應，還沒跟氫氧化鈉進行酸鹼中和。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "酸鹼中和的實質反應：H⁺ 與 OH⁻ 結合成水（H₂O）",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">拆解離子兩步驟</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>完整化學反應式：</strong><span class="font-mono font-bold">HCl ＋ NaOH → NaCl ＋ H₂O</span><br>
+                2. <strong>拆解水中強電解質為離子：</strong><br>
+                　 <span class="text-rose-400 font-bold">H⁺</span> ＋ Cl⁻ ＋ Na⁺ ＋ <span class="text-sky-400 font-bold">OH⁻</span> → Na⁺ ＋ Cl⁻ ＋ <span class="text-emerald-400 font-bold">H₂O</span><br>
+                3. <strong>消去兩邊未改變的旁觀離子（Na⁺、Cl⁻）：</strong><br>
+                　 真正發生變化的淨離子反應式為 → <span class="text-emerald-400 font-black font-mono">H⁺ ＋ OH⁻ → H₂O</span>
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項反應式</th>
+                    <th class="p-3 border border-gray-600/60">化學意義</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) H⁺＋OH⁻→H₂O</td>
+                    <td class="p-3 border border-gray-600/60">酸鹼中和的淨離子反應式</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) H₂O→H⁺＋OH⁻</td>
+                    <td class="p-3 border border-gray-600/60">水的微弱解離（方向相反）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 逆向陷阱</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) Na⁺＋Cl⁻→NaCl</td>
+                    <td class="p-3 border border-gray-600/60">誤把水中旁觀離子當成沉澱結合</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 誤區</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) HCl→H⁺＋Cl⁻</td>
+                    <td class="p-3 border border-gray-600/60">僅是鹽酸本身的解離式</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 非中和</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) H⁺＋OH⁻→H₂O【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                錐形瓶中的鹽酸（HCl）提供 <strong>H⁺</strong> 與 Cl⁻，滴入的氫氧化鈉（NaOH）提供 Na⁺ 與 <strong>OH⁻</strong>。兩者混合發生酸鹼中和時，只有 <strong>H⁺ 與 OH⁻ 會真正結合成水分子（H₂O）</strong>並放出熱量；Na⁺ 與 Cl⁻ 仍各自游離在水中，不參與結合。因此本實驗的淨離子反應式為 <strong>H⁺＋OH⁻→H₂O</strong>，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">核心鐵律</span>
+              <p class="text-lg">無論是「鹽酸＋氫氧化鈉」、「硫酸＋氫氧化鉀」或任何常見強酸強鹼中和，只要是「酸的 H⁺ 遇見鹼的 OH⁻」，<strong>真正發生的離子反應永遠是 H⁺＋OH⁻→H₂O</strong>！</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) H₂O→H⁺＋OH⁻【錯誤・反應箭號方向寫反】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                這個式子表示「水分子分解成氫離子與氫氧根離子」，屬於純水極微弱的<strong>自我解離</strong>（吸熱反應），與酸鹼中和「由 H⁺ 與 OH⁻ 結合生成水（放熱反應）」的變化方向完全相反！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到選項裡有「H⁺、OH⁻、H₂O」三個熟悉的符號就急著選下去，忘記檢查<strong>箭號「→」左邊是反應物、右邊才是生成物</strong>。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) Na⁺＋Cl⁻→NaCl【錯誤・旁觀離子在水中不會結合】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                雖然整體化學式寫成 HCl＋NaOH→NaCl＋H₂O，但 <strong>NaCl（氯化鈉）易溶於水</strong>，只要還在溶液裡，Na⁺ 與 Cl⁻ 就依然以自由移動的「水合離子」形式存在，並沒有直接結合成 NaCl 固體。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                常聽到老師說「酸鹼中和會產生鹽類與水」，就誤以為 Na⁺ 和 Cl⁻ 一碰到就會立刻在燒杯裡合成食鹽結晶；其實必須把水分<strong>蒸發蒸乾</strong>，Na⁺ 與 Cl⁻ 才會重新結合成食鹽晶體！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) HCl→H⁺＋Cl⁻【錯誤・僅代表鹽酸解離，並非中和】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                這條方程式只描述「氯化氫溶於水變成鹽酸時的解離過程」，式子中完全沒有出現滴入的氫氧化鈉（NaOH 或 OH⁻），無法代表整個滴定中和實驗的主要反應。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只注意到錐形瓶內原本裝的是鹽酸，忽略題幹關鍵動作：「以滴管慢慢將<strong>氫氧化鈉水溶液</strong>滴入錐形瓶內」。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setReactionDemo(opt) {
+      const cfg = reactionConfigs[opt];
+      const badgeEl = document.getElementById('sbModeBadge');
+      badgeEl.textContent = cfg.badge;
+      badgeEl.setAttribute('fill', cfg.badgeColor);
+
+      document.getElementById('sbEquation').textContent = cfg.eq;
+      document.getElementById('sbIonsGroup').innerHTML = cfg.ionsHtml;
+      document.getElementById('sbSubNote').textContent = cfg.sub;
+
+      const verdictEl = document.getElementById('sbVerdict');
+      verdictEl.textContent = cfg.verdict;
+      verdictEl.setAttribute('fill', cfg.verdictColor);
+
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setReactionDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setReactionDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m08.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setReactionDemo('A');
+    };
+  </script>
+</body>
+</html>

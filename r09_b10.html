@@ -6,7 +6,7 @@
   <title>第 10 題 (Q10) 解析・廣用試紙彩虹光譜與酸鹼強弱判別 - 國中自然科單元測驗</title>
   <!--
     功能：國中理化【廣用試紙彩虹光譜色階、生活溶液酸鹼性與強弱判別】單題互動教學看板 (Q10)
-    代碼產生日期與時間：2026-12-06 10:37 (公開去題幹版) 
+    代碼產生日期與時間：2026-12-04 22:05
   -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -121,14 +121,36 @@
           <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(A)</span>
         </div>
 
-        <!-- 題幹文字 (公開去題幹版) -->
-        <div id="questionText" contenteditable="false" class="space-y-2.5">
-          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
-            <span>📄</span> 請翻開紙本考卷「第 9 回・基礎第 10 題」對照作答
+        <!-- 題幹文字 -->
+        <div class="space-y-3">
+          <p class="text-base md:text-lg font-bold leading-relaxed text-slate-100" editable="true">
+            10. 小華使用廣用試紙測試家中常見溶液的酸鹼性，並將廣用試紙測試後的顏色，記錄於下表中，由此表判斷，哪一溶液的<span class="text-brand-400 underline underline-offset-4 decoration-brand-500 decoration-2 font-bold">鹼性最強</span>？
           </p>
-          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
-            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
-            <p class="text-2xl font-black tracking-wider text-white">「小華使用廣……」</p>
+
+          <!-- 題幹數據表格 -->
+          <div class="overflow-x-auto rounded-xl border border-slate-700/80 bg-slate-950 shadow-inner">
+            <table class="w-full text-center text-xs md:text-sm">
+              <thead class="bg-slate-800/90 text-slate-300 font-bold border-b border-slate-700">
+                <tr>
+                  <th class="py-2.5 px-3 text-left">溶液</th>
+                  <th class="py-2.5 px-2">肥皂水</th>
+                  <th class="py-2.5 px-2">果汁</th>
+                  <th class="py-2.5 px-2">純水</th>
+                  <th class="py-2.5 px-2">食鹽水</th>
+                  <th class="py-2.5 px-2">洗碗精</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-200">
+                <tr>
+                  <td class="py-2.5 px-3 text-left font-bold text-slate-400 bg-slate-900/50">廣用試紙顏色</td>
+                  <td class="py-2.5 px-2 font-black text-blue-400">藍色</td>
+                  <td class="py-2.5 px-2 font-black text-rose-400">紅色</td>
+                  <td class="py-2.5 px-2 font-black text-emerald-400">綠色</td>
+                  <td class="py-2.5 px-2 font-black text-emerald-400">綠色</td>
+                  <td class="py-2.5 px-2 font-black text-cyan-400">藍綠色</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
@@ -139,7 +161,9 @@
           <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">A</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (A) 剖析</div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (A) 肥皂水
+              </div>
             </div>
             <span class="text-xs font-mono text-brand-400 px-1.5 py-0.5 rounded border border-brand-500/40 hidden sm:inline">[正解]</span>
           </button>
@@ -148,7 +172,9 @@
           <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-red-500 group-hover:text-white transition-colors shrink-0">B</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (B) 剖析</div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (B) 果汁
+              </div>
             </div>
             <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[B]</span>
           </button>
@@ -157,7 +183,9 @@
           <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-emerald-500 group-hover:text-white transition-colors shrink-0">C</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (C) 剖析</div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (C) 食鹽水
+              </div>
             </div>
             <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[C]</span>
           </button>
@@ -166,7 +194,9 @@
           <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">D</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (D) 剖析</div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
+                (D) 洗碗精
+              </div>
             </div>
             <span class="text-xs font-mono text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/40 hidden sm:inline">[常見陷阱]</span>
           </button>
@@ -366,7 +396,7 @@
                 <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">A</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (A) 剖析</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">肥皂水？</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">呈藍色，在所有測試溶液中鹼性最強</p>
@@ -405,7 +435,7 @@
                 <span class="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (B) 剖析</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">果汁？</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 酸鹼顛倒</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">呈紅色，為酸性溶液，絕非鹼性</p>
@@ -443,7 +473,7 @@
                 <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">C</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (C) 剖析</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">食鹽水？</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600">❌ 呈中性</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">呈綠色代表中性，無鹼性</p>
@@ -471,7 +501,7 @@
                 <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">D</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (D) 剖析</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">洗碗精？</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">⚠️ 【常見】誘答陷阱</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">呈藍綠色僅為弱鹼性，鹼性弱於肥皂水</p>

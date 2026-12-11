@@ -1,4 +1,4 @@
-<!-- 功能：國中理化平時測驗 Q18 互動教學看板（硫酸與氫氧化鈣中和沉澱與反應熱） | 產生時間：2026-12-06 10:37 (公開去題幹版) -->
+<!-- 功能：國中理化平時測驗 Q18 互動教學看板（硫酸與氫氧化鈣中和沉澱與反應熱） | 產生時間：2026-12-05 02:45 (修復模板字串跳脫問題) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -68,7 +68,7 @@
     <div class="flex flex-wrap items-center gap-2">
       <!-- 快捷鍵提示 -->
       <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
-        快捷鍵: [A][B][C][D] 選項 | [Esc] 總攬 | [E] 編輯
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
       </span>
       <!-- 視角切換 -->
       <button onclick="toggleTheme()" id="themeBtn" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
@@ -101,15 +101,9 @@
           <span class="text-xs font-semibold px-2 py-0.8 rounded bg-gray-700 text-gray-300">單一選擇題</span>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
         </div>
-        <div id="questionText" contenteditable="false" class="space-y-2.5">
-          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
-            <span>📄</span> 請翻開紙本考卷「第 9 回・基礎第 18 題」對照作答
-          </p>
-          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
-            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
-            <p class="text-2xl font-black tracking-wider text-white">「硫酸與氫氧……」</p>
-          </div>
-        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed mb-1" id="questionText" contenteditable="false">
+          18. 硫酸與氫氧化鈣水溶液進行酸鹼中和時，會產生下列何種情形？
+        </p>
       </div>
 
       <!-- 四大選項按鈕 (A)(B)(C)(D) -->
@@ -117,7 +111,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">A</span>
-            <span class="text-lg md:text-xl font-bold">檢視選項 (A) 剖析</span>
+            <span class="text-lg md:text-xl font-bold">(A) 有沉澱的放熱反應</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
         </button>
@@ -125,7 +119,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
-            <span class="text-lg md:text-xl font-semibold">檢視選項 (B) 剖析</span>
+            <span class="text-lg md:text-xl font-semibold">(B) 沒有沉澱的放熱反應</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
         </button>
@@ -133,7 +127,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
-            <span class="text-lg md:text-xl font-semibold">檢視選項 (C) 剖析</span>
+            <span class="text-lg md:text-xl font-semibold">(C) 有沉澱的吸熱反應</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
         </button>
@@ -141,7 +135,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn w-full p-4 rounded-xl text-left font-medium border border-gray-700 bg-gray-800/80 hover:border-sky-500/80 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">D</span>
-            <span class="text-lg md:text-xl font-semibold">檢視選項 (D) 剖析</span>
+            <span class="text-lg md:text-xl font-semibold">(D) 沒有沉澱的吸熱反應</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">陷阱</span>
         </button>
@@ -154,53 +148,77 @@
             <span>🧪</span> 微觀反應模擬沙盒
           </span>
           <div class="flex gap-1.5">
-            <button onclick="setSandboxState('initial')" id="sbBtnInit" class="text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium">混合前</button>
-            <button onclick="setSandboxState('reacting')" id="sbBtnReact" class="text-xs px-2.5 py-1 rounded bg-sky-600 text-white hover:bg-sky-500 font-medium">中和反應</button>
+            <button onclick="setSandboxState('initial')" id="sbBtnInit" class="text-xs px-2.5 py-1 rounded bg-sky-600 text-white hover:bg-sky-500 font-medium">混合前</button>
+            <button onclick="setSandboxState('reacting')" id="sbBtnReact" class="text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium">混合反應後</button>
           </div>
         </div>
 
         <!-- 互動視覺化畫布 (SVG) -->
-        <div class="relative w-full h-48 bg-gray-900/90 rounded-xl overflow-hidden border border-gray-700 flex items-center justify-center p-2">
-          <svg id="sandboxSvg" viewBox="0 0 400 180" class="w-full h-full">
-            <!-- 燒杯輪廓 -->
-            <rect x="70" y="25" width="180" height="135" rx="8" fill="rgba(56, 189, 248, 0.08)" stroke="#64748B" stroke-width="3" />
-            <!-- 水位線 -->
-            <path d="M 70 70 Q 160 65 250 70 L 250 155 Q 250 160 245 160 L 75 160 Q 70 160 70 155 Z" fill="rgba(56, 189, 248, 0.25)" />
-            
-            <!-- 溫度計 -->
-            <g transform="translate(280, 20)">
-              <rect x="10" y="10" width="14" height="130" rx="7" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
-              <rect id="thermometerMercury" x="13" y="80" width="8" height="55" rx="4" fill="#EF4444" transition="all 0.5s"/>
-              <circle cx="17" cy="138" r="12" fill="#EF4444"/>
-              <text x="35" y="45" font-size="12" fill="#F87171" font-weight="bold" id="tempLabel">升溫中</text>
-              <text x="35" y="65" font-size="11" fill="#94A3B8">放熱反應</text>
+        <div class="relative w-full h-52 bg-gray-900/90 rounded-xl overflow-hidden border border-gray-700 flex items-center justify-center p-2">
+          <svg id="sandboxSvg" viewBox="0 0 420 190" class="w-full h-full">
+            <!-- 容器外反應物（混合前） -->
+            <g id="reactantsOutside" opacity="1">
+              <!-- 小燒杯裝硫酸 -->
+              <rect x="14" y="14" width="90" height="72" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+              <path d="M 35 28 L 35 62 Q 35 66 39 66 L 79 66 Q 83 66 83 62 L 83 28" fill="none" stroke="#94A3B8" stroke-width="2"/>
+              <path d="M 37 44 L 81 44 L 81 62 Q 81 64 79 64 L 39 64 Q 37 64 37 62 Z" fill="rgba(250, 204, 21, 0.35)"/>
+              <text x="59" y="80" font-size="11" fill="#FDE047" font-weight="bold" text-anchor="middle">硫酸 (燒杯裝)</text>
+
+              <!-- 白色固體顆粒氫氧化鈣 -->
+              <rect x="14" y="98" width="90" height="76" rx="8" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+              <path d="M 30 144 Q 59 152 88 144" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="46" cy="136" r="5" fill="#F8FAFC"/>
+              <circle cx="57" cy="132" r="5.5" fill="#E2E8F0"/>
+              <circle cx="69" cy="136" r="5" fill="#F8FAFC"/>
+              <circle cx="52" cy="141" r="4.5" fill="#CBD5E1"/>
+              <circle cx="63" cy="141" r="4.5" fill="#FFFFFF"/>
+              <text x="59" y="114" font-size="11" fill="#E2E8F0" font-weight="bold" text-anchor="middle">氫氧化鈣</text>
+              <text x="59" y="166" font-size="10" fill="#94A3B8" text-anchor="middle">(白色固體顆粒)</text>
             </g>
 
-            <!-- 沉澱物層 (CaSO4) -->
-            <g id="precipitateGroup" opacity="1" transition="opacity 0.5s">
-              <rect x="75" y="145" width="170" height="15" rx="4" fill="#E2E8F0" opacity="0.9"/>
-              <text x="160" y="156" font-size="11" fill="#0F172A" font-weight="bold" text-anchor="middle">白色沉澱 CaSO₄</text>
+            <!-- 倒入箭頭（混合反應後顯示） -->
+            <g id="pourArrow" opacity="0">
+              <path d="M 106 94 L 124 94" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <polygon points="122,89 131,94 122,99" fill="#38BDF8"/>
             </g>
 
-            <!-- 溶液中粒子標籤 -->
-            <g id="ionParticles">
-              <g transform="translate(100, 90)">
-                <circle r="14" fill="#3B82F6" opacity="0.85"/>
+            <!-- 主反應容器（燒杯） -->
+            <path d="M 134 28 L 134 162 Q 134 170 142 170 L 286 170 Q 294 170 294 162 L 294 28" fill="rgba(15, 23, 42, 0.6)" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+            <text x="214" y="20" font-size="11" fill="#94A3B8" font-weight="bold" text-anchor="middle">反應容器</text>
+
+            <!-- 容器內液體（混合前完全隱藏） -->
+            <path id="beakerLiquid" opacity="0" d="M 137 72 Q 214 67 291 72 L 291 162 Q 291 167 286 167 L 142 167 Q 137 167 137 162 Z" fill="rgba(56, 189, 248, 0.25)"/>
+
+            <!-- 沉澱物層 (CaSO4，混合前隱藏) -->
+            <g id="precipitateGroup" opacity="0">
+              <rect x="140" y="150" width="148" height="16" rx="4" fill="#E2E8F0" opacity="0.92"/>
+              <text x="214" y="162" font-size="11" fill="#0F172A" font-weight="bold" text-anchor="middle">白色沉澱 CaSO₄↓</text>
+            </g>
+
+            <!-- 反應後溶液中水分子（混合前隱藏；容器內無「放熱」字樣） -->
+            <g id="ionParticles" opacity="0">
+              <g transform="translate(178, 108)">
+                <circle r="15" fill="#3B82F6" opacity="0.88"/>
                 <text y="4" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H₂O</text>
               </g>
-              <g transform="translate(160, 85)">
-                <circle r="14" fill="#3B82F6" opacity="0.85"/>
+              <g transform="translate(248, 104)">
+                <circle r="15" fill="#3B82F6" opacity="0.88"/>
                 <text y="4" font-size="11" fill="#FFFFFF" font-weight="bold" text-anchor="middle">H₂O</text>
               </g>
-              <g transform="translate(210, 105)">
-                <circle r="14" fill="#F59E0B" opacity="0.85"/>
-                <text y="4" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">放熱</text>
-              </g>
+            </g>
+
+            <!-- 右側溫度計（不可出現「放熱」兩字） -->
+            <g transform="translate(314, 16)">
+              <rect x="10" y="10" width="14" height="132" rx="7" fill="#334155" stroke="#94A3B8" stroke-width="2"/>
+              <rect id="thermometerMercury" x="13" y="110" width="8" height="28" rx="4" fill="#EF4444"/>
+              <circle cx="17" cy="142" r="12" fill="#EF4444"/>
+              <text x="34" y="52" font-size="12" fill="#94A3B8" font-weight="bold" id="tempLabel">室溫 25°C</text>
+              <text x="34" y="72" font-size="11" fill="#94A3B8" id="tempSubLabel">尚未反應</text>
             </g>
           </svg>
         </div>
         <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
-          H⁺ 與 OH⁻ 結合放熱；Ca²⁺ 與 SO₄²⁻ 結合成微溶的白色 CaSO₄ 固體沉澱。
+          混合前：硫酸（燒杯裝）與氫氧化鈣（白色固體顆粒）置於容器外，反應容器內空無一物。
         </p>
       </div>
 
@@ -312,7 +330,7 @@
       A: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "選項 (A) 剖析【正確無誤】",
+        title: "(A) 有沉澱的放熱反應【正確無誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -327,7 +345,7 @@
             <div class="p-4 rounded-xl bg-gray-800/80 border border-gray-700">
               <span class="text-sm font-bold text-sky-400 block mb-1">課堂提示</span>
               <p class="text-lg text-gray-300">
-                初中階段常見「酸鹼中和產生沉澱」的代表反應：<br>
+                國中階段常見「酸鹼中和產生沉澱」的代表反應：<br>
                 • 硫酸 + 氫氧化鈣 → 硫酸鈣 (微溶白色沉澱) + 水<br>
                 • 硫酸 + 氫氧化鋇 → 硫酸鋇 (難溶白色沉澱) + 水
               </p>
@@ -338,7 +356,7 @@
       B: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "選項 (B) 剖析【錯誤・忽略硫酸鈣】",
+        title: "(B) 沒有沉澱的放熱反應【錯誤・忽略硫酸鈣】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -360,7 +378,7 @@
       C: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "選項 (C) 剖析【錯誤・熱量方向顛倒】",
+        title: "(C) 有沉澱的吸熱反應【錯誤・熱量方向顛倒】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -382,7 +400,7 @@
       D: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "選項 (D) 剖析【錯誤・兩項皆錯】",
+        title: "(D) 沒有沉澱的吸熱反應【錯誤・兩項皆錯】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -448,29 +466,46 @@
 
     // 實驗沙盒控制
     function setSandboxState(state) {
+      const outside = document.getElementById('reactantsOutside');
+      const arrow = document.getElementById('pourArrow');
+      const liquid = document.getElementById('beakerLiquid');
       const ppt = document.getElementById('precipitateGroup');
+      const ions = document.getElementById('ionParticles');
       const temp = document.getElementById('thermometerMercury');
       const tempLabel = document.getElementById('tempLabel');
+      const tempSubLabel = document.getElementById('tempSubLabel');
       const caption = document.getElementById('sandboxCaption');
       const btnInit = document.getElementById('sbBtnInit');
       const btnReact = document.getElementById('sbBtnReact');
 
       if (state === 'initial') {
+        outside.setAttribute('opacity', '1');
+        arrow.setAttribute('opacity', '0');
+        liquid.setAttribute('opacity', '0');
         ppt.setAttribute('opacity', '0');
+        ions.setAttribute('opacity', '0');
         temp.setAttribute('y', '110');
-        temp.setAttribute('height', '25');
+        temp.setAttribute('height', '28');
         tempLabel.textContent = '室溫 25°C';
         tempLabel.setAttribute('fill', '#94A3B8');
-        caption.textContent = '尚未混合：無沉澱，溫度計顯示室溫。';
+        tempSubLabel.textContent = '尚未反應';
+        tempSubLabel.setAttribute('fill', '#94A3B8');
+        caption.textContent = '混合前：硫酸（燒杯裝）與氫氧化鈣（白色固體顆粒）置於容器外，反應容器內空無一物。';
         btnInit.className = 'text-xs px-2.5 py-1 rounded bg-sky-600 text-white font-medium';
         btnReact.className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium';
       } else {
+        outside.setAttribute('opacity', '0.28');
+        arrow.setAttribute('opacity', '1');
+        liquid.setAttribute('opacity', '1');
         ppt.setAttribute('opacity', '1');
-        temp.setAttribute('y', '65');
-        temp.setAttribute('height', '70');
-        tempLabel.textContent = '升溫 42°C';
+        ions.setAttribute('opacity', '1');
+        temp.setAttribute('y', '48');
+        temp.setAttribute('height', '90');
+        tempLabel.textContent = '溫度上升 ↑';
         tempLabel.setAttribute('fill', '#F87171');
-        caption.textContent = '混合反應中：H⁺+OH⁻放熱升溫，且底部聚集生成白色微溶 CaSO₄ 固體！';
+        tempSubLabel.textContent = '升至 42°C';
+        tempSubLabel.setAttribute('fill', '#FCA5A5');
+        caption.textContent = '混合反應後：容器內生成水 (H₂O) 與白色 CaSO₄ 沉澱，溫度計液柱上升至 42°C。';
         btnReact.className = 'text-xs px-2.5 py-1 rounded bg-sky-600 text-white font-medium';
         btnInit.className = 'text-xs px-2.5 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-medium';
       }
@@ -541,7 +576,7 @@
       const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "q18.html";
+      a.download = "r09_b18.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -563,7 +598,7 @@
     // 預設初始化
     window.onload = () => {
       renderStage('default');
-      setSandboxState('reacting');
+      setSandboxState('initial');
     };
   </script>
 </body>

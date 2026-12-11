@@ -1,0 +1,573 @@
+<!-- 功能：國中理化第 9 回精熟第 7 題互動教學看板（會考素養題：雙指示劑變色範圍與 pH 值交集判定） | 產生時間：2026-12-09 21:50 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第9回 精熟第7題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 9 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 7 題：雙指示劑變色範圍與 pH 值判定</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 8・電解質及酸鹼反應</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">會考素養題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed mb-3" id="questionText" contenteditable="false">
+          7. 下表為兩種酸鹼指示劑的顏色變化情形及變色範圍。有一未知溶液，滴入石蕊指示劑變成藍色；滴入酚酞指示劑變成紅色，則此溶液的 pH 值最可能為下列何者？
+        </p>
+
+        <!-- 題幹指示劑變色表 -->
+        <div class="overflow-x-auto rounded-xl border border-slate-600/70">
+          <table class="w-full text-center text-xs md:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-slate-100 font-bold">
+                <th class="py-2 px-2 border-b border-slate-600/70">指示劑</th>
+                <th class="py-2 px-2 border-b border-slate-600/70">酸性溶液中的顏色</th>
+                <th class="py-2 px-2 border-b border-slate-600/70">鹼性溶液中的顏色</th>
+                <th class="py-2 px-2 border-b border-slate-600/70">變色範圍 (pH 值)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-700/60">
+                <td class="py-2 px-2 font-bold">石蕊</td>
+                <td class="py-2 px-2 text-rose-400 font-semibold">紅</td>
+                <td class="py-2 px-2 text-sky-400 font-semibold">藍</td>
+                <td class="py-2 px-2 font-mono">4.5～8.3</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 font-bold">酚酞</td>
+                <td class="py-2 px-2 text-slate-400 font-semibold">無</td>
+                <td class="py-2 px-2 text-pink-400 font-semibold">紅</td>
+                <td class="py-2 px-2 font-mono">8.3～10.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">A</span>
+            <span class="text-lg md:text-xl font-semibold">(A) 4.5</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">雙邊界陷阱</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">B</span>
+            <span class="text-lg md:text-xl font-semibold">(B) 6.4</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded">過渡區陷阱</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center">C</span>
+            <span class="text-lg md:text-xl font-semibold">(C) 8.3</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded">常見誘答</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30">D</span>
+            <span class="text-lg md:text-xl font-bold">(D) 12.6</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20">正解</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧪</span> pH 雙指示劑變色數線沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setPhDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">pH 4.5</button>
+            <button onclick="setPhDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">pH 6.4</button>
+            <button onclick="setPhDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">pH 8.3</button>
+            <button onclick="setPhDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">pH 12.6</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 刻度基準：pH 0 -> x=70, pH 14 -> x=392 (每 1 pH = 23 px) -->
+            <text x="12" y="22" font-size="11" fill="#94A3B8" font-weight="bold">目標條件：石蕊＝藍 (＞8.3) 且 酚酞＝紅 (＞10.0)</text>
+
+            <!-- 數線刻度 -->
+            <line x1="70" y1="44" x2="392" y2="44" stroke="#64748B" stroke-width="2"/>
+            <text x="70" y="38" font-size="10" fill="#CBD5E1" text-anchor="middle">0</text>
+            <text x="173.5" y="38" font-size="10" fill="#FBBF24" text-anchor="middle" font-weight="bold">4.5</text>
+            <text x="231" y="38" font-size="10" fill="#94A3B8" text-anchor="middle">7</text>
+            <text x="260.9" y="38" font-size="10" fill="#38BDF8" text-anchor="middle" font-weight="bold">8.3</text>
+            <text x="300" y="38" font-size="10" fill="#F472B6" text-anchor="middle" font-weight="bold">10.0</text>
+            <text x="392" y="38" font-size="10" fill="#CBD5E1" text-anchor="middle">14</text>
+
+            <!-- 垂直對齊輔助虛線 -->
+            <line x1="173.5" y1="44" x2="173.5" y2="118" stroke="#475569" stroke-dasharray="3,3"/>
+            <line x1="260.9" y1="44" x2="260.9" y2="118" stroke="#475569" stroke-dasharray="3,3"/>
+            <line x1="300" y1="44" x2="300" y2="118" stroke="#475569" stroke-dasharray="3,3"/>
+
+            <!-- 石蕊色帶 (y=56..78) -->
+            <text x="62" y="71" font-size="11" fill="#E2E8F0" font-weight="bold" text-anchor="end">石蕊</text>
+            <rect x="70" y="56" width="103.5" height="22" rx="3" fill="#EF4444"/>
+            <text x="121.7" y="71" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">紅</text>
+            <rect x="173.5" y="56" width="87.4" height="22" fill="#A855F7"/>
+            <text x="217.2" y="71" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">紫(過渡)</text>
+            <rect x="260.9" y="56" width="131.1" height="22" rx="3" fill="#2563EB"/>
+            <text x="326.4" y="71" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">藍 (pH＞8.3)</text>
+
+            <!-- 酚酞色帶 (y=90..112) -->
+            <text x="62" y="105" font-size="11" fill="#E2E8F0" font-weight="bold" text-anchor="end">酚酞</text>
+            <rect x="70" y="90" width="190.9" height="22" rx="3" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+            <text x="165.4" y="105" font-size="10" fill="#CBD5E1" font-weight="bold" text-anchor="middle">無色</text>
+            <rect x="260.9" y="90" width="39.1" height="22" fill="#F9A8D4"/>
+            <text x="280.4" y="105" font-size="9" fill="#831843" font-weight="bold" text-anchor="middle">粉</text>
+            <rect x="300" y="90" width="92" height="22" rx="3" fill="#EC4899"/>
+            <text x="346" y="105" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">紅 (＞10.0)</text>
+
+            <!-- 重疊正解區高亮框 -->
+            <rect x="300" y="52" width="92" height="64" rx="4" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="4,2"/>
+
+            <!-- 動態指針 -->
+            <g id="phPointer" transform="translate(359.8, 0)">
+              <polygon points="0,48 -6,39 6,39" fill="#34D399"/>
+              <line x1="0" y1="48" x2="0" y2="122" stroke="#34D399" stroke-width="2.5"/>
+              <rect x="-26" y="122" width="52" height="18" rx="4" fill="#065F46" stroke="#34D399"/>
+              <text id="phPointerText" x="0" y="135" font-size="10" fill="#FFFFFF" font-weight="bold" text-anchor="middle">pH 12.6</text>
+            </g>
+
+            <!-- 底部雙指示劑試管顯示 -->
+            <rect x="14" y="148" width="194" height="32" rx="6" fill="#1E293B" stroke="#475569"/>
+            <circle id="litmusDot" cx="32" cy="164" r="8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text id="litmusState" x="48" y="168" font-size="11" fill="#93C5FD" font-weight="bold">石蕊：藍色（符合）</text>
+
+            <rect x="220" y="148" width="196" height="32" rx="6" fill="#1E293B" stroke="#475569"/>
+            <circle id="phenolDot" cx="238" cy="164" r="8" fill="#EC4899" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text id="phenolState" x="254" y="168" font-size="11" fill="#F9A8D4" font-weight="bold">酚酞：紅色（符合）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (pH 12.6) 同時落於石蕊藍色區 (＞8.3) 與酚酞紅色區 (＞10.0) 的交集內，兩者皆符合題意！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const phConfigs = {
+      A: {
+        x: 70 + 4.5 * 23,
+        label: "pH 4.5",
+        pointerColor: "#F87171",
+        litmusFill: "#A855F7",
+        litmusText: "石蕊：紅／紫邊界（不符）",
+        litmusTextColor: "#FCA5A5",
+        phenolFill: "#1E293B",
+        phenolText: "酚酞：無色（不符）",
+        phenolTextColor: "#CBD5E1",
+        caption: "(pH 4.5) 位於石蕊變色下限邊界且酚酞完全無色，兩項條件皆不符合。"
+      },
+      B: {
+        x: 70 + 6.4 * 23,
+        label: "pH 6.4",
+        pointerColor: "#F87171",
+        litmusFill: "#A855F7",
+        litmusText: "石蕊：紫色過渡區（不符）",
+        litmusTextColor: "#FCA5A5",
+        phenolFill: "#1E293B",
+        phenolText: "酚酞：無色（不符）",
+        phenolTextColor: "#CBD5E1",
+        caption: "(pH 6.4) 落在石蕊 4.5～8.3 的過渡區間（未呈藍色），且酚酞仍為無色。"
+      },
+      C: {
+        x: 70 + 8.3 * 23,
+        label: "pH 8.3",
+        pointerColor: "#FBBF24",
+        litmusFill: "#60A5FA",
+        litmusText: "石蕊：變色上限邊界",
+        litmusTextColor: "#FDE68A",
+        phenolFill: "#1E293B",
+        phenolText: "酚酞：剛要變色（未呈紅）",
+        phenolTextColor: "#FDE68A",
+        caption: "(pH 8.3) 只是酚酞「開始變色」的下限起點（仍接近無色），必須 pH ＞ 10.0 才會呈現紅色。"
+      },
+      D: {
+        x: 70 + 12.6 * 23,
+        label: "pH 12.6",
+        pointerColor: "#34D399",
+        litmusFill: "#2563EB",
+        litmusText: "石蕊：藍色（符合）",
+        litmusTextColor: "#93C5FD",
+        phenolFill: "#EC4899",
+        phenolText: "酚酞：紅色（符合）",
+        phenolTextColor: "#F9A8D4",
+        caption: "(pH 12.6) 同時落於石蕊藍色區 (＞8.3) 與酚酞紅色區 (＞10.0) 的交集內，兩者皆符合題意！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "雙指示劑交集法則：讀懂「變色範圍」的左紅右藍／左無右紅",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">秒殺判讀三步驟</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>看石蕊（4.5～8.3）：</strong>低於 4.5 呈酸性色（紅）、高於 8.3 呈鹼性色（藍）。題目呈<strong>藍色</strong> → <span class="text-sky-400 font-bold">pH ＞ 8.3</span><br>
+                2. <strong>看酚酞（8.3～10.0）：</strong>低於 8.3 呈酸性色（無色）、高於 10.0 呈鹼性色（紅）。題目呈<strong>紅色</strong> → <span class="text-pink-400 font-bold">pH ＞ 10.0</span><br>
+                3. <strong>取兩者交集：</strong>同時滿足 pH ＞ 8.3 與 pH ＞ 10.0 → 必須 <strong>pH ＞ 10.0</strong>！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項 pH 值</th>
+                    <th class="p-3 border border-gray-600/60">石蕊呈現顏色</th>
+                    <th class="p-3 border border-gray-600/60">酚酞呈現顏色</th>
+                    <th class="p-3 border border-gray-600/60 text-center">是否符合題意</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 4.5</td>
+                    <td class="p-3 border border-gray-600/60">紅／紫過渡下限</td>
+                    <td class="p-3 border border-gray-600/60">無色</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 6.4</td>
+                    <td class="p-3 border border-gray-600/60">紫（位於 4.5～8.3）</td>
+                    <td class="p-3 border border-gray-600/60">無色</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 8.3</td>
+                    <td class="p-3 border border-gray-600/60">過渡上限邊界</td>
+                    <td class="p-3 border border-gray-600/60">無色～極淡粉（未達紅）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 未過 10.0</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 12.6</td>
+                    <td class="p-3 border border-gray-600/60">藍色（pH＞8.3）</td>
+                    <td class="p-3 border border-gray-600/60">紅色（pH＞10.0）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 唯一符合</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 4.5【錯誤・pH 太低，指示劑皆呈現酸性色】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                pH＝4.5 屬於明顯的<strong>酸性溶液</strong>，此時石蕊位於 4.5～8.3 的變色下限（呈紅／紫色，絕非藍色），而酚酞在 pH＜8.3 時更是完全<strong>無色</strong>，兩者都不符合題目觀察結果。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到表格中出現「4.5」這個數字，沒有先判斷題幹要的是「鹼性色」還是「酸性色」，就直接把表格端點當成答案。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 6.4【錯誤・落在石蕊過渡區，酚酞仍無色】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                6.4 介於石蕊變色範圍 4.5～8.3 之間，代表石蕊正處於紅變藍的<strong>過渡混合色（紫色）</strong>，還沒有完全變成藍色；且 6.4 遠小於酚酞變色起點 8.3，酚酞仍為無色。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為「變色範圍 4.5～8.3」是指只要在 4.5 到 8.3 之間就能顯示藍或紅，忘記<strong>變色範圍內是漸層過渡色，超出上限後才是完全的鹼性色</strong>！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 8.3【錯誤・8.3 僅是酚酞開始變色的下限】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                8.3 剛好同時是「石蕊變色範圍（4.5～8.3）的上限」與「酚酞變色範圍（8.3～10.0）的下限」。在 pH＝8.3 時，酚酞才<strong>正要從無色開始變色</strong>，必須超過 <strong>pH 10.0</strong> 才會完全呈現題目所說的「紅色」。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                學生看到表格裡石蕊上限是 8.3、酚酞下限也是 8.3，以為兩個表的「共通交集數字」就是答案！其實 8.3 是<strong>兩段過渡區的交界點</strong>，不是同時呈「藍＋紅」的區間。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 12.6【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                1. 滴入石蕊變<strong>藍色</strong> → 溶液必在石蕊變色範圍右側：<strong>pH ＞ 8.3</strong>。<br>
+                2. 滴入酚酞變<strong>紅色</strong> → 溶液必在酚酞變色範圍右側：<strong>pH ＞ 10.0</strong>。<br>
+                3. 同時符合兩者條件的區間為 <strong>pH ＞ 10.0</strong>，四個選項中只有 <strong>(D) 12.6</strong> 大於 10.0，故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">素養題口訣</span>
+              <p class="text-lg">表格給「變色範圍 a～b」時：看到<strong>酸性色 → pH ＜ a</strong>；看到<strong>鹼性色 → pH ＞ b</strong>；多個指示劑一起測，就把條件在數線上畫出來「取交集」就絕對不會錯！</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPhDemo(opt) {
+      const cfg = phConfigs[opt];
+      const pointer = document.getElementById('phPointer');
+      pointer.setAttribute('transform', `translate(${cfg.x}, 0)`);
+      pointer.querySelector('polygon').setAttribute('fill', cfg.pointerColor);
+      pointer.querySelector('line').setAttribute('stroke', cfg.pointerColor);
+      pointer.querySelector('rect').setAttribute('stroke', cfg.pointerColor);
+      document.getElementById('phPointerText').textContent = cfg.label;
+
+      document.getElementById('litmusDot').setAttribute('fill', cfg.litmusFill);
+      document.getElementById('litmusState').textContent = cfg.litmusText;
+      document.getElementById('litmusState').setAttribute('fill', cfg.litmusTextColor);
+
+      document.getElementById('phenolDot').setAttribute('fill', cfg.phenolFill);
+      document.getElementById('phenolState').textContent = cfg.phenolText;
+      document.getElementById('phenolState').setAttribute('fill', cfg.phenolTextColor);
+
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setPhDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setPhDemo('D');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r09_m07.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setPhDemo('D');
+    };
+  </script>
+</body>
+</html>

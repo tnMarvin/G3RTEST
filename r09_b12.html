@@ -1,6 +1,6 @@
 <!--
   功能：國中理化平時測驗單題互動教學看板 (q12.html) - 氫氧化鈉潮解與變質
-  代碼產生時間：2026-12-06 10:37 (公開去題幹版) 
+  代碼產生時間：2026-12-04 22:07
   架構：方案 B (黑板投影模式 / 左題右解 / 微觀實驗沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
 -->
 <!DOCTYPE html>
@@ -79,15 +79,9 @@
           <span class="text-xs font-semibold text-sky-400 tracking-wide uppercase">Question Stem</span>
           <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">單選題</span>
         </div>
-        <div id="questionText" contenteditable="false" class="space-y-2.5">
-          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
-            <span>📄</span> 請翻開紙本考卷「第 9 回・基礎第 12 題」對照作答
-          </p>
-          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
-            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
-            <p class="text-2xl font-black tracking-wider text-white">「實驗室的氫……」</p>
-          </div>
-        </div>
+        <p class="text-xl md:text-2xl font-bold leading-relaxed text-slate-100" id="stem-text" contenteditable="false">
+          12. 實驗室的氫氧化鈉不使用時，必須密封保存，主要是避免吸收空氣中的何種成分而變質？
+        </p>
       </div>
 
       <!-- 四大選項按鈕（嚴格依 A -> B -> C -> D 排列） -->
@@ -101,7 +95,7 @@
         <button onclick="selectOption('A')" id="btn-opt-A" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-sky-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-sky-400 font-bold flex items-center justify-center border border-slate-700 group-hover:border-sky-500">A</span>
-            <span class="text-lg font-semibold text-slate-200">檢視選項 (A) 剖析</span>
+            <span class="text-lg font-semibold text-slate-200">水氣</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 spoiler-target">正確答案</span>
         </button>
@@ -110,7 +104,7 @@
         <button onclick="selectOption('B')" id="btn-opt-B" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700 group-hover:border-rose-500">B</span>
-            <span class="text-lg font-semibold text-slate-200">檢視選項 (B) 剖析</span>
+            <span class="text-lg font-semibold text-slate-200">氮氣</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">迷思分析</span>
         </button>
@@ -119,7 +113,7 @@
         <button onclick="selectOption('C')" id="btn-opt-C" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-amber-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700 group-hover:border-amber-500">C</span>
-            <span class="text-lg font-semibold text-slate-200">檢視選項 (C) 剖析</span>
+            <span class="text-lg font-semibold text-slate-200">氧氣</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">常見直覺盲點</span>
         </button>
@@ -128,7 +122,7 @@
         <button onclick="selectOption('D')" id="btn-opt-D" class="opt-btn w-full p-4 rounded-xl border border-slate-700 bg-chalkboardCard hover:border-rose-500 hover:bg-slate-800/80 transition-all text-left flex items-center justify-between group">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold flex items-center justify-center border border-slate-700 group-hover:border-rose-500">D</span>
-            <span class="text-lg font-semibold text-slate-200">檢視選項 (D) 剖析</span>
+            <span class="text-lg font-semibold text-slate-200">氫氣</span>
           </div>
           <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-400">迷思分析</span>
         </button>
@@ -296,7 +290,7 @@
             <div class="flex items-center gap-3">
               <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 font-black text-xl flex items-center justify-center border border-emerald-500/30">A</span>
               <div>
-                <h3 class="text-2xl font-bold text-slate-100">選項 (A) 剖析</h3>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (A) 水氣</h3>
                 <span class="text-xs text-emerald-400 font-semibold">【正解】科學推導正確</span>
               </div>
             </div>
@@ -328,7 +322,7 @@
             <div class="flex items-center gap-3">
               <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 font-black text-xl flex items-center justify-center border border-rose-500/30">B</span>
               <div>
-                <h3 class="text-2xl font-bold text-slate-100">選項 (B) 剖析</h3>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (B) 氮氣</h3>
                 <span class="text-xs text-rose-400 font-semibold">【錯誤】化學性質安定</span>
               </div>
             </div>
@@ -356,7 +350,7 @@
             <div class="flex items-center gap-3">
               <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 font-black text-xl flex items-center justify-center border border-amber-500/30">C</span>
               <div>
-                <h3 class="text-2xl font-bold text-slate-100">選項 (C) 剖析</h3>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (C) 氧氣</h3>
                 <span class="text-xs text-amber-400 font-semibold">【最常見誘答陷阱】</span>
               </div>
             </div>
@@ -386,7 +380,7 @@
             <div class="flex items-center gap-3">
               <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 font-black text-xl flex items-center justify-center border border-rose-500/30">D</span>
               <div>
-                <h3 class="text-2xl font-bold text-slate-100">選項 (D) 剖析</h3>
+                <h3 class="text-2xl font-bold text-slate-100">選項 (D) 氫氣</h3>
                 <span class="text-xs text-rose-400 font-semibold">【錯誤】含量極微且不反應</span>
               </div>
             </div>
