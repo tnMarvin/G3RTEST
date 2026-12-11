@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 7 回基礎第 3 題互動教學看板（鈍氣性質、用途與空氣中氣體分類辨析） | 產生時間：2026-12-11 10:55 -->
+<!-- 功能：國中理化第 7 回基礎第 3 題互動教學看板（鈍氣性質、用途與空氣中氣體分類辨析） | 產生時間：2026-12-11 15:58 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -79,9 +79,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          3. 鈍氣在空氣中的含量少，且化學活性小，則有關鈍氣的敘述，下列何者錯誤？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 7 回・基礎第 3 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「鈍氣在空氣……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -89,7 +95,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">氦氣的密度小，可填充飛船</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
         </button>
@@ -97,7 +103,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">在高溫下也極難與其他物質發生反應</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
         </button>
@@ -105,7 +111,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">在霓虹燈管內填入氖氣，可發出紅光</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
         </button>
@@ -113,7 +119,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
-            <span class="text-base md:text-lg font-bold">氮氣是空氣中含量最多的鈍氣</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (D) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(錯誤敘述)</span>
         </button>
@@ -292,7 +298,7 @@
       A: {
         badge: "選項剖析・敘述正確（非本題正解）",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(A) 氦氣可填充飛船【敘述正確・不符合「錯誤」要求】",
+        title: "選項 (A) 剖析【敘述正確・不符合「錯誤」要求】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -313,7 +319,7 @@
       B: {
         badge: "選項剖析・敘述正確（非本題正解）",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(B) 高溫下極難反應【敘述正確・不符合「錯誤」要求】",
+        title: "選項 (B) 剖析【敘述正確・不符合「錯誤」要求】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -334,7 +340,7 @@
       C: {
         badge: "選項剖析・敘述正確（非本題正解）",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(C) 氖氣霓虹燈發紅光【敘述正確・不符合「錯誤」要求】",
+        title: "選項 (C) 剖析【敘述正確・不符合「錯誤」要求】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -355,7 +361,7 @@
       D: {
         badge: "正解精析・錯誤敘述抓漏",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(D) 氮氣並非鈍氣【本敘述錯誤・為本題正解】",
+        title: "選項 (D) 剖析【本敘述錯誤・為本題正解】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">

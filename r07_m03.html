@@ -1,0 +1,457 @@
+<!-- 功能：國中理化第 7 回精熟第 3 題互動教學看板（繩波波速計算與「每分鐘→每秒」單位換算防呆） | 產生時間：2026-12-11 15:58 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第7回 精熟第3題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 7 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 3 題：計算繩波波速（分轉秒單位陷阱）</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊（完整還原題組共用數據） -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 3・波動與聲音</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 7 回・精熟第 3 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「小華連續甩……」</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">誤算 0.3÷30</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解((30/60)×0.3)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">誤把 f 當成 T</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">漏除 60 秒(m/min)</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-amber-400 flex items-center gap-1.5">
+            <span>⏱️</span> 波速公式 v ＝ f × λ 單位換算沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setCalcMode('sec')" id="sbSec" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">正解(m/s)</button>
+            <button onclick="setCalcMode('min')" id="sbMin" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">漏轉秒(9)</button>
+            <button onclick="setCalcMode('flip')" id="sbFlip" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">頻率週期反(0.6)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 步驟流程框 -->
+            <rect x="14" y="16" width="120" height="66" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="74" y="36" font-size="10.5" fill="#94A3B8" text-anchor="middle">第 2 次：30 次/分</text>
+            <text id="step1Val" x="74" y="64" font-size="14" fill="#38BDF8" font-weight="bold" text-anchor="middle">f ＝ 30÷60 ＝ 0.5</text>
+
+            <text x="148" y="55" font-size="16" fill="#CBD5E1" font-weight="bold" text-anchor="middle">×</text>
+
+            <rect x="162" y="16" width="110" height="66" rx="8" fill="#1E293B" stroke="#FBBF24" stroke-width="1.5"/>
+            <text x="217" y="36" font-size="10.5" fill="#94A3B8" text-anchor="middle">第 2 次波長 λ</text>
+            <text x="217" y="64" font-size="15" fill="#FBBF24" font-weight="bold" text-anchor="middle">0.3 公尺</text>
+
+            <text x="286" y="55" font-size="16" fill="#CBD5E1" font-weight="bold" text-anchor="middle">＝</text>
+
+            <rect id="resCard" x="300" y="16" width="116" height="66" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+            <text x="358" y="36" font-size="10.5" fill="#94A3B8" text-anchor="middle">波速 v</text>
+            <text id="step3Val" x="358" y="64" font-size="16" fill="#34D399" font-weight="bold" text-anchor="middle">0.15 m/s</text>
+
+            <!-- 底部警示看板 -->
+            <rect x="14" y="100" width="402" height="76" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+            <text id="sbTitle" x="215" y="124" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">✅ 關鍵第一步：把「一分鐘」換成「60 秒」！</text>
+            <text id="sbEq" x="215" y="148" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">v ＝ (30 ÷ 60) × 0.3 ＝ 0.5 × 0.3 ＝ 0.15 公尺／秒</text>
+            <text id="sbNote" x="215" y="168" font-size="11" fill="#94A3B8" text-anchor="middle">偷吃步：因同介質波速固定，直接挑第 4 次「60 次/分 ＝ 1 Hz ➔ 1 × 0.15 ＝ 0.15」更快！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (正解 m/s) 頻率 f 的標準單位是「次／秒 (Hz)」，務必先除以 60 秒再乘上波長 0.3 公尺！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const calcConfigs = {
+      sec: {
+        s1: "f ＝ 30÷60 ＝ 0.5", s3: "0.15 m/s", s3Color: "#34D399", stroke: "#34D399",
+        title: "✅ 關鍵第一步：把「一分鐘」換成「60 秒」！", titleColor: "#34D399",
+        eq: "v ＝ (30 ÷ 60) × 0.3 ＝ 0.5 × 0.3 ＝ 0.15 公尺／秒",
+        note: "偷吃步：因同介質波速固定，直接挑第 4 次「60 次/分 ＝ 1 Hz ➔ 1 × 0.15 ＝ 0.15」更快！",
+        caption: "(正解 m/s) 頻率 f 的標準單位是「次／秒 (Hz)」，務必先除以 60 秒再乘上波長 0.3 公尺！"
+      },
+      min: {
+        s1: "30 次/分 (未換!)", s3: "9 m/min (錯)", s3Color: "#FB7185", stroke: "#FB7185",
+        title: "⚠️ 頭號陷阱：忘記除以 60 秒，算出 9 公尺／分鐘！", titleColor: "#FB7185",
+        eq: "30 × 0.3 ＝ 9 公尺／分鐘 ＝ 9 ÷ 60 ＝ 0.15 公尺／秒",
+        note: "題目問的是「公尺／秒」，不是「公尺／分鐘」！沒除以 60 就會誤選 (D)！",
+        caption: "(漏轉秒) 直接拿 30 × 0.3 ＝ 9 是這題最致命的單位陷阱，別忘了 1 分鐘 ＝ 60 秒！"
+      },
+      flip: {
+        s1: "T ＝ 60÷30 ＝ 2秒", s3: "0.6 (錯!)", s3Color: "#FB7185", stroke: "#FB7185",
+        title: "⚠️ 公式誤代：把週期 T ＝ 2 秒當成頻率去乘波長", titleColor: "#FB7185",
+        eq: "v ＝ λ ÷ T ＝ 0.3 ÷ 2 ＝ 0.15（不是 0.3 × 2 ＝ 0.6！）",
+        note: "波速公式：v ＝ f × λ ＝ λ ÷ T，乘頻率、除週期，切勿搞反！",
+        caption: "(頻率週期反) 30 次/分代表每 2 秒甩 1 次（T ＝ 2 秒），應該用 0.3 ÷ 2 ＝ 0.15，而非 0.3 × 2 ＝ 0.6。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "先看單位「公尺／秒」！一分鐘 30 次 ➔ f ＝ 0.5 Hz ➔ v ＝ 0.15 m/s",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「一分鐘甩動 30 次」 ➔ 換算成每秒頻率 <strong>f ＝ 30 ÷ 60 ＝ 0.5 Hz</strong></li>
+                <li>• 「公尺／秒」 ➔ 時間單位必須是<strong>秒 (s)</strong>，不可直接代「分鐘」</li>
+                <li>• 「波速公式 v ＝ f × λ」 ➔ 0.5 × 0.3 ＝ <strong>0.15 公尺／秒</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">考場 1 秒神招：借用第 4 次「60 次／分」秒殺！</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                由上一題已知五次實驗的波速完全相同！<br>
+                直接看第 4 次：<strong>一分鐘 60 次 ＝ 每秒 1 次（f ＝ 1 Hz）</strong>，波長 0.15 公尺 ➔ 波速 v ＝ 1 × 0.15 ＝ <strong>0.15 m/s</strong>，連除法都省了！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・錯誤選項",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (A) 剖析【公式寫反又沒換單位：誤算 0.3 ÷ 30】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">🔍 核心漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                0.3 ÷ 30 ＝ 0.01，不僅把 v ＝ f × λ 錯寫成 λ ÷ f，還沒把 30 次/分換算成秒！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤把「30 次」當成「30 秒」去代 v ＝ 距離 ÷ 時間（0.3 ÷ 30），看題時務必分清「次數」與「秒數」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・滿分推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (B) 剖析【v ＝ (30 ÷ 60) × 0.3 ＝ 0.15 公尺／秒】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                第二次實驗為一分鐘（60 秒）甩動 30 次，故頻率 f ＝ 30 ÷ 60 ＝ 0.5 Hz，對應波長 λ ＝ 0.3 公尺。代入波速公式 v ＝ f × λ ＝ 0.5 × 0.3 ＝ <strong>0.15 公尺／秒</strong>，故選 (B)。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・公式誤代陷阱",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (C) 剖析【把週期 T ＝ 2 秒誤當成頻率去乘 0.3】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">🔍 核心漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                週期 T ＝ 60 ÷ 30 ＝ 2 秒，波速應為 v ＝ λ ÷ T ＝ 0.3 ÷ 2 ＝ 0.15 m/s；若誤乘成 0.3 × 2 就會得到 0.6！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                分不清楚 60 ÷ 30 ＝ 2 算出來的是「週期 T」還是「頻率 f」：記住「<strong>次／秒才是頻率</strong>（次數放分子）」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・最高頻單位陷阱",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (D) 剖析【忘記將分鐘換算成秒：算出 9 公尺／分鐘！】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">🔍 核心漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                30 × 0.3 ＝ 9，單位是「<strong>公尺／分鐘</strong>」，必須再除以 60 才能換算成題目要求的「<strong>公尺／秒</strong>」（9 ÷ 60 ＝ 0.15 m/s）！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                表格給的是「一分鐘甩動次數」，看到數字就立刻拿來乘波長，完全忘了題目最後問的是「公尺／<strong>秒</strong>」！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCalcMode(mode) {
+      const cfg = calcConfigs[mode];
+      document.getElementById('step1Val').textContent = cfg.s1;
+      const s3 = document.getElementById('step3Val');
+      s3.textContent = cfg.s3;
+      s3.setAttribute('fill', cfg.s3Color);
+      document.getElementById('resCard').setAttribute('stroke', cfg.stroke);
+
+      const tEl = document.getElementById('sbTitle');
+      tEl.textContent = cfg.title;
+      tEl.setAttribute('fill', cfg.titleColor);
+      document.getElementById('sbEq').textContent = cfg.eq;
+      document.getElementById('sbNote').textContent = cfg.note;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      const map = { sec: 'sbSec', min: 'sbMin', flip: 'sbFlip' };
+      Object.keys(map).forEach(k => {
+        const b = document.getElementById(map[k]);
+        b.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (opt === 'D') setCalcMode('min');
+      else if (opt === 'C') setCalcMode('flip');
+      else setCalcMode('sec');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setCalcMode('sec');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r07_m03.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setCalcMode('sec');
+    };
+  </script>
+</body>
+</html>

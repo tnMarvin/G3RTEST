@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 7 回基礎第 5 題互動教學看板（空氣成分特性與水蒸發、沸騰差異辨析） | 產生時間：2026-12-11 10:57 -->
+<!-- 功能：國中理化第 7 回基礎第 5 題互動教學看板（空氣成分特性與水蒸發、沸騰差異辨析） | 產生時間：2026-12-11 15:58 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -79,9 +79,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          5. 下列關於空氣成分的敘述，何者錯誤？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 7 回・基礎第 5 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「下列關於空……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -89,7 +95,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">氮氣是地表空氣最主要的成分，不可燃也不助燃</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
         </button>
@@ -97,7 +103,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">氧氣可由植物行光合作用產生</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
         </button>
@@ -105,7 +111,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">二氧化碳可由燃燒或呼吸作用產生，溶於水則形成碳酸</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">敘述正確</span>
         </button>
@@ -113,7 +119,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
-            <span class="text-base md:text-lg font-bold">水蒸氣只有在溫度達沸點時，才會產生</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (D) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(錯誤敘述)</span>
         </button>
@@ -287,7 +293,7 @@
       A: {
         badge: "選項剖析・敘述正確（非本題正解）",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(A) 氮氣性質【敘述正確・不符合「錯誤」要求】",
+        title: "選項 (A) 剖析【敘述正確・不符合「錯誤」要求】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -308,7 +314,7 @@
       B: {
         badge: "選項剖析・敘述正確（非本題正解）",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(B) 氧氣來源【敘述正確・不符合「錯誤」要求】",
+        title: "選項 (B) 剖析【敘述正確・不符合「錯誤」要求】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -329,7 +335,7 @@
       C: {
         badge: "選項剖析・敘述正確（非本題正解）",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(C) 二氧化碳來源與溶水性【敘述正確・不符合「錯誤」要求】",
+        title: "選項 (C) 剖析【敘述正確・不符合「錯誤」要求】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -350,7 +356,7 @@
       D: {
         badge: "正解精析・錯誤敘述抓漏",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(D) 水蒸氣產生條件誤判【本敘述錯誤・為本題正解】",
+        title: "選項 (D) 剖析【本敘述錯誤・為本題正解】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">

@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 7 回基礎第 12 題互動教學看板（水凝固成冰之質量守恆、體積膨脹與密度計算） | 產生時間：2026-12-11 11:21 -->
+<!-- 功能：國中理化第 7 回基礎第 12 題互動教學看板（水凝固成冰之質量守恆、體積膨脹與密度計算） | 產生時間：2026-12-11 15:58 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -79,9 +79,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          12. 思羽進行水的凝固實驗，在試管中注入 18 mL、密度 1.0 g/cm³ 的水，若水凝固成冰後，體積比原來增加 2 mL，則冰的密度是多少 g/cm³？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 7 回・基礎第 12 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「思羽進行水……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -89,7 +95,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">0.8</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">數值偏小</span>
         </button>
@@ -97,7 +103,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">0.85</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">計算誤差</span>
         </button>
@@ -105,7 +111,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
-            <span class="text-base md:text-lg font-bold">0.9</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (C) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(18÷20)</span>
         </button>
@@ -113,7 +119,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
-            <span class="text-base md:text-lg font-semibold">0.95</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">計算誤差</span>
         </button>
@@ -275,7 +281,7 @@
       A: {
         badge: "選項剖析・錯誤選項",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(A) 0.8【誤算體積或誤將 1.0 減去 0.2】",
+        title: "選項 (A) 剖析【誤算體積或誤將 1.0 減去 0.2】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -296,7 +302,7 @@
       B: {
         badge: "選項剖析・錯誤選項",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(B) 0.85【除法或體積加總失誤】",
+        title: "選項 (B) 剖析【除法或體積加總失誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -317,7 +323,7 @@
       C: {
         badge: "正解精析・滿分推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(C) 0.9【D冰 ＝ 18 ÷ (18 ＋ 2) ＝ 0.9 g/cm³】",
+        title: "選項 (C) 剖析【D冰 ＝ 18 ÷ (18 ＋ 2) ＝ 0.9 g/cm³】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -336,7 +342,7 @@
       D: {
         badge: "選項剖析・錯誤選項",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(D) 0.95【算式誤判或約分失誤】",
+        title: "選項 (D) 剖析【算式誤判或約分失誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">

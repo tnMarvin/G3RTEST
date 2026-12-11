@@ -6,7 +6,7 @@
   <title>第 7 題 (Q07) 解析・酸鹼指示劑變色與鹼性呈色判定 - 國中自然科單元測驗</title>
   <!--
     功能：國中理化【常見酸鹼指示劑變色範圍、鹼性呈色規律與石蕊迷思】單題互動教學看板 (Q07)
-    代碼產生日期與時間：2026-12-04 15:45 (已修復 JS 換行解析異常)
+    代碼產生日期與時間：2026-12-11 15:58 (公開去題幹版) 
   -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -121,14 +121,14 @@
           <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono-code">正解：(D)</span>
         </div>
 
-        <!-- 題幹文字 -->
-        <div class="space-y-3">
-          <p class="text-xl md:text-2xl font-black leading-relaxed text-slate-100" editable="true">
-            7. 將某酸鹼指示劑加入<span class="text-sky-300 underline underline-offset-4 decoration-sky-400">氫氧化鈣水溶液</span>中，水溶液呈<span class="text-rose-400 underline underline-offset-4 decoration-rose-500 font-bold">紅色</span>，則此酸鹼指示劑可能為下列何者？
+        <!-- 題幹文字 (公開去題幹版) -->
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 9 回・基礎第 7 題」對照作答
           </p>
-          <div class="p-3 rounded-xl bg-slate-950/80 border border-sky-500/30 text-xs text-sky-300 flex items-center gap-2">
-            <i class="fa-solid fa-circle-question text-sky-400"></i>
-            <span>破題關鍵：氫氧化鈣水溶液為「鹼性」，需找出在鹼性中呈「紅色」的指示劑</span>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「將某酸鹼指……」</p>
           </div>
         </div>
 
@@ -139,9 +139,7 @@
           <button onclick="selectOption('A')" id="btn-opt-A" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-teal-500 group-hover:text-white transition-colors shrink-0">A</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
-                (A) 蝶豆花汁
-              </div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (A) 剖析</div>
             </div>
             <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[A]</span>
           </button>
@@ -150,9 +148,7 @@
           <button onclick="selectOption('B')" id="btn-opt-B" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">B</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
-                (B) 石蕊試劑
-              </div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (B) 剖析</div>
             </div>
             <span class="text-xs font-mono text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/40 hidden sm:inline">[大陷阱]</span>
           </button>
@@ -161,9 +157,7 @@
           <button onclick="selectOption('C')" id="btn-opt-C" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-blue-500 group-hover:text-white transition-colors shrink-0">C</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
-                (C) 廣用試劑
-              </div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (C) 剖析</div>
             </div>
             <span class="text-xs font-mono text-slate-600 px-1.5 py-0.5 rounded border border-slate-800 hidden sm:inline">[C]</span>
           </button>
@@ -172,9 +166,7 @@
           <button onclick="selectOption('D')" id="btn-opt-D" class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 hover:border-slate-700 transition-all duration-200 flex items-start gap-3 group relative">
             <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-mono-code font-bold flex items-center justify-center text-sm group-hover:bg-brand-500 group-hover:text-white transition-colors shrink-0">D</span>
             <div class="flex-1">
-              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">
-                (D) 酚酞
-              </div>
+              <div class="text-base font-semibold text-slate-200 leading-snug" editable="true">檢視選項 (D) 剖析</div>
             </div>
             <span class="text-xs font-mono text-brand-400 px-1.5 py-0.5 rounded border border-brand-500/40 hidden sm:inline">[正解]</span>
           </button>
@@ -365,7 +357,7 @@
                 <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">A</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">蝶豆花汁？</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (A) 剖析</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 顏色不符</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">天然花青素在鹼性中呈綠色／黃色</p>
@@ -405,7 +397,7 @@
                 <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center text-xl font-black font-mono-code">B</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">石蕊試劑？</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (B) 剖析</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">⚠️ 全班最多人踩的大陷阱</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">石蕊在鹼性中呈「藍色」，遇酸才變紅！</p>
@@ -445,7 +437,7 @@
                 <span class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 border border-slate-700 flex items-center justify-center text-xl font-black font-mono-code">C</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">廣用試劑？</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (C) 剖析</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/40">❌ 顏色不符</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">廣用試劑在鹼性中呈藍色／紫色</p>
@@ -485,7 +477,7 @@
                 <span class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center text-xl font-black font-mono-code">D</span>
                 <div>
                   <div class="flex items-center gap-2">
-                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">酚酞</h2>
+                    <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (D) 剖析</h2>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-500/20 text-brand-400 border border-brand-500/40">✅ 秒殺正解</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">唯一在「鹼性」溶液中呈現鮮紅色的指示劑</p>

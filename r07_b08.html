@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 7 回基礎第 8 題互動教學看板（木琴琴鍵長度與聲音頻率關係及敲擊速度陷阱） | 產生時間：2026-12-11 11:08 -->
+<!-- 功能：國中理化第 7 回基礎第 8 題互動教學看板（木琴琴鍵長度與聲音頻率關係及敲擊速度陷阱） | 產生時間：2026-12-11 15:58 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -79,9 +79,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          8. 小華在木琴上敲擊試音（琴鍵長度：丙＞乙＞甲，見下方圖示），若每分鐘分別敲擊甲、乙、丙三個琴鍵 60、240、120 次，則此三個琴鍵所發出聲音的頻率高低為何？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 7 回・基礎第 8 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「小華在木琴……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -89,7 +95,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">乙＞丙＞甲</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">誤用敲擊次數</span>
         </button>
@@ -97,7 +103,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
-            <span class="text-base md:text-lg font-bold">甲＞乙＞丙</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (B) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(愈短頻愈高)</span>
         </button>
@@ -105,7 +111,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">丙＞乙＞甲</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">長短關係相反</span>
         </button>
@@ -113,7 +119,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
-            <span class="text-base md:text-lg font-semibold">甲＞丙＞乙</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">誤反比於次數</span>
         </button>
@@ -286,7 +292,7 @@
       A: {
         badge: "選項剖析・高頻誘答陷阱",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(A) 乙＞丙＞甲【掉入「每分鐘敲擊次數」陷阱】",
+        title: "選項 (A) 剖析【掉入「每分鐘敲擊次數」陷阱】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -307,7 +313,7 @@
       B: {
         badge: "正解精析・滿分推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(B) 甲＞乙＞丙【琴鍵越短，發聲頻率越高】",
+        title: "選項 (B) 剖析【琴鍵越短，發聲頻率越高】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -326,7 +332,7 @@
       C: {
         badge: "選項剖析・錯誤選項",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(C) 丙＞乙＞甲【把長度與頻率關係搞反】",
+        title: "選項 (C) 剖析【把長度與頻率關係搞反】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -347,7 +353,7 @@
       D: {
         badge: "選項剖析・錯誤選項",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(D) 甲＞丙＞乙【誤將敲擊次數倒序排列】",
+        title: "選項 (D) 剖析【誤將敲擊次數倒序排列】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
