@@ -1,8 +1,4 @@
-<!--
-  功能：國中理化平時測驗單題互動教學看板 (q14.html) - 體積莫耳濃度與莫耳數換算
-  代碼產生時間：2026-12-11 15:58 (公開去題幹版) 
-  架構：方案 B (黑板投影模式 / 左題右解 / 溶質微觀粒子密度沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
--->
+<!-- 功能：Q14 互動教學看板 - 體積莫耳濃度與莫耳數 | 產生時間：2026-12-12 14:38 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW" class="dark">
 <head>
@@ -37,7 +33,7 @@
       <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">🌓 模式切換</button>
       <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700">👁️ 防劇透：<span id="spoiler-status">開</span></button>
       <button onclick="toggleEditMode()" id="btn-edit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700">✏️ 編輯 (E)</button>
-      <button onclick="exportUpdatedHTML('q14.html')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-md">💾 匯出 HTML</button>
+      <button onclick="exportUpdatedHTML('r09_b14.html')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-md">💾 匯出 HTML</button>
     </div>
   </header>
 
@@ -285,8 +281,8 @@
       document.getElementById('btn-edit').textContent = isEditing ? '💾 結束編輯' : '✏️ 編輯 (E)';
       document.querySelectorAll('#stem-text, [contenteditable]').forEach(el => el.setAttribute('contenteditable', isEditing ? 'true' : 'false'));
     }
-    function exportUpdatedHTML(filename) {
-      if (isEditing) toggleEditMode();
+    function exportUpdatedHTML(filename = 'r09_b14.html') {
+      if (typeof isEditing !== 'undefined' && isEditing) toggleEditMode();
       const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);

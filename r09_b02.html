@@ -1,3 +1,4 @@
+<!-- 功能：國中理化第 9 回基礎第 2 題互動教學看板（電解質定義與物質分類判別） | 產生時間：2026-12-12 14:38 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW" class="dark">
 <head>
@@ -6,7 +7,7 @@
   <title>第 2 題 (Q02) 解析・電解質的定義與判別 - 國中自然科單元測驗</title>
   <!--
     功能：國中理化【電解質定義與物質分類判別】單題互動教學看板 (Q02)
-    代碼產生日期與時間：2026-12-11 15:58 (公開去題幹版) 
+    代碼產生日期與時間：2026-12-04 12:55
   -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -85,7 +86,7 @@
         </button>
 
         <!-- 一鍵儲存匯出全新 HTML -->
-        <button onclick="exportUpdatedHTML('q02.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+        <button onclick="exportUpdatedHTML('r09_b02.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
           <i class="fa-solid fa-download"></i>
           <span>匯出 q02.html</span>
         </button>
@@ -469,7 +470,7 @@
                 <div>
                   <div class="flex items-center gap-2">
                     <h2 class="text-2xl md:text-3xl font-black text-white" editable="true">選項 (D) 剖析</h2>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">⚠️ 全國常見大盲區</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">⚠️ 【常見】直覺盲區</span>
                   </div>
                   <p class="text-sm text-slate-400 mt-0.5">金屬元素導電 vs 離子導電的本質差異</p>
                 </div>
@@ -806,10 +807,11 @@
     /**
      * 方案 B：打包匯出全新單檔 HTML
      */
-    function exportUpdatedHTML(filename = 'q02.html') {
+    function exportUpdatedHTML(filename = 'r09_b02.html') {
       if (isEditMode) toggleEditMode();
       
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const fullHtml = '<!-- 功能：國中理化第 9 回基礎第 2 題互動教學看板（電解質定義與物質分類判別） | 產生時間：2026-12-12 14:36 -->
+<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);

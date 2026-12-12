@@ -1,3 +1,4 @@
+<!-- 功能：第 7 題 (Q07) 解析・酸鹼指示劑變色與鹼性呈色判定 - 國中自然科單元測驗 | 產生時間：2026-12-12 14:38 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW" class="dark">
 <head>
@@ -6,7 +7,7 @@
   <title>第 7 題 (Q07) 解析・酸鹼指示劑變色與鹼性呈色判定 - 國中自然科單元測驗</title>
   <!--
     功能：國中理化【常見酸鹼指示劑變色範圍、鹼性呈色規律與石蕊迷思】單題互動教學看板 (Q07)
-    代碼產生日期與時間：2026-12-11 15:58 (公開去題幹版) 
+    代碼產生日期與時間：2026-12-04 15:45 (已修復 JS 換行解析異常)
   -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -85,7 +86,7 @@
         </button>
 
         <!-- 一鍵儲存匯出全新 HTML -->
-        <button onclick="exportUpdatedHTML('q07.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
+        <button onclick="exportUpdatedHTML('r09_b07.html')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-all shadow-md shadow-brand-600/20 active:scale-95">
           <i class="fa-solid fa-download"></i>
           <span>匯出 q07.html</span>
         </button>
@@ -303,7 +304,7 @@
                   <div>
                     <h3 class="text-base md:text-lg font-bold text-sky-300" editable="true">第一步：鎖定待測溶液的「酸鹼性」</h3>
                     <p class="text-sm md:text-base text-slate-300 mt-0.5 leading-relaxed" editable="true">
-                      題幹為<strong>「氫氧化鈣水溶液（澄清石灰水）」</strong>，解離出 $\text{OH}^-$，為標準的 <strong class="text-white underline decoration-sky-500 underline-offset-4">鹼性溶液（pH &gt; 7）</strong>。
+                      題幹為<strong>「氫氧化鈣水溶液（澄清石灰水）」</strong>，解離出 OH⁻，為標準的 <strong class="text-white underline decoration-sky-500 underline-offset-4">鹼性溶液（pH &gt; 7）</strong>。
                     </p>
                   </div>
                 </div>
@@ -804,7 +805,7 @@
     /**
      * 方案 B：打包匯出全新單檔 HTML
      */
-    function exportUpdatedHTML(filename = 'q07.html') {
+    function exportUpdatedHTML(filename = 'r09_b07.html') {
       if (isEditMode) toggleEditMode();
       
       const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;

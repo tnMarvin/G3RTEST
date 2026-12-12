@@ -1,8 +1,4 @@
-<!--
-  功能：國中理化平時測驗單題互動教學看板 (q12.html) - 氫氧化鈉潮解與變質
-  代碼產生時間：2026-12-11 15:58 (公開去題幹版) 
-  架構：方案 B (黑板投影模式 / 左題右解 / 微觀實驗沙盒 / A~D聚焦診斷 / 防劇透 / 本地匯出)
--->
+<!-- 功能：國中理化第 9 回基礎第 12 題互動教學看板（氫氧化鈉潮解與變質） | 產生時間：2026-12-12 14:38 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW" class="dark">
 <head>
@@ -396,7 +392,7 @@
           <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-800 flex flex-col gap-3">
             <span class="text-xs font-bold text-rose-400 tracking-wider uppercase">核心漏洞</span>
             <p class="text-xl md:text-2xl font-medium leading-relaxed text-slate-100" contenteditable="false">
-              乾燥空氣中氫氣 (<span class="font-math text-sky-300">H₂</span>) 體積分數僅約 <span class="text-slate-300 font-bold">0.00005%</span>，含量極低，且與氫氧化鈉不起化學作用。
+              乾燥空氣中氫氣 (<span class="font-math text-sky-300">H₂</span>) 體積百分率僅約 <span class="text-slate-300 font-bold">0.00005%</span>，含量極低，且與氫氧化鈉不起化學作用。
             </p>
           </div>
 
@@ -574,13 +570,13 @@
 
     // 一鍵匯出全新 HTML（免後端 Blob 下載）
     function exportUpdatedHTML() {
-      if (isEditing) toggleEditMode();
+      if (typeof isEditing !== 'undefined' && isEditing) toggleEditMode();
       const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "q12.html";
+      a.download = "r09_b12.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
