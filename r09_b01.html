@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 9 回基礎第 1 題互動教學看板（氫氧化鈣解離與電解質特性） | 產生時間：2026-12-12 14:38 (公開去題幹版) -->
+<!-- 功能：國中理化第 9 回基礎第 1 題互動教學看板（氫氧化鈣解離與電解質特性） | 產生時間：2026-12-12 15:19 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW" class="dark">
 <head>
@@ -868,8 +868,7 @@
       // 匯出前自動關閉編輯模式邊框
       if (isEditMode) toggleEditMode();
       
-      const fullHtml = '<!-- 功能：國中理化第 9 回基礎第 1 題互動教學看板（氫氧化鈣解離與電解質特性） | 產生時間：2026-12-12 14:36 -->
-<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
