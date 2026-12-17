@@ -1,0 +1,522 @@
+<!-- 功能：國中理化第 10 回精熟第 3 題互動教學看板（溫度對硫代硫酸鈉與鹽酸反應速率之影響） | 產生時間：2026-12-17 15:32 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第3題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 3 題：溫度與硫沉澱生成速率</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">實驗題・會考素養題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          3. 小英在30℃的反應條件下，將鹽酸加入硫代硫酸鈉溶液中，5分鐘後，秤得所生成的固體質量為10公克（稱為反應甲）。接下來，小英調整反應溫度，重複同樣的操作，5分鐘後秤得固體質量為8公克（稱為反應乙），則下列敘述何者正確？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">生成的固體顏色為黃色</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(硫沉澱)</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">乙在單位時間內消耗的硫代硫酸鈉較多</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">乙速率較慢</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">反應乙可能是在40℃的條件下進行反應</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">溫度應＜30℃</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">若要生成同樣質量的固體，甲所需的時間較長</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">速率快耗時短</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⏱️</span> 甲 vs 乙（5 分鐘產量對照沙盒）
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setSulfurDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(A) 黃色S</button>
+            <button onclick="setSulfurDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 消耗量</button>
+            <button onclick="setSulfurDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 溫度</button>
+            <button onclick="setSulfurDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 時間</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：甲乙產量雙燒杯 -->
+            <rect x="12" y="12" width="184" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="104" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">相同時間（5 分鐘）比產量</text>
+
+            <!-- 甲燒杯 -->
+            <rect x="26" y="46" width="68" height="94" rx="6" fill="#1E293B" stroke="#34D399" stroke-width="1.5"/>
+            <text x="60" y="64" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">反應甲</text>
+            <text x="60" y="80" font-size="10.5" fill="#E2E8F0" text-anchor="middle">30℃</text>
+            <rect x="34" y="96" width="52" height="36" rx="4" fill="#FACC15"/>
+            <text x="60" y="114" font-size="11" fill="#0F172A" font-weight="bold" text-anchor="middle">硫 10 g</text>
+            <text x="60" y="127" font-size="9.5" fill="#713F12" font-weight="bold" text-anchor="middle">速率較快</text>
+
+            <!-- 乙燒杯 -->
+            <rect x="114" y="46" width="68" height="94" rx="6" fill="#1E293B" stroke="#FBBF24" stroke-width="1.5"/>
+            <text x="148" y="64" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">反應乙</text>
+            <text x="148" y="80" font-size="10.5" fill="#E2E8F0" text-anchor="middle">＜ 30℃</text>
+            <rect x="122" y="104" width="52" height="28" rx="4" fill="#FACC15"/>
+            <text x="148" y="119" font-size="11" fill="#0F172A" font-weight="bold" text-anchor="middle">硫 8 g</text>
+            <text x="148" y="129" font-size="9.5" fill="#713F12" font-weight="bold" text-anchor="middle">速率較慢</text>
+
+            <text x="104" y="164" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">速率：甲 (2.0 g/min) ＞ 乙 (1.6 g/min)</text>
+
+            <!-- 右側：選項檢核卡 -->
+            <rect x="206" y="12" width="212" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="312" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(A) 生成的固體顏色為黃色</text>
+
+            <rect x="216" y="48" width="192" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="312" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">生成物固體為不溶於水的「硫 (S)」</text>
+
+            <rect x="216" y="88" width="192" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="312" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">硫元素固體呈黃色沉澱</text>
+
+            <text id="sbVerdict" x="312" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">判斷結果：⭕ 正確（本題正解）</text>
+            <text id="sbTip" x="312" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">Na₂S₂O₃＋2HCl → 2NaCl＋H₂O＋SO₂＋S↓</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (A) 硫代硫酸鈉與鹽酸反應會生成黃色硫（S）沉澱，使溶液變混濁並產生固體，故敘述正確。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const sulfurConfigs = {
+      A: {
+        title: "(A) 生成的固體顏色為黃色",
+        titleCol: "#34D399",
+        line1: "生成物固體為不溶於水的「硫 (S)」",
+        line2: "硫元素固體呈黃色沉澱",
+        verdict: "判斷結果：⭕ 正確（本題正解）",
+        verdictCol: "#34D399",
+        tip: "Na₂S₂O₃＋2HCl → 2NaCl＋H₂O＋SO₂＋S↓",
+        caption: "(A) 硫代硫酸鈉與鹽酸反應會生成黃色硫（S）沉澱，使溶液變混濁並產生固體，故敘述正確。"
+      },
+      B: {
+        title: "(B) 乙消耗的硫代硫酸鈉較多？",
+        titleCol: "#F87171",
+        line1: "5 分鐘產量：乙 (8 g) ＜ 甲 (10 g)",
+        line2: "反應速率慢 → 單位時間消耗量較少",
+        verdict: "判斷結果：❌ 錯誤（應為甲較多）",
+        verdictCol: "#F87171",
+        tip: "產物越多，代表消耗反應物也越多",
+        caption: "(B) 乙在 5 分鐘內僅生成 8 g 硫，少於甲的 10 g，可見乙的反應速率較慢，單位時間消耗的反應物較少。"
+      },
+      C: {
+        title: "(C) 反應乙可能是 40℃？",
+        titleCol: "#F87171",
+        line1: "甲 (30℃) 速率較快；乙速率較慢",
+        line2: "溫度越低速率越慢 → 乙必低於 30℃",
+        verdict: "判斷結果：❌ 錯誤（不可為 40℃）",
+        verdictCol: "#F87171",
+        tip: "若在 40℃ 進行，5 分鐘產物應 ＞ 10 g",
+        caption: "(C) 溫度越高反應速率越快；乙 5 分鐘生成的固體較甲少，代表反應速率較慢，溫度應低於 30℃。"
+      },
+      D: {
+        title: "(D) 生成同質量，甲耗時較長？",
+        titleCol: "#F87171",
+        line1: "反應速率：甲 ＞ 乙",
+        line2: "速率越快 → 達相同產量所需時間越短",
+        verdict: "判斷結果：❌ 錯誤（甲所需時間較短）",
+        verdictCol: "#F87171",
+        tip: "反應速率與反應時間成反比",
+        caption: "(D) 甲的反應速率較快，因此若要生成相同質量的黃色硫沉澱，甲所需的時間一定比乙短。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "5分鐘產量：甲 (10 g) ＞ 乙 (8 g) ➔ 甲速率較快、溫度較高！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「鹽酸加入硫代硫酸鈉」 ➔ 生成不溶於水的<strong>黃色硫（S）沉澱</strong></li>
+                <li>• 「5 分鐘後：甲 10 g、乙 8 g」 ➔ 相同時間內甲產量多，代表<strong>甲的反應速率較快</strong></li>
+                <li>• 「調整反應溫度」 ➔ 速率越慢溫度越低，推知<strong>乙的溫度低於 30℃</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>反應式：Na₂S₂O₃ ＋ 2HCl → 2NaCl ＋ H₂O ＋ SO₂↑ ＋ S↓（黃色）</strong><br>
+                1. <strong>溫度與速率：</strong>溫度越高，反應速率越快，相同時間內產生的硫越多。<br>
+                2. <strong>速率與時間：</strong>生成<strong>相同質量</strong>的固體時，速率越快所需的時間<strong>越短</strong>。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">實驗數據推導</th>
+                    <th class="p-3 border border-gray-600/60 text-center">正誤判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 固體顏色為黃色</td>
+                    <td class="p-3 border border-gray-600/60">生成物固體為黃色硫 (S) 沉澱</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">⭕ 正確（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 乙消耗反應物較多</td>
+                    <td class="p-3 border border-gray-600/60">乙速率較慢，單位時間消耗較少</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 乙可能為 40℃</td>
+                    <td class="p-3 border border-gray-600/60">乙速率比甲慢，溫度應低於 30℃</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 同質量甲耗時較長</td>
+                    <td class="p-3 border border-gray-600/60">甲速率較快，所需時間應較短</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・實驗產物",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 生成的固體顏色為黃色【本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                硫代硫酸鈉溶液與鹽酸反應會產生氯化鈉、水、二氧化硫氣體，以及不溶於水的<strong>黃色硫（S）固體沉澱</strong>。因此實驗中秤得的 10 公克與 8 公克固體皆為黃色的硫，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">實驗觀察複習</span>
+              <p class="text-lg">課本實驗中，常在錐形瓶底畫一個「＋」字記號，觀察黃色硫沉澱遮住「＋」字所需的時間，藉此比較反應速率。</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・速率與消耗量",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 乙在單位時間內消耗的硫代硫酸鈉較多【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                兩組皆反應 5 分鐘，乙只生成 8 公克固體，甲則生成 10 公克固體，代表乙的反應速率較慢（1.6 g/min ＜ 甲的 2.0 g/min），因此乙在單位時間內消耗的硫代硫酸鈉應該<strong>較少</strong>，不是較多。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                注意題目問的是「單位時間內消耗的量」，而非反應完全後的總量；單位時間產物越多，代表反應速率越快、消耗反應物也越多。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・溫度高低推斷",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 反應乙可能是在40℃的條件下進行反應【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                溫度越高，粒子動能越大、碰撞頻率與有效碰撞越多，反應速率越快。甲在 30℃ 時 5 分鐘可得 10 g，乙卻只有 8 g，說明乙的溫度必定<strong>低於 30℃</strong>，不可能是 40℃。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若乙真的改在 40℃ 進行，由於速率加快，5 分鐘後得到的硫沉澱質量應該會大於 10 公克才對。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・速率與時間反比",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 若要生成同樣質量的固體，甲所需的時間較長【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                甲的反應速率比乙快，代表甲每秒鐘生成硫的質量更多。因此若要生成相同質量的固體，速率較快的甲只需要<strong>較短的時間</strong>就能完成。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                很多同學容易把「反應速率大」跟「時間長」混在一起！記住公式觀念：在相同產量下，反應速率 ∝ 1 / 反應時間（越快越早完成）。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setSulfurDemo(mode) {
+      const cfg = sulfurConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLine1').textContent = cfg.line1;
+      document.getElementById('sbLine2').textContent = cfg.line2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'A'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setSulfurDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setSulfurDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m03.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setSulfurDemo('A');
+    };
+  </script>
+</body>
+</html>

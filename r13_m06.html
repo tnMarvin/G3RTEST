@@ -1,0 +1,525 @@
+<!-- 功能：國中理化第 13 回精熟第 6 題互動教學看板（虎克定律彈簧全長與物重關係圖判讀與計算） | 產生時間：2026-12-12 15:03 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第13回 精熟第6題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 13 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 6 題：彈簧全長與物重關係圖判讀</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 11・力與壓力</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">類</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          6. 小穎使用一彈簧測量物體的重量，得到彈簧全長與物體重量的關係如圖所示（物重 0 gw 時原長 10 cm；掛 20 gw、40 gw、60 gw 時全長分別為 14 cm、18 cm、22 cm）。若改掛一個玩具小熊時，彈簧<span class="text-sky-400 underline decoration-2 underline-offset-4">全長為 17 cm</span>，試問此玩具小熊的重量為何？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-lg md:text-xl font-semibold">25 gw</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">全長 15 cm</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-lg md:text-xl font-semibold">30 gw</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">全長 16 cm</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-lg md:text-xl font-bold">35 gw</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-lg md:text-xl font-semibold">40 gw</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">全長 18 cm</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>📈</span> 彈簧全長－物重關係圖查點沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setGraphMode('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">25gw</button>
+            <button onclick="setGraphMode('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">30gw</button>
+            <button onclick="setGraphMode('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">35gw(正解)</button>
+            <button onclick="setGraphMode('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">40gw</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 座標軸 -->
+            <line x1="48" y1="156" x2="196" y2="156" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="48" y1="22" x2="48" y2="156" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="44" y="18" font-size="9.5" fill="#CBD5E1" text-anchor="middle">全長(cm)</text>
+            <text x="196" y="176" font-size="9.5" fill="#CBD5E1" text-anchor="end">物重(gw)</text>
+
+            <!-- Y 軸刻度 (10 -> 130, 14 -> 104, 18 -> 78, 22 -> 52) -->
+            <text x="42" y="133" font-size="9.5" fill="#FBBF24" font-weight="bold" text-anchor="end">10</text>
+            <text x="42" y="107" font-size="9.5" fill="#94A3B8" text-anchor="end">14</text>
+            <text x="42" y="81" font-size="9.5" fill="#94A3B8" text-anchor="end">18</text>
+            <text x="42" y="55" font-size="9.5" fill="#94A3B8" text-anchor="end">22</text>
+
+            <!-- X 軸刻度 (0->48, 20->92, 40->136, 60->180) -->
+            <text x="48" y="168" font-size="9.5" fill="#94A3B8" text-anchor="middle">0</text>
+            <text x="92" y="168" font-size="9.5" fill="#94A3B8" text-anchor="middle">20</text>
+            <text x="136" y="168" font-size="9.5" fill="#94A3B8" text-anchor="middle">40</text>
+            <text x="180" y="168" font-size="9.5" fill="#94A3B8" text-anchor="middle">60</text>
+
+            <!-- 彈簧特性直線 (0,10)->(60,22) -->
+            <line x1="48" y1="130" x2="180" y2="52" stroke="#38BDF8" stroke-width="2.5"/>
+            <circle cx="48" cy="130" r="3" fill="#FBBF24"/>
+            <circle cx="92" cy="104" r="3" fill="#38BDF8"/>
+            <circle cx="136" cy="78" r="3" fill="#38BDF8"/>
+            <circle cx="180" cy="52" r="3" fill="#38BDF8"/>
+
+            <!-- 動態查詢點與虛線 -->
+            <line id="ptLineH" x1="48" y1="84.5" x2="125" y2="84.5" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line id="ptLineV" x1="125" y1="84.5" x2="125" y2="156" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle id="ptDot" cx="125" cy="84.5" r="5" fill="#34D399" stroke="#FFFFFF" stroke-width="1.5"/>
+
+            <!-- 右側算式區 -->
+            <rect x="210" y="14" width="206" height="162" rx="10" fill="#1E293B" stroke="#475569"/>
+            <text id="sbTitle" x="313" y="38" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">全長 17 cm → 小熊重 35 gw</text>
+            <rect x="220" y="48" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEq1" x="313" y="68" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">原長 L₀ ＝ 10 cm（必先扣！）</text>
+            <rect x="220" y="88" width="186" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEq2" x="313" y="109" font-size="11.5" fill="#38BDF8" font-weight="bold" text-anchor="middle">伸長 ΔL ＝ 17 − 10 ＝ 7 cm</text>
+            <text id="sbSub1" x="313" y="144" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">每 5 gw 伸長 1 cm → 7×5 = 35 gw</text>
+            <text id="sbSub2" x="313" y="164" font-size="10.5" fill="#94A3B8" text-anchor="middle">完全命中題目全長 17 cm（選 C）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (35 gw・正解 C) 扣掉原長 10 cm 得伸長量 7 cm；每 20 gw 伸長 4 cm（即每 5 gw 伸長 1 cm），故 7 × 5 ＝ 35 gw！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const graphConfigs = {
+      A: {
+        x: 103, y: 97.5,
+        title: "(A) 25 gw → 全長僅 15 cm", titleColor: "#FB7185",
+        eq2: "伸長 ΔL ＝ 25 ÷ 5 ＝ 5 cm",
+        s1: "全長 ＝ 10 ＋ 5 ＝ 15 cm（≠17）", s2: "比題目全長 17 cm 短 2 cm",
+        caption: "(25 gw) 掛 25 gw 只會伸長 5 cm，彈簧全長為 10 ＋ 5 ＝ 15 cm，不到 17 cm。"
+      },
+      B: {
+        x: 114, y: 91,
+        title: "(B) 30 gw → 全長僅 16 cm", titleColor: "#FBBF24",
+        eq2: "伸長 ΔL ＝ 30 ÷ 5 ＝ 6 cm",
+        s1: "全長 ＝ 10 ＋ 6 ＝ 16 cm（≠17）", s2: "差 1 cm 才達 17 cm",
+        caption: "(30 gw) 掛 30 gw 伸長 6 cm，全長為 10 ＋ 6 ＝ 16 cm，剛好在 14 與 18 的正中間。"
+      },
+      C: {
+        x: 125, y: 84.5,
+        title: "全長 17 cm → 小熊重 35 gw (C)", titleColor: "#34D399",
+        eq2: "伸長 ΔL ＝ 17 − 10 ＝ 7 cm",
+        s1: "每 5 gw 伸長 1 cm → 7×5 = 35 gw", s2: "完全命中題目全長 17 cm（選 C）",
+        caption: "(35 gw・正解 C) 扣掉原長 10 cm 得伸長量 7 cm；每 20 gw 伸長 4 cm（即每 5 gw 伸長 1 cm），故 7 × 5 ＝ 35 gw！"
+      },
+      D: {
+        x: 136, y: 78,
+        title: "(D) 40 gw → 全長達 18 cm", titleColor: "#FB7185",
+        eq2: "伸長 ΔL ＝ 40 ÷ 5 ＝ 8 cm",
+        s1: "全長 ＝ 10 ＋ 8 ＝ 18 cm（≠17）", s2: "由圖上可直接看出 40 gw 對到 18 cm",
+        caption: "(40 gw) 圖上已直接標出 40 gw 對應全長 18 cm，超過題目的 17 cm。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "全長圖必先扣「原長 10 cm」！伸長量與物重才成正比！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「物重 0 gw 時，縱軸截距為 10 cm」 ➔ 彈簧<strong>原長 L<sub>0</sub> ＝ 10 cm</strong>，算伸長量必先減 10</li>
+                <li>• 「每加掛 20 gw，全長增加 4 cm」 ➔ 每伸長 1 cm 需要 <strong>20 ÷ 4 ＝ 5 gw</strong></li>
+                <li>• 「全長為 17 cm」 ➔ 實際伸長量 ΔL ＝ 17 − 10 ＝ <strong>7 cm</strong> ➔ 物重 ＝ 7 × 5 ＝ <strong>35 gw</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">標準比例算式</h4>
+              <p class="text-lg md:text-xl leading-relaxed font-mono">
+                (14 − 10) : 20 ＝ (17 − 10) : x<br>
+                4 : 20 ＝ 7 : x<br>
+                <span class="text-amber-400 font-bold">x ＝ 7 × 5 ＝ 35 gw</span>
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項物重</th>
+                    <th class="p-3 border border-gray-600/60">伸長量（÷5）</th>
+                    <th class="p-3 border border-gray-600/60">彈簧全長（＋10）</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 25 gw</td>
+                    <td class="p-3 border border-gray-600/60">5 cm</td>
+                    <td class="p-3 border border-gray-600/60">15 cm</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 30 gw</td>
+                    <td class="p-3 border border-gray-600/60">6 cm</td>
+                    <td class="p-3 border border-gray-600/60">16 cm</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(C) 35 gw</td>
+                    <td class="p-3 border border-gray-600/60">7 cm</td>
+                    <td class="p-3 border border-gray-600/60">17 cm</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 40 gw</td>
+                    <td class="p-3 border border-gray-600/60">8 cm</td>
+                    <td class="p-3 border border-gray-600/60">18 cm</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・數值過小",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 25 gw【錯誤・全長僅 15 cm】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                每 5 gw 可使彈簧伸長 1 cm，故掛 25 gw 時伸長量為 5 cm，彈簧全長為 10 ＋ 5 ＝ 15 cm，小於題目的 17 cm。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                17 cm 介於 14 cm（20 gw）與 18 cm（40 gw）之間，且非常靠近 18 cm，因此重量必定非常靠近 40 gw，不可能只有 25 gw！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見誘答",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 30 gw【錯誤・30 gw 對應全長 16 cm】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                30 gw 剛好在 20 gw 與 40 gw 的正中央，對應全長也應在 14 cm 與 18 cm 的正中央（16 cm）。題目全長是 17 cm，還要再重 5 gw 才是正確答案。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到 17 介於 14 與 18 之間就憑感覺取正中間的 30 gw，忽略 17 其實更偏向 18（距離 18 只差 1 cm）。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 35 gw【正確無誤・正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                1. 由圖知原長（物重 0 gw）＝ <strong>10 cm</strong>。<br>
+                2. 掛 20 gw 時全長 14 cm ➔ 伸長量 ＝ 14 − 10 ＝ 4 cm。<br>
+                3. 掛小熊時全長 17 cm ➔ 伸長量 ＝ 17 − 10 ＝ 7 cm。<br>
+                4. 列比例式：4 : 20 ＝ 7 : x ➔ <strong>x ＝ 35 gw</strong>，故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">線性內插秒殺</span>
+              <p class="text-lg">40 gw 時全長 18 cm；每減少 1 cm 減 5 gw，所以 17 cm ＝ 40 − 5 ＝ <strong>35 gw</strong>！</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・直接讀圖核對",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 40 gw【錯誤・圖上 40 gw 對應全長 18 cm】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                直接看題圖虛線交點即可發現：物重 40 gw 時，彈簧全長為 18 cm，比題目所述 17 cm 多了 1 cm，故 (D) 錯誤。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                直接拿「全長」列比例（例如 14 : 20 ＝ 17 : x）會算錯，切記虎克定律永遠只對「伸長量（全長 − 原長）」成正比！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setGraphMode(opt) {
+      const cfg = graphConfigs[opt];
+      document.getElementById('ptLineH').setAttribute('y1', cfg.y);
+      document.getElementById('ptLineH').setAttribute('y2', cfg.y);
+      document.getElementById('ptLineH').setAttribute('x2', cfg.x);
+      document.getElementById('ptLineV').setAttribute('x1', cfg.x);
+      document.getElementById('ptLineV').setAttribute('x2', cfg.x);
+      document.getElementById('ptLineV').setAttribute('y1', cfg.y);
+      document.getElementById('ptDot').setAttribute('cx', cfg.x);
+      document.getElementById('ptDot').setAttribute('cy', cfg.y);
+
+      const tEl = document.getElementById('sbTitle');
+      tEl.textContent = cfg.title;
+      tEl.setAttribute('fill', cfg.titleColor);
+      document.getElementById('sbEq2').textContent = cfg.eq2;
+      document.getElementById('sbSub1').textContent = cfg.s1;
+      document.getElementById('sbSub2').textContent = cfg.s2;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setGraphMode(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setGraphMode('C');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r13_m06.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setGraphMode('C');
+    };
+  </script>
+</body>
+</html>

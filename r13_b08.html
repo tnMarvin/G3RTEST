@@ -1,0 +1,512 @@
+<!-- 功能：國中理化第 13 回基礎第 8 題互動教學看板（肥皂製造之鹽析分離原理與飽和食鹽水） | 產生時間：2026-12-11 22:28 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第13回 基礎第8題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 13 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 8 題：製造肥皂與「鹽析」分離原理</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 10・有機化合物</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          8. 製造肥皂時，當加熱完成，反應溶液冷卻後，須將此反應溶液倒入甲物質中，才能使肥皂浮在液面，與其餘的物質分離。試問甲物質應為下列何者？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">蒸餾水</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">肥皂會溶解</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">酒精</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">是反應前溶劑</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">飽和食鹽水</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">飽和糖水</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">無鹽析效果</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧼</span> 肥皂「鹽析分離」燒杯模擬沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setSoapDemo('water')" id="sbWater" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">倒入蒸餾水</button>
+            <button onclick="setSoapDemo('salt')" id="sbSalt" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">倒入飽和食鹽水（鹽析）</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側燒杯 -->
+            <rect x="14" y="10" width="156" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <!-- 燒杯輪廓 -->
+            <path d="M 44 40 L 44 148 Q 44 156 52 156 L 132 156 Q 140 156 140 148 L 140 40" fill="#0F172A" stroke="#94A3B8" stroke-width="2.5"/>
+            <!-- 下層溶液 -->
+            <rect id="beakerLower" x="46" y="88" width="92" height="66" rx="4" fill="#38BDF8" opacity="0.35"/>
+            <text id="beakerLowerTxt" x="92" y="126" font-size="10" fill="#E0F2FE" font-weight="bold" text-anchor="middle">甘油＋飽和食鹽水</text>
+            <!-- 上層浮出的固態肥皂 -->
+            <rect id="soapLayer" x="46" y="62" width="92" height="26" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+            <text id="soapLayerTxt" x="92" y="79" font-size="10.5" fill="#78350F" font-weight="bold" text-anchor="middle">浮出固態肥皂！</text>
+
+            <text id="beakerCaption" x="92" y="172" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">成功分層（鹽析）</text>
+
+            <!-- 右側說明卡 -->
+            <rect x="182" y="10" width="234" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="299" y="34" font-size="14" fill="#34D399" font-weight="bold" text-anchor="middle">鹽析：倒入飽和食鹽水</text>
+
+            <rect x="194" y="46" width="210" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="299" y="66" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">溶解度：肥皂「難溶於」飽和食鹽水</text>
+
+            <rect x="194" y="86" width="210" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="299" y="106" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">密度：肥皂密度 ＜ 飽和食鹽水</text>
+
+            <text id="sbLine3" x="299" y="142" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">結果：肥皂析出並「浮在液面」方便刮取</text>
+            <text id="sbLine4" x="299" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">副產物甘油則溶於下層液體中</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (飽和食鹽水) 肥皂難溶於飽和食鹽水且密度較小，會析出浮在液面與甘油分離，此過程稱為「鹽析」。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const soapConfigs = {
+      water: {
+        soapOpacity: "0",
+        lowerY: 62,
+        lowerH: 92,
+        lowerFill: "#94A3B8",
+        lowerTxt: "肥皂與甘油全溶在一起",
+        beakerCap: "無法分離！",
+        beakerCapColor: "#FB7185",
+        title: "倒入蒸餾水：肥皂溶解難分離",
+        titleColor: "#FB7185",
+        l1: "溶解度：肥皂與甘油皆「可溶於水」",
+        l2: "現象：兩者混在水中變成肥皂水",
+        l3: "結果：無法讓固態肥皂析出浮於液面",
+        l4: "必須改用「飽和食鹽水」進行鹽析",
+        caption: "(蒸餾水) 肥皂可溶於純水，倒入蒸餾水只會稀釋成肥皂水，無法與甘油分離。"
+      },
+      salt: {
+        soapOpacity: "1",
+        lowerY: 88,
+        lowerH: 66,
+        lowerFill: "#38BDF8",
+        lowerTxt: "甘油＋飽和食鹽水",
+        beakerCap: "成功分層（鹽析）",
+        beakerCapColor: "#34D399",
+        title: "鹽析：倒入飽和食鹽水",
+        titleColor: "#34D399",
+        l1: "溶解度：肥皂「難溶於」飽和食鹽水",
+        l2: "密度：肥皂密度 ＜ 飽和食鹽水",
+        l3: "結果：肥皂析出並「浮在液面」方便刮取",
+        l4: "副產物甘油則溶於下層液體中",
+        caption: "(飽和食鹽水) 肥皂難溶於飽和食鹽水且密度較小，會析出浮在液面與甘油分離，此過程稱為「鹽析」。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "「皂化完成 → 倒入飽和食鹽水 → 肥皂浮起分離」＝ 鹽析！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「製造肥皂（皂化反應）」 ➔ 油脂 ＋ 強鹼（NaOH）→ <strong>肥皂 ＋ 甘油</strong></li>
+                <li>• 「倒入甲物質，使肥皂<strong>浮在液面</strong>分離」 ➔ 此步驟即為<strong>鹽析</strong>，需使用<strong>飽和食鹽水</strong></li>
+                <li>• 「分離原理」 ➔ 肥皂<strong>難溶於</strong>飽和食鹽水且密度小於食鹽水，故析出浮於上層；甘油則溶於下層</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>酒精 vs. 飽和食鹽水（常考分工）：</strong><br>
+                　• <strong>酒精</strong>：反應「前」加入，幫助油脂與氫氧化鈉互溶，加速皂化。<br>
+                　• <strong>飽和食鹽水</strong>：反應「後」加入，利用<strong>鹽析</strong>讓肥皂析出浮起。<br>
+                2. <strong>物理變化：</strong>鹽析只是利用溶解度差異分離物質，屬於<strong>物理變化</strong>。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項物質</th>
+                    <th class="p-3 border border-gray-600/60">在製皂實驗中的效果</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 蒸餾水</td>
+                    <td class="p-3 border border-gray-600/60">肥皂可溶於水，無法析出分離</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 酒精</td>
+                    <td class="p-3 border border-gray-600/60">為加熱前幫助油脂與鹼互溶的溶劑</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 錯誤</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(C) 飽和食鹽水</td>
+                    <td class="p-3 border border-gray-600/60">使肥皂難溶而析出並浮在液面（鹽析）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 飽和糖水</td>
+                    <td class="p-3 border border-gray-600/60">糖水無法產生鹽析分離效果</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 蒸餾水會溶解肥皂【錯誤・無法析出】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                肥皂與副產物甘油都<strong>可溶於純水</strong>，若倒入蒸餾水中，兩者只會全部溶解混在一起，根本無法使固態肥皂浮在液面分離出來。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                以為「油脂不溶於水」所以肥皂也不溶於水！其實皂化後生成的「肥皂（脂肪酸鈉）」已經變成可以溶於水的清潔劑了，所以才需要用飽和食鹽水把它逼出來。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 酒精是反應前的助溶劑【錯誤・階段混淆】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在製造肥皂實驗中，<strong>酒精</strong>是在「加熱反應<strong>前</strong>」加入的，功用是讓原本互不相溶的油脂與氫氧化鈉水溶液均勻混合、加速皂化反應；並非加熱完成後用來分離肥皂的液體。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                印象中製皂實驗有加「酒精」跟「飽和食鹽水」，卻把兩者加入的時機與功能記反了！口訣：「<strong>前加酒精助混合，後加鹽水做鹽析</strong>」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 飽和食鹽水進行鹽析分離【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                皂化反應完成後，混合液中含有肥皂與甘油。將溶液倒入<strong>飽和食鹽水</strong>中，由於肥皂<strong>難溶於飽和食鹽水</strong>且密度較小，會析出固體並浮在液面上；而甘油仍溶於下層食鹽水中，藉此順利分離，這個方法稱為<strong>鹽析</strong>，故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">皂化實驗流程速記</span>
+              <p class="text-lg">油脂＋NaOH(aq)＋酒精 ──(加熱皂化)──▶ 肥皂＋甘油 ──(倒入飽和食鹽水・鹽析)──▶ 肥皂浮於上層</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 飽和糖水無鹽析作用【錯誤・須為電解質鹽類溶液】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「鹽析」顧名思義是利用高濃度的<strong>飽和食鹽水</strong>（氯化鈉水溶液）降低肥皂的溶解度使其析出；蔗糖是非電解質，飽和糖水無法讓肥皂析出分離。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                以為只要「飽和溶液」密度大就能讓肥皂浮起來，忽略了還必須讓肥皂「難溶」才不會溶解在液體中。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setSoapDemo(mode) {
+      const cfg = soapConfigs[mode];
+      document.getElementById('soapLayer').setAttribute('opacity', cfg.soapOpacity);
+      document.getElementById('soapLayerTxt').setAttribute('opacity', cfg.soapOpacity);
+
+      const lower = document.getElementById('beakerLower');
+      lower.setAttribute('y', cfg.lowerY);
+      lower.setAttribute('height', cfg.lowerH);
+      lower.setAttribute('fill', cfg.lowerFill);
+      document.getElementById('beakerLowerTxt').textContent = cfg.lowerTxt;
+
+      const cap = document.getElementById('beakerCaption');
+      cap.textContent = cfg.beakerCap;
+      cap.setAttribute('fill', cfg.beakerCapColor);
+
+      const tEl = document.getElementById('sbTitle');
+      tEl.textContent = cfg.title;
+      tEl.setAttribute('fill', cfg.titleColor);
+
+      document.getElementById('sbLine1').textContent = cfg.l1;
+      document.getElementById('sbLine2').textContent = cfg.l2;
+      document.getElementById('sbLine3').textContent = cfg.l3;
+      document.getElementById('sbLine4').textContent = cfg.l4;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      document.getElementById('sbWater').className = mode === 'water'
+        ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      document.getElementById('sbSalt').className = mode === 'salt'
+        ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (opt === 'A') setSoapDemo('water');
+      else setSoapDemo('salt');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setSoapDemo('salt');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r13_b08.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setSoapDemo('salt');
+    };
+  </script>
+</body>
+</html>

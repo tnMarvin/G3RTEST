@@ -1,0 +1,515 @@
+<!-- 功能：國中理化第 10 回基礎第 10 題互動教學看板（比較不同類型化學變化的反應速率快慢） | 產生時間：2026-12-16 15:08 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第10題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 10 題：不同化學變化的反應速率比較</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          10. 下列化學變化發生時，何者的反應速率最快？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">牛奶放置於室溫下變酸</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">數小時～數天</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">鐵與水、氧氣形成氧化鐵</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">數天～數週</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">氫氧化鈉水溶液滴入鹽酸中</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(瞬間完成)</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">銅與水、氧氣、二氧化碳形成銅綠</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">數月～數年</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚡</span> 反應所需時間尺度比較沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setTimeDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">牛奶變酸</button>
+            <button onclick="setTimeDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">鐵生鏽</button>
+            <button onclick="setTimeDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">酸鹼中和</button>
+            <button onclick="setTimeDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">生銅綠</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：時間軸與速率條 -->
+            <rect x="14" y="12" width="176" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="102" y="32" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">反應速率排行比較</text>
+
+            <text x="24" y="60" font-size="10.5" fill="#34D399" font-weight="bold">(C) 酸鹼中和</text>
+            <rect x="24" y="66" width="150" height="10" rx="4" fill="#34D399"/>
+
+            <text x="24" y="92" font-size="10.5" fill="#FBBF24">(A) 牛奶變酸</text>
+            <rect x="24" y="98" width="46" height="10" rx="4" fill="#FBBF24"/>
+
+            <text x="24" y="124" font-size="10.5" fill="#F97316">(B) 鐵生鏽</text>
+            <rect x="24" y="130" width="24" height="10" rx="4" fill="#F97316"/>
+
+            <text x="24" y="156" font-size="10.5" fill="#FB7185">(D) 形成銅綠</text>
+            <rect x="24" y="162" width="10" height="10" rx="4" fill="#FB7185"/>
+
+            <!-- 右側：選中項目詳情卡 -->
+            <rect x="202" y="12" width="214" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="309" y="36" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">(C) 酸鹼中和（離子反應）</text>
+
+            <rect x="212" y="48" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbTime" x="309" y="68" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">反應耗時：不到 1 秒（瞬間）</text>
+
+            <rect x="212" y="88" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbMech" x="309" y="108" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">水溶液中的 H⁺ 與 OH⁻ 立即結合</text>
+
+            <text id="sbRank" x="309" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">反應速率：🏆 最快（正解！）</text>
+            <text id="sbTip" x="309" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">水溶液離子反應通常極快完成</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (酸鹼中和) 氫氧化鈉與鹽酸在水溶液中已經解離為 OH⁻ 與 H⁺，一混合瞬間結合為水分子，速率最快！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const timeConfigs = {
+      A: {
+        title: "(A) 牛奶放置室溫變酸",
+        titleCol: "#FBBF24",
+        time: "反應耗時：數小時 ～ 數天",
+        mech: "乳酸菌緩慢將乳糖發酵產酸",
+        rank: "反應速率：較慢（不選）",
+        rankCol: "#FBBF24",
+        tip: "發酵與腐敗屬於緩慢的生物化學反應",
+        caption: "(牛奶變酸) 牛奶在室溫下由細菌發酵變酸需要幾小時到一天以上，速率遠慢於酸鹼中和。"
+      },
+      B: {
+        title: "(B) 鐵形成氧化鐵（生鏽）",
+        titleCol: "#F97316",
+        time: "反應耗時：數天 ～ 數週",
+        mech: "固態鐵與氧氣、水氣慢速氧化",
+        rank: "反應速率：很慢（不選）",
+        rankCol: "#F97316",
+        tip: "鐵在常溫下生鏽屬於緩慢氧化",
+        caption: "(鐵生鏽) 常溫下鐵生鏽需要數天甚至更久才能看出明顯鏽斑，反應速率很慢。"
+      },
+      C: {
+        title: "(C) 酸鹼中和（離子反應）",
+        titleCol: "#34D399",
+        time: "反應耗時：不到 1 秒（瞬間）",
+        mech: "水溶液中的 H⁺ 與 OH⁻ 立即結合",
+        rank: "反應速率：🏆 最快（正解！）",
+        rankCol: "#34D399",
+        tip: "水溶液離子反應通常極快完成",
+        caption: "(酸鹼中和) 氫氧化鈉與鹽酸在水溶液中已經解離為 OH⁻ 與 H⁺，一混合瞬間結合為水分子，速率最快！"
+      },
+      D: {
+        title: "(D) 銅形成銅綠（Cu 鏽蝕）",
+        titleCol: "#FB7185",
+        time: "反應耗時：數月 ～ 數年",
+        mech: "銅活性極小，極緩慢氧化生鏽",
+        rank: "反應速率：最慢（不選）",
+        rankCol: "#FB7185",
+        tip: "銅的活性遠小於鐵，形成銅綠耗時極久",
+        caption: "(形成銅綠) 銅活性比鐵更小，在潮濕空氣中形成銅綠往往需要數個月甚至好幾年。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "水溶液中的「酸鹼中和」瞬間完成，遠快於發酵與金屬生鏽",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「何者反應速率最快」 ➔ 比較四個反應完成所需的<strong>時間長短</strong>（時間越短越快）</li>
+                <li>• 「NaOH 水溶液滴入鹽酸」 ➔ 強酸＋強鹼的<strong>酸鹼中和</strong>，離子在水溶液中瞬間結合</li>
+                <li>• 「變酸、生鏽、銅綠」 ➔ 都是生活中需要花數小時到數年才能完成的慢反應</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                不同反應物性質本身的速率差異極大：<br>
+                <strong>極快反應：</strong>爆炸、燃燒、水溶液中的<strong>酸鹼中和</strong>（H⁺ ＋ OH⁻ → H₂O）與沉澱反應，幾乎瞬間完成。<br>
+                <strong>慢速反應：</strong>食物腐敗變酸（小時～天）＞ 鐵生鏽（天～週）＞ 銅形成銅綠（月～年）。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">化學變化</th>
+                    <th class="p-3 border border-gray-600/60">約略時間尺度</th>
+                    <th class="p-3 border border-gray-600/60 text-center">速率比較</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 牛奶變酸</td>
+                    <td class="p-3 border border-gray-600/60">數小時 ～ 數天</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">第 2 快</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 鐵形成氧化鐵</td>
+                    <td class="p-3 border border-gray-600/60">數天 ～ 數週</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">較慢</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(C) 氫氧化鈉滴入鹽酸</td>
+                    <td class="p-3 border border-gray-600/60">瞬間（不到 1 秒）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">🏆 最快（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 銅形成銅綠</td>
+                    <td class="p-3 border border-gray-600/60">數月 ～ 數年</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">最慢</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・緩慢反應",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(A) 牛奶放置於室溫下變酸【錯誤・需數小時以上】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                牛奶放置於室溫下，是微生物慢慢發酵產生乳酸使牛奶變酸，通常需要數小時甚至一兩天以上才會明顯變質，比酸鹼中和慢得多。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                覺得夏天牛奶很快就會酸掉，但「一上午壞掉」跟酸鹼中和「滴下去那一瞬間完成」相比，速率還是差了幾萬倍！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・緩慢氧化",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 鐵與水、氧氣形成氧化鐵【錯誤・生鏽需數天】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鐵與水、氧氣反應形成氧化鐵（鐵鏽）屬於常溫下的緩慢氧化反應，通常要經過數天到數週才會看到明顯鐵鏽。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鐵雖然比銅容易生鏽，但和溶液中的離子反應相比依然非常慢。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 氫氧化鈉水溶液滴入鹽酸中【本題正解・瞬間中和反應】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                氫氧化鈉（NaOH）與鹽酸（HCl）皆已配製成水溶液，各自解離成自由移動的 <strong>OH⁻</strong> 與 <strong>H⁺</strong>，接觸面積極大且離子間相互吸引碰撞，滴入後在<strong>瞬間</strong>就能完成酸鹼中和（H⁺ ＋ OH⁻ → H₂O）並放出熱量，因此反應速率最快，故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">速率生活排序必背</span>
+              <p class="text-lg">煙火爆炸 ≈ 酸鹼中和（瞬間） ＞ 食物腐敗（天） ＞ 鐵生鏽（週） ＞ 銅綠／鐘乳石形成（年～萬年）</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・極緩慢反應",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 銅與水、氧氣、二氧化碳形成銅綠【錯誤・極為緩慢】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                銅的活性很小，在空氣中與水、氧氣及二氧化碳反應生成銅綠（例如古銅像表面變綠），常需數個月甚至數年的時間，是四個選項中最慢的。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到反應物一口氣列出四種（銅、水、氧氣、二氧化碳），誤以為東西多就反應比較快；其實銅本身活性小、又是固態表面接觸，反應極慢。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setTimeDemo(mode) {
+      const cfg = timeConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbTime').textContent = cfg.time;
+      document.getElementById('sbMech').textContent = cfg.mech;
+      const r = document.getElementById('sbRank');
+      r.textContent = cfg.rank;
+      r.setAttribute('fill', cfg.rankCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'C'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setTimeDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setTimeDemo('C');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b10.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setTimeDemo('C');
+    };
+  </script>
+</body>
+</html>

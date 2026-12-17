@@ -1,0 +1,501 @@
+<!-- 功能：國中理化第 8 回精熟第 8 題互動教學看板（鎂帶、鈉粒、硫粉、碳粉於純氧中燃燒焰色比較） | 產生時間：2026-12-14 21:28 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第8回 精熟第8題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 8 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 8 題：四大元素純氧燃燒焰色</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊（完整還原 8~10 題組共用情境） -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 7・物質燃燒焰色（題組 8～10）</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          8. 上述四種物質燃燒時，何者會產生藍紫色火焰？<br><span class="text-sm md:text-base font-normal text-sky-400">【共用情境：小華分別將點燃的鎂帶、鈉粒、硫粉及碳粉放入裝有純氧的廣口瓶中燃燒。】</span>
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">鈉粒</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">黃色火焰</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">碳粉</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">紅色火焰／紅光</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">鎂帶</span>
+          </div>
+          <span class="text-xs font-semibold text-slate-300 px-2 py-0.5 bg-slate-500/20 rounded shrink-0">強烈白色強光</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">硫粉</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解（藍紫色火焰）</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔥</span> 廣口瓶純氧燃燒焰色模擬沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setFlame('Na')" id="sbNa" class="text-xs px-2 py-1 rounded bg-gray-700 text-white font-bold">鈉粒</button>
+            <button onclick="setFlame('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white font-bold">碳粉</button>
+            <button onclick="setFlame('Mg')" id="sbMg" class="text-xs px-2 py-1 rounded bg-gray-700 text-white font-bold">鎂帶</button>
+            <button onclick="setFlame('S')" id="sbS" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">硫粉 ✔</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="10" y="10" width="410" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="svgTitle" x="215" y="34" font-size="14" fill="#A78BFA" font-weight="bold" text-anchor="middle">硫粉（S）在純氧中燃燒 ➔ 耀眼藍紫色火焰！</text>
+
+            <!-- 廣口瓶 -->
+            <rect x="64" y="52" width="110" height="106" rx="12" fill="#0F172A" stroke="#64748B" stroke-width="2"/>
+            <rect x="86" y="42" width="66" height="14" rx="3" fill="#334155"/>
+            <line x1="119" y1="42" x2="119" y2="112" stroke="#94A3B8" stroke-width="3"/>
+            <ellipse id="svgFlameOuter" cx="119" cy="108" rx="22" ry="30" fill="#8B5CF6" opacity="0.85"/>
+            <ellipse id="svgFlameInner" cx="119" cy="114" rx="11" ry="16" fill="#C4B5FD"/>
+            <ellipse cx="119" cy="128" rx="18" ry="5" fill="#475569"/>
+
+            <!-- 右側觀察紀錄卡 -->
+            <rect x="196" y="52" width="206" height="106" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+            <text id="svgInfo1" x="212" y="78" font-size="13.5" fill="#C4B5FD" font-weight="bold">焰色：藍紫色火焰</text>
+            <text id="svgInfo2" x="212" y="102" font-size="12.5" fill="#E2E8F0">產物：SO₂（刺激性臭味氣體）</text>
+            <text id="svgInfo3" x="212" y="126" font-size="12.5" fill="#E2E8F0">溶於水：亞硫酸（酸性）</text>
+            <text id="svgInfo4" x="212" y="148" font-size="12" fill="#34D399" font-weight="bold">判定：✅ 符合題幹藍紫色火焰！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          【硫粉燃燒】在純氧中燃燒會發出非常明顯的藍紫色火焰，並產生具刺激性臭味的二氧化硫（SO₂）！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const flameConfigs = {
+      Na: {
+        title: "鈉粒（Na）在純氧中燃燒 ➔ 金黃色／黃色火焰",
+        titleColor: "#FBBF24",
+        outer: "#F59E0B", inner: "#FEF08A",
+        i1: "焰色：黃色火焰", i1c: "#FBBF24",
+        i2: "產物：Na₂O（白色固體）",
+        i3: "溶於水：氫氧化鈉（鹼性）",
+        i4: "判定：❌ 黃色火焰，非藍紫色", i4c: "#FB7185",
+        caption: "【鈉粒燃燒】發出黃色火焰，生成白色氧化鈉（Na₂O），溶於水呈鹼性！"
+      },
+      C: {
+        title: "碳粉（C）在純氧中燃燒 ➔ 橘紅色／紅色火焰",
+        titleColor: "#FB7185",
+        outer: "#EF4444", inner: "#FCA5A5",
+        i1: "焰色：紅色火焰（紅光）", i1c: "#FB7185",
+        i2: "產物：CO₂（無色無味氣體）",
+        i3: "溶於水：碳酸（弱酸性）",
+        i4: "判定：❌ 紅色火焰，非藍紫色", i4c: "#FB7185",
+        caption: "【碳粉燃燒】發出紅色火焰（紅光），生成無色無味的二氧化碳（CO₂）！"
+      },
+      Mg: {
+        title: "鎂帶（Mg）在純氧中燃燒 ➔ 耀眼白色強光",
+        titleColor: "#F8FAFC",
+        outer: "#E2E8F0", inner: "#FFFFFF",
+        i1: "焰色：強烈白色強光", i1c: "#F8FAFC",
+        i2: "產物：MgO（白色固體）",
+        i3: "溶於水：氫氧化鎂（微鹼性）",
+        i4: "判定：❌ 白色強光，非藍紫色", i4c: "#FB7185",
+        caption: "【鎂帶燃燒】發出刺眼的白色強光，生成白色氧化鎂（MgO）粉末！"
+      },
+      S: {
+        title: "硫粉（S）在純氧中燃燒 ➔ 耀眼藍紫色火焰！",
+        titleColor: "#A78BFA",
+        outer: "#8B5CF6", inner: "#C4B5FD",
+        i1: "焰色：藍紫色火焰", i1c: "#C4B5FD",
+        i2: "產物：SO₂（刺激性臭味氣體）",
+        i3: "溶於水：亞硫酸（酸性）",
+        i4: "判定：✅ 符合題幹藍紫色火焰！", i4c: "#34D399",
+        caption: "【硫粉燃燒】在純氧中燃燒會發出非常明顯的藍紫色火焰，並產生具刺激性臭味的二氧化硫（SO₂）！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "口訣秒殺：鎂白光、鈉黃焰、碳紅光、硫藍紫 ➔ 直接選 (D) 硫粉！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「純氧中燃燒產生藍紫色火焰」 ➔ 國中理化必考四大焰色中，<strong>硫粉（S）</strong>專屬藍紫色火焰！</li>
+                <li>• 「其餘三種焰色對照」 ➔ 鈉粒＝<strong>黃色</strong>、碳粉＝<strong>紅色</strong>、鎂帶＝<strong>白色強光</strong></li>
+                <li>• 「氧化物酸鹼性連動記憶」 ➔ 金屬氧化物（Na₂O、MgO）溶水呈<strong>鹼性</strong>；非金屬氧化物（CO₂、SO₂）溶水呈<strong>酸性</strong></li>
+              </ul>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">物質</th>
+                    <th class="p-3 border border-gray-600/60 text-center">燃燒焰色</th>
+                    <th class="p-3 border border-gray-600/60 text-center">氧化物與酸鹼性</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 鈉粒 (Na)</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">黃色火焰</td>
+                    <td class="p-3 border border-gray-600/60 text-center">Na₂O（溶水呈鹼性）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 碳粉 (C)</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">紅色火焰／紅光</td>
+                    <td class="p-3 border border-gray-600/60 text-center">CO₂（溶水呈酸性）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 鎂帶 (Mg)</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-slate-200">強烈白色強光</td>
+                    <td class="p-3 border border-gray-600/60 text-center">MgO（溶水呈鹼性）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 硫粉 (S)</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">藍紫色火焰</td>
+                    <td class="p-3 border border-gray-600/60 text-center">SO₂（刺激臭味、溶水酸性）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 鈉粒【錯誤・產生黃色火焰】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鈉粒（Na）在氧氣中燃燒時會產生明亮的<strong>黃色火焰</strong>（就像隧道裡常見的鈉氣燈發出黃光），並生成白色氧化鈉固體，不是藍紫色火焰。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把「鈉的黃色火焰」跟「鉀的淡紫色火焰」或「硫的藍紫色火焰」搞混！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 碳粉【錯誤・產生紅色火焰（紅光）】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                碳粉（如木炭）燃燒時發出的是<strong>紅色火焰（紅光）</strong>並伴隨火星，生成無色無味的二氧化碳氣體，並非藍紫色火焰。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤把瓦斯爐燃燒天然氣的藍色火焰直接套用在純碳粉上；烤肉木炭發紅光才是碳粉燃燒的現象。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 鎂帶【錯誤・發出強烈白色強光】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鎂帶燃燒時會發出極為刺眼的<strong>白色強光</strong>（早期閃光燈與仙女棒的主要成分），生成白色氧化鎂固體，不是藍紫色火焰。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                忘記實驗課點燃鎂帶時刺眼白光的印象，和其他元素的焰色混淆。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 硫粉【正確無誤・藍紫色火焰】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                黃色的硫粉在空氣中燃燒呈淡藍色火焰，放入純氧廣口瓶中會劇烈燃燒並發出耀眼的<strong>藍紫色火焰</strong>，產生具刺激性臭味的二氧化硫（SO₂），故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">實驗安全加分知識</span>
+              <p class="text-lg">硫粉燃燒產生的 SO₂ 有毒且具刺激性，實驗時廣口瓶底常會預先裝少量水，用來吸收 SO₂ 並測試其水溶液呈<strong>酸性</strong>！</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setFlame(el) {
+      const cfg = flameConfigs[el];
+      const t = document.getElementById('svgTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleColor);
+      document.getElementById('svgFlameOuter').setAttribute('fill', cfg.outer);
+      document.getElementById('svgFlameInner').setAttribute('fill', cfg.inner);
+      const i1 = document.getElementById('svgInfo1');
+      i1.textContent = cfg.i1;
+      i1.setAttribute('fill', cfg.i1c);
+      document.getElementById('svgInfo2').textContent = cfg.i2;
+      document.getElementById('svgInfo3').textContent = cfg.i3;
+      const i4 = document.getElementById('svgInfo4');
+      i4.textContent = cfg.i4;
+      i4.setAttribute('fill', cfg.i4c);
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['Na', 'C', 'Mg', 'S'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === el
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      const map = { A: 'Na', B: 'C', C: 'Mg', D: 'S' };
+      setFlame(map[opt]);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setFlame('S');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r08_m08.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setFlame('S');
+    };
+  </script>
+</body>
+</html>

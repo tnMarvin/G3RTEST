@@ -1,0 +1,498 @@
+<!-- 功能：國中理化第 10 回基礎第 8 題互動教學看板（辨別氯化亞鈷遇水變色為可逆反應） | 產生時間：2026-12-16 15:08 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第8題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 8 題：氯化亞鈷試紙的可逆反應</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          8. 下列何者屬於「可逆反應」？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">鐵生鏽</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">不可逆</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">碳酸鈣與鹽酸反應產生二氧化碳</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">氣體逸散</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">燃燒紙錢</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">不可逆</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">氯化亞鈷遇水變成粉紅色</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(可逆)</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧪</span> 氯化亞鈷試紙 藍 ⇌ 粉紅 雙向沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setCoClDemo('dry')" id="sbDry" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">乾燥無水 (藍)</button>
+            <button onclick="setCoClDemo('wet')" id="sbWet" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">遇水反應 (粉紅)</button>
+            <button onclick="setCoClDemo('heat')" id="sbHeat" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">加熱烘乾 (回藍)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側試紙卡片 -->
+            <rect x="14" y="12" width="160" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="94" y="32" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">氯化亞鈷試紙顏色</text>
+            <rect id="paperStrip" x="48" y="48" width="92" height="72" rx="8" fill="#3B82F6" stroke="#93C5FD" stroke-width="2"/>
+            <text id="paperText" x="94" y="89" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">藍色 (無水)</text>
+            <text id="paperSub" x="94" y="146" font-size="10.5" fill="#94A3B8" text-anchor="middle">CoCl₂（尚未接觸水分）</text>
+            <text id="paperTag" x="94" y="166" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">雙向可逆・重複使用</text>
+
+            <!-- 右側反應路徑卡 -->
+            <rect x="186" y="12" width="230" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbRightTitle" x="301" y="36" font-size="13.5" fill="#38BDF8" font-weight="bold" text-anchor="middle">乾燥藍色氯化亞鈷試紙</text>
+
+            <rect x="198" y="48" width="206" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbStepEq" x="301" y="68" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">CoCl₂（藍）＋ 6H₂O ⇌ CoCl₂·6H₂O（粉紅）</text>
+
+            <rect x="198" y="88" width="206" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbActionDesc" x="301" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">平時須密封於乾燥瓶中避免受潮</text>
+
+            <text id="sbCheck" x="301" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">遇水變粉紅、加熱又變藍 ➔ 可逆反應</text>
+            <text x="301" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">另一組常見檢驗水試劑：硫酸銅（白 ⇌ 藍）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (氯化亞鈷可逆變色) 藍色氯化亞鈷遇水變為粉紅色，加熱趕走水分後又可變回藍色，屬於標準可逆反應！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const coclConfigs = {
+      dry: {
+        fill: "#3B82F6", stroke: "#93C5FD",
+        paperText: "藍色 (無水)",
+        paperSub: "CoCl₂（尚未接觸水分）",
+        rightTitle: "乾燥藍色氯化亞鈷試紙",
+        titleCol: "#38BDF8",
+        actionDesc: "平時須密封於乾燥瓶中避免受潮",
+        check: "遇水變粉紅、加熱又變藍 ➔ 可逆反應",
+        caption: "(乾燥藍色) 無水氯化亞鈷呈現藍色，用來檢驗是否有水存在。",
+        btnId: "sbDry"
+      },
+      wet: {
+        fill: "#EC4899", stroke: "#F9A8D4",
+        paperText: "粉紅色 (含水)",
+        paperSub: "CoCl₂·6H₂O（遇水變色）",
+        rightTitle: "滴水後 ➔ 正反應進行（變粉紅）",
+        titleCol: "#F472B6",
+        actionDesc: "吸收水分子結合為粉紅色含水氯化亞鈷",
+        check: "此為題目選項 (D) 描述的過程（正反應）",
+        caption: "(遇水變粉紅) 藍色氯化亞鈷試紙遇水後變成粉紅色，確認有水氣或液態水。",
+        btnId: "sbWet"
+      },
+      heat: {
+        fill: "#3B82F6", stroke: "#F97316",
+        paperText: "變回藍色！",
+        paperSub: "加熱脫水 ➔ 逆反應進行",
+        rightTitle: "加熱烘乾 ➔ 逆反應進行（回藍色）",
+        titleCol: "#FBBF24",
+        actionDesc: "吹風機或酒精燈微熱，水分蒸發脫離",
+        check: "粉紅色可完全還原成藍色 ➔ 證明是可逆反應！",
+        caption: "(加熱回藍) 粉紅色氯化亞鈷試紙加熱後又會變回藍色，證明此反應雙向皆可進行，屬於可逆反應。",
+        btnId: "sbHeat"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "氯化亞鈷「藍（乾）⇌ 粉紅（濕）」是國中必考可逆變色反應",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「屬於可逆反應」 ➔ 正反應發生後，還能透過加熱或改變條件<strong>逆轉變回原物質</strong></li>
+                <li>• 「排除氣體逸散／燃燒／生鏽」 ➔ 敞口系統產氣逸散、紙張燃燒與鐵生鏽皆為<strong>不可逆</strong></li>
+                <li>• 「氯化亞鈷遇水」 ➔ 變粉紅色後，只要<strong>加熱脫水又可變回藍色</strong>（雙向可逆）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                會考必背兩大「檢驗水＋可逆反應」試劑：<br>
+                1. <strong>氯化亞鈷</strong>：乾燥<strong>藍色</strong> ＋ 水 ⇌ <strong>粉紅色</strong>（加熱變回藍）<br>
+                2. <strong>硫酸銅</strong>：無水<strong>白色</strong> ＋ 水 ⇌ <strong>藍色</strong>（加熱變回白）
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項反應</th>
+                    <th class="p-3 border border-gray-600/60">能否逆轉還原</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 鐵生鏽</td>
+                    <td class="p-3 border border-gray-600/60">氧化鐵無法自行加熱或冷卻變回純鐵</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不可逆</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 碳酸鈣＋鹽酸產 CO₂</td>
+                    <td class="p-3 border border-gray-600/60">未密閉時 CO₂ 氣體逸散，無法逆回反應物</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不可逆</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 燃燒紙錢</td>
+                    <td class="p-3 border border-gray-600/60">燒成灰燼與煙氣後無法變回紙張</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不可逆</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 氯化亞鈷遇水變粉紅</td>
+                    <td class="p-3 border border-gray-600/60">加熱脫水即可變回原本的藍色氯化亞鈷</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 可逆（正解）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・不可逆反應",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 鐵生鏽【錯誤・不可逆反應】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鐵與水、氧氣慢慢氧化生鏽生成氧化鐵後，無法靠簡單的冷熱或乾燥讓鐵鏽自動還原變回光亮的鐵塊（工業上需要高爐加焦煤在高溫下還原冶煉，不是同一個可逆平衡系統）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為「把鐵鏽擦掉」就是逆反應；擦掉只是物理刮除表層，鐵鏽本身並沒有變回鐵原子！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・氣體逸散不可逆",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 碳酸鈣與鹽酸反應產生二氧化碳【錯誤・氣體逸散無法逆轉】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ CO₂↑，在一般敞口容器中產生的二氧化碳會不斷飄散到空氣中，因此無法進行逆反應回到碳酸鈣與鹽酸，屬於不可逆反應。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                容易被其他「酸＋鹼／碳酸鹽＋密閉容器」的平衡題干擾！請注意選項中未寫密閉，且「碳酸鈣＋鹽酸」是課本經典的不可逆產氣代表。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・不可逆反應",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 燃燒紙錢【錯誤・燃燒是標準不可逆反應】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                紙錢燃燒後會變成黑灰、二氧化碳與水蒸氣，無法靠任何反向條件讓灰燼重新組回原本的紙錢，因此屬於典型的不可逆反應。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                第 5 題才考過「木材燃燒並非可逆」，第 8 題換成「燃燒紙錢」，同類型的燃燒反應全部都是不可逆！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 氯化亞鈷遇水變成粉紅色【本題正解・加熱可變回藍色】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                藍色的無水氯化亞鈷遇水會變成<strong>粉紅色</strong>的含水氯化亞鈷；將粉紅色氯化亞鈷試紙<strong>加熱烘乾</strong>去除水分後，又可變回原本的<strong>藍色</strong>繼續重複使用。正、逆反應皆可輕鬆進行，屬於標準「可逆反應」，故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">雙胞胎可逆變色反應對照</span>
+              <p class="text-lg">• 氯化亞鈷：藍（無水）＋ 水 ⇌ 粉紅（含水）<br>• 硫酸銅：白（無水）＋ 水 ⇌ 藍（含水）</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCoClDemo(mode) {
+      const cfg = coclConfigs[mode];
+      const p = document.getElementById('paperStrip');
+      p.setAttribute('fill', cfg.fill);
+      p.setAttribute('stroke', cfg.stroke);
+      document.getElementById('paperText').textContent = cfg.paperText;
+      document.getElementById('paperSub').textContent = cfg.paperSub;
+
+      const rt = document.getElementById('sbRightTitle');
+      rt.textContent = cfg.rightTitle;
+      rt.setAttribute('fill', cfg.titleCol);
+
+      document.getElementById('sbActionDesc').textContent = cfg.actionDesc;
+      document.getElementById('sbCheck').textContent = cfg.check;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['dry', 'wet', 'heat'].forEach(k => {
+        const b = document.getElementById(coclConfigs[k].btnId);
+        b.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setCoClDemo(opt === 'D' ? 'wet' : 'dry');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setCoClDemo('dry');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b08.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setCoClDemo('dry');
+    };
+  </script>
+</body>
+</html>

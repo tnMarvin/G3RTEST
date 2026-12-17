@@ -1,0 +1,546 @@
+<!-- 功能：國中理化第 10 回基礎第 4 題互動教學看板（哈柏法製氨可逆平衡與催化劑不影響平衡） | 產生時間：2026-12-16 15:05 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第4題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 4 題：可逆平衡移動與催化劑的影響</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          4. 氮氣與氫氣在高溫、高壓下製造氨氣的化學反應為可逆反應，其平衡反應式如下：<br>
+          <span class="block my-2 p-2.5 rounded-lg bg-slate-900/70 border border-sky-500/30 text-center text-sky-300 font-extrabold">
+            N₂ ＋ 3H₂ ⇌ 2NH₃ <span class="block text-xs font-normal text-amber-300 mt-0.5">（條件：Fe 催化、400℃，200～1000 atm）</span>
+          </span>
+          則改變下列何種反應條件時<span class="text-rose-400 underline decoration-2 underline-offset-4">不會</span>使平衡發生改變？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">移除NH₃</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">平衡向右移</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">增加H₂的濃度</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">平衡向右移</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">增高溫度</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">平衡會移動</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">增加Fe的量</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(不改變)</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚖️</span> 正逆反應速率與平衡移動模擬沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setEquilDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">移NH₃</button>
+            <button onclick="setEquilDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">加H₂</button>
+            <button onclick="setEquilDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">升溫</button>
+            <button onclick="setEquilDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">加Fe</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：正逆速率長條比較 -->
+            <rect x="14" y="12" width="166" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="97" y="32" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">改變瞬間：正 vs. 逆反應速率</text>
+
+            <text x="30" y="64" font-size="11" fill="#CBD5E1" font-weight="bold">正反應</text>
+            <rect x="76" y="52" width="90" height="14" rx="4" fill="#1E293B"/>
+            <rect id="barFwd" x="76" y="52" width="84" height="14" rx="4" fill="#34D399"/>
+
+            <text x="30" y="96" font-size="11" fill="#CBD5E1" font-weight="bold">逆反應</text>
+            <rect x="76" y="84" width="90" height="14" rx="4" fill="#1E293B"/>
+            <rect id="barRev" x="76" y="84" width="84" height="14" rx="4" fill="#34D399"/>
+
+            <rect x="28" y="114" width="138" height="32" rx="6" fill="#1E293B" stroke="#334155"/>
+            <text id="sbShiftTag" x="97" y="134" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">R正 ＝ R逆（平衡不移動）</text>
+            <text id="sbSubTag" x="97" y="165" font-size="10.5" fill="#94A3B8" text-anchor="middle">正逆速率等幅度同時加快</text>
+
+            <!-- 右側：條件判斷卡 -->
+            <rect x="192" y="12" width="224" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="304" y="36" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">(D) 增加催化劑 Fe 的量</text>
+
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbRole" x="304" y="68" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">性質：Fe 為催化劑（不列入反應物）</text>
+
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEffect" x="304" y="108" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">平衡結果：平衡不會發生改變！</text>
+
+            <text id="sbNote1" x="304" y="142" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">催化劑只縮短「達平衡的時間」</text>
+            <text id="sbNote2" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">無法改變最終平衡時的產物比例</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (增加 Fe) 鐵粉在反應箭號上方是「催化劑」，會讓正、逆反應速率等幅度同時增快，因此不會使平衡移動！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const equilConfigs = {
+      A: {
+        fwdW: 62, revW: 30, fwdCol: "#38BDF8", revCol: "#FB7185",
+        shiftTag: "R正 ＞ R逆（平衡向右移動）",
+        shiftCol: "#38BDF8",
+        subTag: "生成物變少，系統補足 NH₃",
+        title: "(A) 移除 NH₃",
+        titleCol: "#38BDF8",
+        role: "變因：降低生成物 NH₃ 濃度",
+        effect: "平衡結果：向右移動（生成更多氨氣）",
+        effectCol: "#38BDF8",
+        note1: "移走右邊產物，逆反應瞬間變慢",
+        note2: "平衡會往右移動，破壞原本平衡狀態",
+        caption: "(移除 NH₃) 減少生成物 NH₃ 使逆反應速率下降，正反應速率相對較快，平衡向右移動。"
+      },
+      B: {
+        fwdW: 88, revW: 54, fwdCol: "#38BDF8", revCol: "#94A3B8",
+        shiftTag: "R正 ＞ R逆（平衡向右移動）",
+        shiftCol: "#38BDF8",
+        subTag: "反應物變多，加速向右消耗",
+        title: "(B) 增加 H₂ 的濃度",
+        titleCol: "#38BDF8",
+        role: "變因：提高反應物 H₂ 濃度",
+        effect: "平衡結果：向右移動（產生更多氨氣）",
+        effectCol: "#38BDF8",
+        note1: "左邊反應物增加，正反應碰撞變多",
+        note2: "R正 ＞ R逆，平衡會向右方重新調整",
+        caption: "(增加 H₂) 提高反應物 H₂ 的濃度會加快正反應速率，使正反應快於逆反應，平衡向右移動。"
+      },
+      C: {
+        fwdW: 65, revW: 86, fwdCol: "#94A3B8", revCol: "#FBBF24",
+        shiftTag: "R正 ≠ R逆（平衡發生移動）",
+        shiftCol: "#FBBF24",
+        subTag: "溫度改變必影響正逆速率幅度",
+        title: "(C) 增高溫度",
+        titleCol: "#FBBF24",
+        role: "變因：系統溫度改變",
+        effect: "平衡結果：正逆速率變幅不同 ➔ 平衡改變",
+        effectCol: "#FBBF24",
+        note1: "溫度改變會向「吸熱反應」方向移動",
+        note2: "只要改溫度，原本平衡一定會被打破",
+        caption: "(增高溫度) 改變溫度會使正、逆反應速率增加幅度不同，因此化學平衡必然發生移動。"
+      },
+      D: {
+        fwdW: 86, revW: 86, fwdCol: "#34D399", revCol: "#34D399",
+        shiftTag: "R正 ＝ R逆（平衡不移動）",
+        shiftCol: "#34D399",
+        subTag: "正逆速率等幅度同時加快",
+        title: "(D) 增加催化劑 Fe 的量",
+        titleCol: "#34D399",
+        role: "性質：Fe 為催化劑（寫在箭號上）",
+        effect: "平衡結果：平衡不會發生改變！",
+        effectCol: "#34D399",
+        note1: "催化劑只縮短「達平衡的時間」",
+        note2: "無法改變平衡後各物質的最終比例",
+        caption: "(增加 Fe) 鐵粉在反應箭號上方是「催化劑」，會讓正、逆反應速率等幅度同時增快，因此不會使平衡移動！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "催化劑只加快正逆反應速率（等幅度），絕不改變平衡位置",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「箭號上方標示 Fe」 ➔ 代表鐵粉是<strong>催化劑</strong>，並非反應物或生成物</li>
+                <li>• 「不會使平衡發生改變」 ➔ 要找讓正、逆反應速率維持相等（或同步等幅加速）的因素</li>
+                <li>• 「改變濃度／溫度」 ➔ 都會打破原本的正逆速率平衡，使平衡向左或向右移動</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>催化劑鐵律：</strong>加入或增減「催化劑」的量，會讓<strong>正反應速率與逆反應速率等幅度同時增快</strong>，因此 R<sub>正</sub> 仍然等於 R<sub>逆</sub>，<strong>平衡絕對不會移動</strong>！它只能縮短「達到平衡所需的時間」。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">改變條件</th>
+                    <th class="p-3 border border-gray-600/60">對平衡的影響</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 移除 NH₃</td>
+                    <td class="p-3 border border-gray-600/60">生成物減少，平衡向右移動</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">會改變</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 增加 H₂ 濃度</td>
+                    <td class="p-3 border border-gray-600/60">反應物增加，平衡向右移動</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">會改變</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 增高溫度</td>
+                    <td class="p-3 border border-gray-600/60">溫度改變必破壞平衡（向吸熱方向移動）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">會改變</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 增加 Fe 的量</td>
+                    <td class="p-3 border border-gray-600/60">Fe 為催化劑，正逆速率等幅加速，不移動</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 不改變（正解）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・平衡會移動",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(A) 移除 NH₃【錯誤・平衡會向右移動】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                NH₃ 是反應式右方的生成物。當把 NH₃ 移除後，右邊生成物濃度下降，逆反應速率變慢，此時正反應速率大於逆反應速率，因此<strong>平衡會向右移動</strong>以補足部分 NH₃。既然平衡發生了改變，就不符合題意。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為「移走產物只是拿走一點東西，不會影響剩下的反應」；事實上只要改變平衡系統中任何一種氣體或溶質的濃度，平衡就會移動！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・平衡會移動",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(B) 增加 H₂ 的濃度【錯誤・平衡會向右移動】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                H₂ 是反應式左方的反應物。增加 H₂ 的濃度時，N₂ 與 H₂ 碰撞的機會增加，<strong>正反應速率瞬間變快</strong>（R<sub>正</sub> ＞ R<sub>逆</sub>），於是<strong>平衡向右移動</strong>，直到建立新的平衡為止。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                忘記把反應式左邊的物質視為「推向右邊」的來源：增加左邊物質濃度，系統為了消耗多出來的反應物，平衡就會向右移。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・平衡會移動",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 增高溫度【錯誤・溫度改變必使平衡移動】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在可逆平衡系統中，正反應與逆反應必定是一個放熱、一個吸熱。當<strong>溫度升高</strong>時，吸熱方向的反應速率增加得比放熱方向更多，因此正、逆速率不再相等，<strong>平衡必定發生移動</strong>（會往吸熱方向移動）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                以為題目沒寫放熱還是吸熱就無法判斷是否移動；其實只要<strong>溫度改變，平衡就一定會改變</strong>！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 增加 Fe 的量【本題正解・催化劑不影響平衡】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鐵（Fe）寫在雙箭號上方，代表它是此反應的<strong>催化劑</strong>。催化劑會使<strong>正反應速率與逆反應速率以相同幅度增加</strong>，兩者依然維持相等，因此<strong>不會使平衡發生改變</strong>，故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">會考高頻必背</span>
+              <p class="text-lg">看到寫在反應箭號上方或下方的物質（如 Fe、MnO₂、Pt），先認出它是「催化劑」➔ 對平衡移動的影響永遠是「<strong>不變</strong>」！</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setEquilDemo(mode) {
+      const cfg = equilConfigs[mode];
+      const bf = document.getElementById('barFwd');
+      const br = document.getElementById('barRev');
+      bf.setAttribute('width', cfg.fwdW);
+      bf.setAttribute('fill', cfg.fwdCol);
+      br.setAttribute('width', cfg.revW);
+      br.setAttribute('fill', cfg.revCol);
+
+      const st = document.getElementById('sbShiftTag');
+      st.textContent = cfg.shiftTag;
+      st.setAttribute('fill', cfg.shiftCol);
+      document.getElementById('sbSubTag').textContent = cfg.subTag;
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbRole').textContent = cfg.role;
+      const ef = document.getElementById('sbEffect');
+      ef.textContent = cfg.effect;
+      ef.setAttribute('fill', cfg.effectCol);
+
+      document.getElementById('sbNote1').textContent = cfg.note1;
+      document.getElementById('sbNote2').textContent = cfg.note2;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'D'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setEquilDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setEquilDemo('D');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b04.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setEquilDemo('D');
+    };
+  </script>
+</body>
+</html>

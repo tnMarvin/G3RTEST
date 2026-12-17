@@ -1,0 +1,512 @@
+<!-- 功能：國中理化第 10 回精熟第 1 題互動教學看板（溴水溶解與酸性條件下的平衡移動） | 產生時間：2026-12-17 15:32 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第1題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 1 題：溴水加入硫酸的平衡移動</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">講義類題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          1. 溴的水溶液為紅棕色，其可逆反應式為「Br₂＋H₂O ⇌ H⁺＋Br⁻＋HBrO」。若在此溶液中加入硫酸，則關於溶液的變化，下列敘述何者正確？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">水中HBrO分子增加</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">平衡左移減少</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">逆反應速率增加</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">水溶液變無色</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">紅棕色加深</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">水中H⁺濃度減少</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">常見迷思</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧪</span> 溴水加酸平衡移動微觀沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setBromineDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) HBrO?</button>
+            <button onclick="setBromineDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(B) 逆反應</button>
+            <button onclick="setBromineDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 顏色</button>
+            <button onclick="setBromineDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) H⁺濃度</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：試管與顏色變化 -->
+            <rect x="12" y="12" width="170" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="97" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">滴入 H₂SO₄（提供 H⁺）</text>
+
+            <path d="M52 46 L52 138 Q52 148 62 148 L132 148 Q142 148 142 138 L142 46" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+            <rect id="sbLiquid" x="55" y="72" width="84" height="73" rx="4" fill="#9A3412" opacity="0.88"/>
+            <text x="97" y="96" font-size="11" fill="#FEF3C7" font-weight="bold" text-anchor="middle">Br₂ 濃度↑</text>
+            <text x="97" y="114" font-size="10.5" fill="#FDE68A" font-weight="bold" text-anchor="middle">紅棕色加深</text>
+            <text x="97" y="134" font-size="10" fill="#FDBA74" text-anchor="middle">平衡向左移動</text>
+
+            <text x="97" y="168" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">⬅ 逆反應速率瞬間大增</text>
+
+            <!-- 右側：各項目檢核卡 -->
+            <rect x="194" y="12" width="224" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="306" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(B) 逆反應速率增加</text>
+
+            <rect x="204" y="48" width="204" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="306" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">加入 H⁺ → 碰撞機率暴增</text>
+
+            <rect x="204" y="88" width="204" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="306" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">逆反應速率 ＞ 正反應速率</text>
+
+            <text id="sbVerdict" x="306" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">判斷結果：⭕ 正確（本題正解）</text>
+            <text id="sbTip" x="306" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">生成物濃度升高，逆反應立即加快</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (B) 硫酸解離出大量 H⁺，使右側生成物粒子碰撞頻率增加，故逆反應速率增加，平衡向左移動。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const bromineConfigs = {
+      A: {
+        title: "(A) 水中HBrO分子增加？",
+        titleCol: "#F87171",
+        line1: "平衡向左移動：H⁺＋Br⁻＋HBrO 被消耗",
+        line2: "結果：HBrO 與 Br⁻ 數目皆減少",
+        verdict: "判斷結果：❌ 錯誤（應減少）",
+        verdictCol: "#F87171",
+        tip: "與過量 H⁺ 一起反應往左消耗",
+        caption: "(A) 平衡向左移動時，右側的 H⁺、Br⁻ 與 HBrO 會一起反應生成 Br₂ 與 H₂O，因此 HBrO 分子會減少。"
+      },
+      B: {
+        title: "(B) 逆反應速率增加",
+        titleCol: "#34D399",
+        line1: "加入 H⁺ → 碰撞機率暴增",
+        line2: "逆反應速率 ＞ 正反應速率",
+        verdict: "判斷結果：⭕ 正確（本題正解）",
+        verdictCol: "#34D399",
+        tip: "生成物濃度升高，逆反應立即加快",
+        caption: "(B) 硫酸解離出大量 H⁺，使右側生成物粒子碰撞頻率增加，故逆反應速率增加，平衡向左移動。"
+      },
+      C: {
+        title: "(C) 水溶液變無色？",
+        titleCol: "#F87171",
+        line1: "平衡左移：產生更多紅棕色 Br₂",
+        line2: "結果：水溶液紅棕色變得更深",
+        verdict: "判斷結果：❌ 錯誤（紅棕色加深）",
+        verdictCol: "#F87171",
+        tip: "只有加鹼消耗 H⁺ 才會右移褪色",
+        caption: "(C) 平衡向左移動使紅棕色的 Br₂ 濃度增加，溶液顏色會加深而非變成無色（加鹼如 NaOH 才會變淡至無色）。"
+      },
+      D: {
+        title: "(D) 水中H⁺濃度減少？",
+        titleCol: "#F87171",
+        line1: "外加許多 H⁺，左移僅消耗部分 H⁺",
+        line2: "與原平衡相比：H⁺ 總濃度仍增加",
+        verdict: "判斷結果：❌ 錯誤（淨結果仍增加）",
+        verdictCol: "#F87171",
+        tip: "平衡移動只能部分抵銷，不能完全抵銷",
+        caption: "(D) 加入硫酸新增的 H⁺ 數量遠多於反應向左進行所消耗掉的 H⁺，因此新平衡時 H⁺ 濃度仍比原本高。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "加酸提供 H⁺ → 逆反應速率增加，平衡向左移動（紅棕色加深）",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「溴的水溶液為紅棕色」 ➔ 溶液顏色由反應式左側的 <strong>Br₂</strong> 決定</li>
+                <li>• 「加入硫酸」 ➔ 強酸解離出大量 <strong>H⁺</strong>（使右側生成物濃度升高）</li>
+                <li>• 「H⁺ 濃度升高」 ➔ <strong>逆反應速率增加</strong>，平衡向<strong>左</strong>移動（只能部分抵銷外加的 H⁺）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>反應式：Br₂（紅棕色）＋ H₂O ⇌ H⁺ ＋ Br⁻ ＋ HBrO（無色）</strong><br>
+                1. <strong>加硫酸（增 H⁺）：</strong>生成物 H⁺ 突然變多，<strong>逆反應速率變快</strong>（逆＞正），平衡<strong>向左移動</strong>。<br>
+                2. <strong>粒子消長：</strong>Br₂ 變多（紅棕色加深）、Br⁻ 與 HBrO 變少；而 H⁺ 雖有部分被左移消耗，但最後濃度仍<strong>大於</strong>原平衡！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">平衡移動結果</th>
+                    <th class="p-3 border border-gray-600/60 text-center">正誤判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) HBrO 分子增加</td>
+                    <td class="p-3 border border-gray-600/60">平衡左移消耗右側粒子，HBrO 減少</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 逆反應速率增加</td>
+                    <td class="p-3 border border-gray-600/60">H⁺ 濃度上升，使逆反應加快</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">⭕ 正確（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 水溶液變無色</td>
+                    <td class="p-3 border border-gray-600/60">Br₂ 增加，紅棕色反而加深</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) H⁺ 濃度減少</td>
+                    <td class="p-3 border border-gray-600/60">外加 H⁺ 較左移消耗多，最終仍增加</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見誘答",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 水中HBrO分子增加【錯誤・平衡左移會消耗】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                加入硫酸增加 H⁺ 後，平衡會向<strong>左</strong>移動。往左進行的逆反應會把右側的 <strong>H⁺、Br⁻ 與 HBrO</strong> 一起消耗掉，用來產生更多的 Br₂ 與 H₂O，因此水中的 HBrO 分子數目會<strong>減少</strong>，而非增加。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只有在加入鹼性溶液（例如 NaOH）消耗掉 H⁺、迫使平衡向右移動時，HBrO 與 Br⁻ 的數目才會增加。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・平衡移動",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 逆反應速率增加【本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                硫酸（H₂SO₄）屬於強酸，加入水中會解離出大量 <strong>H⁺</strong>，造成反應式右側的生成物濃度立刻大幅升高。粒子碰撞機會增加，因此<strong>逆反應速率立即增加</strong>（此時逆反應速率大於正反應速率），平衡隨之向左移動，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">延伸推論（新平衡的速率）</span>
+              <p class="text-lg">當系統最後再度達成新平衡時，新平衡的正、逆反應速率也會比原本尚未加酸前的速率更快！</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・顏色錯判",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 水溶液變無色【錯誤・紅棕色應加深】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                溴水呈現紅棕色是因為水中含有 <strong>Br₂ 分子</strong>（右側的 H⁺、Br⁻、HBrO 皆為無色）。加酸使平衡向左移動，會生成更多紅棕色的 Br₂，因此水溶液顏色會<strong>變得更深</strong>，不會變成無色。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                課本常同時教「溴水加酸（紅棕加深）」與「溴水加鹼（變淡至無色）」，審題時務必先判斷加入的是「酸（H⁺）」還是「鹼（OH⁻）」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・迷思陷阱",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 水中H⁺濃度減少【錯誤・部分抵銷不等於變少】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                雖然平衡向左移動會消耗一部分的 H⁺，但平衡移動「<strong>只能減弱外加的改變，無法完全抵銷</strong>」。加入硫酸所新增的 H⁺ 遠多於向左反應所減少的 H⁺，因此最後水中 H⁺ 濃度仍然比原本<strong>增加</strong>。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                許多同學看到「平衡向左移動消耗 H⁺」，就誤以為 H⁺ 會比原本更少！記住生活常識：原本的溶液「加了硫酸」怎麼可能反而變得更不酸呢？
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setBromineDemo(mode) {
+      const cfg = bromineConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLine1').textContent = cfg.line1;
+      document.getElementById('sbLine2').textContent = cfg.line2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'B'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setBromineDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setBromineDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m01.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setBromineDemo('B');
+    };
+  </script>
+</body>
+</html>

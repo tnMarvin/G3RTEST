@@ -1,0 +1,544 @@
+<!-- 功能：國中理化第 10 回精熟第 11 題互動教學看板（溫度變化對平衡移動方向的推論：加熱向吸熱移動） | 產生時間：2026-12-17 15:37 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第11題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 11 題：溫度對平衡移動的推論</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">優質題・題組 (11～12 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed mb-3" id="questionText" contenteditable="false">
+          11. 當反應達平衡時，由甲、乙、丙的實驗結果所做的推論，下列何者最合理？（題組情境：小華想了解「溫度變化」對平衡移動的影響，進行實驗並記錄結果如下表，表中反應皆以向右為正反應。）
+        </p>
+
+        <!-- 題幹實驗結果表 -->
+        <div class="overflow-x-auto rounded-xl border border-slate-600/70">
+          <table class="w-full text-center text-xs md:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-slate-100 font-bold">
+                <th class="py-2 px-2 border-b border-slate-600/70">編號</th>
+                <th class="py-2 px-2 border-b border-slate-600/70">各項反應式（向右吸熱／放熱）</th>
+                <th class="py-2 px-2 border-b border-slate-600/70">加熱結果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-700/60">
+                <td class="py-2 px-2 font-bold">甲</td>
+                <td class="py-2 px-2">紅色氯化亞鈷 ⇌（正吸熱／逆放熱）藍色氯化亞鈷＋水</td>
+                <td class="py-2 px-2 font-bold text-sky-400">變成藍色</td>
+              </tr>
+              <tr class="border-b border-slate-700/60">
+                <td class="py-2 px-2 font-bold">乙</td>
+                <td class="py-2 px-2">紅棕色二氧化氮 ⇌（正放熱／逆吸熱）無色四氧化二氮</td>
+                <td class="py-2 px-2 font-bold text-amber-400">紅棕色更深</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 font-bold">丙</td>
+                <td class="py-2 px-2">白色硫酸銅＋水 ⇌（正 X ／ 逆 Y）藍色硫酸銅</td>
+                <td class="py-2 px-2 font-bold text-indigo-300">藍色變淡</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">加熱會使平衡向正反應方向移動</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">乙是左移</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">加熱會使平衡向吸熱反應的方向移動</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">加熱會使放熱反應的速率較吸熱反應快</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">吸熱較快</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">加熱會使正反應速率加快，逆反應速率減慢</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">正逆皆加快</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔥</span> 甲、乙加熱實驗「吸熱方向移動」對照儀
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setHeatDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 向正?</button>
+            <button onclick="setHeatDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(B) 向吸熱</button>
+            <button onclick="setHeatDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 放＞吸?</button>
+            <button onclick="setHeatDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 一快一慢?</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：甲與乙加熱移動對照 -->
+            <rect x="12" y="12" width="184" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="104" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">加熱後平衡移動實測</text>
+
+            <rect x="20" y="42" width="168" height="52" rx="6" fill="#1E293B" stroke="#38BDF8"/>
+            <text x="104" y="60" font-size="10.5" fill="#38BDF8" font-weight="bold" text-anchor="middle">甲：紅 ➔ 藍（向右移動）</text>
+            <text x="104" y="80" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">右方剛好是「吸熱方向」⭕</text>
+
+            <rect x="20" y="102" width="168" height="52" rx="6" fill="#1E293B" stroke="#F59E0B"/>
+            <text x="104" y="120" font-size="10.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">乙：紅棕色更深（向左移動）</text>
+            <text x="104" y="140" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">左方剛好是「吸熱方向」⭕</text>
+
+            <text x="104" y="170" font-size="10" fill="#FDE68A" font-weight="bold" text-anchor="middle">結論：加熱必向「吸熱」方向移動</text>
+
+            <!-- 右側：推論檢核卡 -->
+            <rect x="206" y="12" width="212" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="312" y="36" font-size="12.5" fill="#34D399" font-weight="bold" text-anchor="middle">(B) 加熱向吸熱方向移動</text>
+
+            <rect x="216" y="48" width="192" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="312" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">甲右移（吸熱）、乙左移（吸熱）</text>
+
+            <rect x="216" y="88" width="192" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="312" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">加熱使吸熱反應速率＞放熱反應速率</text>
+
+            <text id="sbVerdict" x="312" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">推論判定：⭕ 最合理（本題正解）</text>
+            <text id="sbTip" x="312" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">加熱對正、逆反應速率皆會加快</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (B) 甲加熱後變成藍色（右移，正反應吸熱），乙加熱後紅棕色更深（左移，逆反應吸熱），共同證明加熱會使平衡向吸熱反應方向移動。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const heatConfigs = {
+      A: {
+        title: "(A) 加熱向正反應移動？",
+        titleCol: "#F87171",
+        line1: "甲加熱變成藍色（確實向右＝正反應）",
+        line2: "但乙加熱紅棕色更深（向左＝逆反應！）",
+        verdict: "推論判定：❌ 錯誤（乙是逆反應移動）",
+        verdictCol: "#F87171",
+        tip: "移動方向取決於吸放熱，不是正或逆",
+        caption: "(A) 甲雖然向右（正反應）移動，但乙卻是向左（逆反應）移動，可見加熱並非固定向正反應移動。"
+      },
+      B: {
+        title: "(B) 加熱向吸熱方向移動",
+        titleCol: "#34D399",
+        line1: "甲右移（吸熱）、乙左移（吸熱）",
+        line2: "加熱使吸熱反應速率＞放熱反應速率",
+        verdict: "推論判定：⭕ 最合理（本題正解）",
+        verdictCol: "#34D399",
+        tip: "加熱對正、逆反應速率皆會加快",
+        caption: "(B) 甲加熱後變成藍色（右移，正反應吸熱），乙加熱後紅棕色更深（左移，逆反應吸熱），共同證明加熱會使平衡向吸熱反應方向移動。"
+      },
+      C: {
+        title: "(C) 放熱速率較吸熱快？",
+        titleCol: "#F87171",
+        line1: "若放熱速率快，平衡應向「放熱」移動",
+        line2: "實際卻向「吸熱」移動 → 吸熱較快",
+        verdict: "推論判定：❌ 錯誤（吸熱速率較快）",
+        verdictCol: "#F87171",
+        tip: "平衡向哪邊移動，代表哪邊速率較快",
+        caption: "(C) 加熱後平衡往吸熱方向移動，說明此時「吸熱反應速率大於放熱反應速率」，並非放熱較快。"
+      },
+      D: {
+        title: "(D) 正反應快、逆反應慢？",
+        titleCol: "#F87171",
+        line1: "升高溫度會讓所有反應的速率都變快",
+        line2: "正反應速率↑，逆反應速率也↑",
+        verdict: "推論判定：❌ 錯誤（兩者均變快）",
+        verdictCol: "#F87171",
+        tip: "升溫不會讓任何一邊速率減慢！",
+        caption: "(D) 溫度上升時正、逆反應速率都會同時變快，不可能一邊加快、一邊減慢。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "甲右移（吸熱）、乙左移（吸熱） ➔ 加熱使平衡向「吸熱反應」方向移動！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「甲加熱變藍色」 ➔ 向<strong>右</strong>移動（正反應剛好為<strong>吸熱</strong>）</li>
+                <li>• 「乙加熱紅棕色更深」 ➔ 向<strong>左</strong>移動（逆反應剛好為<strong>吸熱</strong>）</li>
+                <li>• 「甲與乙共同規律」 ➔ 無論左右，加熱都向「<strong>吸熱反應</strong>」方向移動（吸熱速率＞放熱速率）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>加熱對平衡與速率的影響：</strong><br>
+                1. <strong>移動方向：</strong>加熱時，平衡永遠向「<strong>吸熱反應</strong>」方向移動（消耗多餘的熱）。<br>
+                2. <strong>速率比較：</strong>加熱使正、逆反應速率<strong>皆變快</strong>，且<strong>吸熱反應速率 ＞ 放熱反應速率</strong>。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項推論</th>
+                    <th class="p-3 border border-gray-600/60">實驗甲、乙檢核</th>
+                    <th class="p-3 border border-gray-600/60 text-center">合理性</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 向正反應移動</td>
+                    <td class="p-3 border border-gray-600/60">甲向右（正），但乙向左（逆）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不合理</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 向吸熱反應移動</td>
+                    <td class="p-3 border border-gray-600/60">甲向右（吸熱）、乙向左（吸熱）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">⭕ 最合理（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 放熱速率較吸熱快</td>
+                    <td class="p-3 border border-gray-600/60">平衡向吸熱移，故吸熱速率較快</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不合理</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 正反應快、逆反應慢</td>
+                    <td class="p-3 border border-gray-600/60">加熱使正、逆反應速率均加快</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不合理</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・歸納錯誤",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 加熱會使平衡向正反應方向移動【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在實驗甲中，加熱變成藍色確實是向正反應方向移動；但在實驗乙中，加熱使紅棕色變深，代表反應往左側的<strong>逆反應方向</strong>移動！可見加熱並不一定會向正反應移動。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                正反應可以是吸熱（如甲），也可以是放熱（如乙），因此「正反應／逆反應」無法直接決定加熱後的移動方向，必須看哪一邊是吸熱。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・實驗歸納",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 加熱會使平衡向吸熱反應的方向移動【本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                觀察已知吸放熱的甲、乙兩實驗：甲的吸熱方向在右邊，加熱就向右變藍；乙的吸熱方向在左邊，加熱就向左變紅棕。兩者共同證明：<strong>加熱會使平衡向吸熱反應的方向移動</strong>，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">延伸推論（為何吸熱贏了？）</span>
+              <p class="text-lg">當系統受到加熱時，吸熱與放熱的速率都會加快，但吸熱反應的速率增加得更多，使「吸熱反應速率 ＞ 放熱反應速率」，進而推動平衡往吸熱方向移動。</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・速率大小誤判",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 加熱會使放熱反應的速率較吸熱反應快【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                平衡向哪一個方向移動，就代表該方向的反應速率比反方向更快！加熱既然使平衡向<strong>吸熱反應</strong>方向移動，就代表此時<strong>吸熱反應的速率較放熱反應快</strong>。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                文字敘述把「吸熱」與「放熱」前後對調是最常見的誘答陷阱，務必慢慢讀清楚誰較快！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・升溫速率迷思",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) 加熱會使正反應速率加快，逆反應速率減慢【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                加熱使粒子動能全面提升，所以無論正反應還是逆反應，<strong>兩者的速率都會加快</strong>，絕對不會發生一邊變快、另一邊反而變慢的情況。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                部分同學會把「平衡向右移動」錯想成「正變快、逆變慢」。記住：改變溫度時，正、逆反應速率永遠同升（升溫）或同降（降溫）！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setHeatDemo(mode) {
+      const cfg = heatConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLine1').textContent = cfg.line1;
+      document.getElementById('sbLine2').textContent = cfg.line2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'B'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setHeatDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setHeatDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m11.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setHeatDemo('B');
+    };
+  </script>
+</body>
+</html>

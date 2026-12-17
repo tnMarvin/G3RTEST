@@ -1,0 +1,522 @@
+<!-- 功能：國中理化第 10 回基礎第 17 題互動教學看板（動態平衡定義與正逆反應速率變化） | 產生時間：2026-12-16 15:21 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第17題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 17 題：動態平衡的特徵與速率曲線</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">類似會考題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          17. 關於「動態平衡」的敘述，下列何者<span class="text-rose-400 underline decoration-2 underline-offset-4">錯誤</span>？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">在達到平衡的過程中，正、逆反應的速率均不斷減慢</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(敘述錯誤)</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">化學變化和物理變化都可以達到平衡</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">加蓋的水杯內若達到平衡，則水蒸發速率＝水蒸氣凝結速率</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">反應達平衡時，正、逆反應仍會持續進行，但反應物與生成物的量均不會改變</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>📈</span> 動態平衡速率－時間 (R–t) 曲線沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setEquilDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(A) 達平衡過程</button>
+            <button onclick="setEquilDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 物／化皆可</button>
+            <button onclick="setEquilDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 密閉水杯</button>
+            <button onclick="setEquilDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 平衡狀態</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：R-t 曲線圖 -->
+            <rect x="14" y="12" width="186" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="107" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">正、逆反應速率變化曲線</text>
+
+            <!-- 座標軸 -->
+            <line x1="36" y1="42" x2="36" y2="150" stroke="#94A3B8" stroke-width="1.5"/>
+            <line x1="36" y1="150" x2="186" y2="150" stroke="#94A3B8" stroke-width="1.5"/>
+            <text x="24" y="52" font-size="9.5" fill="#CBD5E1">速率</text>
+            <text x="174" y="164" font-size="9.5" fill="#CBD5E1">時間</text>
+
+            <!-- 達平衡垂直虛線 -->
+            <line x1="120" y1="45" x2="120" y2="150" stroke="#64748B" stroke-dasharray="3 3" stroke-width="1"/>
+            <text x="120" y="164" font-size="9.5" fill="#34D399" font-weight="bold" text-anchor="middle">達平衡</text>
+
+            <!-- 正反應曲線（下降至水平） -->
+            <path d="M36 52 Q72 96 120 98 L182 98" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+            <text x="44" y="54" font-size="9.5" fill="#38BDF8" font-weight="bold">正反應速率 (↘)</text>
+
+            <!-- 逆反應曲線（上升至水平） -->
+            <path d="M36 148 Q72 100 120 98 L182 98" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+            <text x="44" y="142" font-size="9.5" fill="#FBBF24" font-weight="bold">逆反應速率 (↗)</text>
+
+            <!-- 右側：敘述檢核卡 -->
+            <rect x="210" y="12" width="206" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="313" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(A) 正、逆速率變化方向</text>
+
+            <rect x="220" y="48" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="313" y="68" font-size="11" fill="#38BDF8" font-weight="bold" text-anchor="middle">正反應速率：逐漸減慢 ↘</text>
+
+            <rect x="220" y="88" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="313" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">逆反應速率：逐漸加快 ↗</text>
+
+            <text id="sbVerdict" x="313" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">敘述正誤：❌ 錯誤（本題正解）</text>
+            <text id="sbTip" x="313" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">並非兩者皆減慢，而是朝中間靠攏</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (A) 從僅有反應物開始時，正反應速率由大變小（↘），逆反應速率由零變大（↗），最後兩者在相同非零速率交會達平衡！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const equilConfigs = {
+      A: {
+        title: "(A) 正、逆速率變化方向",
+        titleCol: "#34D399",
+        line1: "正反應速率：逐漸減慢 ↘",
+        line2: "逆反應速率：逐漸加快 ↗",
+        verdict: "敘述正誤：❌ 錯誤（本題正解）",
+        verdictCol: "#34D399",
+        tip: "並非兩者皆減慢，而是朝中間靠攏",
+        caption: "(A) 從僅有反應物開始時，正反應速率由大變小（↘），逆反應速率由零變大（↗），最後兩者在相同非零速率交會達平衡！"
+      },
+      B: {
+        title: "(B) 物理與化學平衡",
+        titleCol: "#38BDF8",
+        line1: "物理平衡：蒸發 ⇌ 凝結、溶解 ⇌ 析出",
+        line2: "化學平衡：N₂ ＋ 3H₂ ⇌ 2NH₃",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "密閉系統的可逆變化都能達動態平衡",
+        caption: "(B) 無論是物理變化（如水蒸發與凝結、糖溶解與析出）或可逆化學反應，在密閉條件下皆可達到動態平衡。"
+      },
+      C: {
+        title: "(C) 加蓋水杯內的平衡",
+        titleCol: "#38BDF8",
+        line1: "密閉系統：水 ⇌ 水蒸氣",
+        line2: "平衡條件：蒸發速率 ＝ 凝結速率",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "水位不變，但蒸發與凝結仍在進行",
+        caption: "(C) 加蓋的水杯為密閉空間，達平衡時水分子蒸發的速率恰好等於水蒸氣凝結回液態水的速率。"
+      },
+      D: {
+        title: "(D) 動態平衡的微觀與巨觀",
+        titleCol: "#38BDF8",
+        line1: "微觀：正、逆反應持續進行（≠ 0）",
+        line2: "巨觀：反應物與生成物總量不變",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "「動態」指未停止，「平衡」指總量不變",
+        caption: "(D) 達平衡後正、逆反應並未停止，只是消耗與生成的快慢相等，因此看起來總量保持固定。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "動態平衡三要素：正＝逆 ≠ 0、各物質量不變、達平衡前「一減一增」",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「動態平衡何者錯誤」 ➔ 檢驗「達平衡過程」與「平衡狀態特徵」是否正確</li>
+                <li>• 「均不斷減慢」 ➔ 違背 R–t 圖形！達平衡過程中必為<strong>正減逆增</strong>（或一減一增），直到相等</li>
+                <li>• 「加蓋的水杯」 ➔ 屬於密閉系統的物理變化，同樣遵守正速率＝逆速率</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>動態平衡口訣：「一升一降會相遇，相等非零量不變」</strong><br>
+                1. <strong>達到平衡前：</strong>反應物減少使正反應速率「逐漸減慢」，生成物增多使逆反應速率「逐漸加快」。<br>
+                2. <strong>達到平衡時：</strong>正反應速率 ＝ 逆反應速率 ≠ 0（反應持續進行），且反應物與生成物的量維持固定（不一定相等）。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">敘述內容</th>
+                    <th class="p-3 border border-gray-600/60">科學檢驗</th>
+                    <th class="p-3 border border-gray-600/60 text-center">敘述正誤</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 達平衡過程正、逆均減慢</td>
+                    <td class="p-3 border border-gray-600/60">應為正反應減慢、逆反應加快</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">❌ 錯誤（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 物、化變化皆可平衡</td>
+                    <td class="p-3 border border-gray-600/60">蒸發凝結、可逆化學反應皆可</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 加蓋水杯蒸發＝凝結</td>
+                    <td class="p-3 border border-gray-600/60">密閉系統相變動態平衡</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 持續進行且物量不變</td>
+                    <td class="p-3 border border-gray-600/60">動態平衡的核心定義</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・敘述錯誤",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 在達到平衡的過程中，正、逆反應的速率均不斷減慢【本題正解・敘述錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在達到平衡的過程中，隨著反應物被消耗、生成物逐漸累積，<strong>正反應速率會逐漸減慢</strong>，而<strong>逆反應速率會逐漸加快</strong>，兩者朝相同數值靠攏，直到「正反應速率＝逆反應速率」為止。不可能正、逆速率同時一直減慢，故 (A) 錯誤，選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">延伸：若是從生成物開始逆向達平衡呢？</span>
+              <p class="text-lg">也一定是「逆反應速率減慢、正反應速率加快」，總之一個降、一個升，最後才會相等！</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(B) 化學變化和物理變化都可以達到平衡【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只要是可逆過程且位於密閉系統中，無論物理變化（例如水蒸發與凝結、飽和水溶液的溶解與析出）或化學變化（例如紅棕色 NO₂ 與無色 N₂O₄ 互相轉變）都能達到動態平衡。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為「平衡」只出現在化學反應式裡，忘記加蓋水杯和飽和糖水也是課本介紹的物理動態平衡。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(C) 加蓋的水杯內若達到平衡，則水蒸發速率＝水蒸氣凝結速率【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                加蓋代表密閉系統，當杯內液態水不再減少、空氣中水氣達到飽和平衡時，正反應（蒸發速率）與逆反應（凝結速率）完全相等，敘述正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                注意：若沒加蓋（開放系統），水蒸氣不斷飄散到房間，凝結速率永遠追不上蒸發速率，水最後會乾掉而無法達平衡。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(D) 反應達平衡時，正、逆反應仍會持續進行，但反應物與生成物的量均不會改變【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                這正是「動態平衡」最標準的課本定義：微觀上正、逆反應持續進行（速率相等且不為零），巨觀上反應物與生成物的量維持恆定（不再改變）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                不要把「反應物與生成物的量均不會改變」誤看成「反應物與生成物的量一定相等」！總量不變，但兩者各自維持在原本的固定數量，未必 1：1 相等。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setEquilDemo(mode) {
+      const cfg = equilConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLine1').textContent = cfg.line1;
+      document.getElementById('sbLine2').textContent = cfg.line2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'A'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setEquilDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setEquilDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b17.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setEquilDemo('A');
+    };
+  </script>
+</body>
+</html>

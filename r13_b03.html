@@ -1,0 +1,522 @@
+<!-- 功能：國中理化第 13 回基礎第 3 題互動教學看板（同莫耳數物質質量與分子量大小比較） | 產生時間：2026-12-11 22:17 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第13回 基礎第3題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 13 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 3 題：同莫耳數物質的質量比較</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 7・化學反應與氧化還原</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          3. 同莫耳數的下列各物質中，何者的質量最大？（原子量：H＝1，C＝12，O＝16）
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">C₂H₄</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">分子量 28</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">CO₂</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">CH₄</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">分子量 16</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">H₂</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">分子量 2</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚖️</span> 1 莫耳質量（分子量）長條圖沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setMolDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">C₂H₄</button>
+            <button onclick="setMolDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">CO₂</button>
+            <button onclick="setMolDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">CH₄</button>
+            <button onclick="setMolDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">H₂</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側長條圖 -->
+            <rect x="12" y="10" width="210" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="117" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">1 莫耳質量比較（克）</text>
+
+            <!-- 基準線 -->
+            <line x1="28" y1="150" x2="206" y2="150" stroke="#64748B" stroke-width="1.5"/>
+
+            <!-- Bar A: 28 -->
+            <rect id="barA" x="38" y="86" width="30" height="64" rx="4" fill="#64748B"/>
+            <text x="53" y="80" font-size="10.5" fill="#CBD5E1" font-weight="bold" text-anchor="middle">28g</text>
+            <text x="53" y="166" font-size="10.5" fill="#E2E8F0" text-anchor="middle">C₂H₄</text>
+
+            <!-- Bar B: 44 (最大) -->
+            <rect id="barB" x="82" y="50" width="30" height="100" rx="4" fill="#34D399"/>
+            <text x="97" y="44" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">44g</text>
+            <text x="97" y="166" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">CO₂</text>
+
+            <!-- Bar C: 16 -->
+            <rect id="barC" x="126" y="114" width="30" height="36" rx="4" fill="#64748B"/>
+            <text x="141" y="108" font-size="10.5" fill="#CBD5E1" font-weight="bold" text-anchor="middle">16g</text>
+            <text x="141" y="166" font-size="10.5" fill="#E2E8F0" text-anchor="middle">CH₄</text>
+
+            <!-- Bar D: 2 -->
+            <rect id="barD" x="170" y="144" width="30" height="6" rx="2" fill="#64748B"/>
+            <text x="185" y="138" font-size="10.5" fill="#CBD5E1" font-weight="bold" text-anchor="middle">2g</text>
+            <text x="185" y="166" font-size="10.5" fill="#E2E8F0" text-anchor="middle">H₂</text>
+
+            <!-- 右側算式解析卡 -->
+            <rect x="232" y="10" width="186" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="325" y="36" font-size="14" fill="#34D399" font-weight="bold" text-anchor="middle">(B) 二氧化碳 CO₂</text>
+
+            <rect x="244" y="50" width="162" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbCalc" x="325" y="71" font-size="12" fill="#7DD3FC" font-weight="bold" text-anchor="middle">12×1 ＋ 16×2 ＝ 44</text>
+
+            <rect x="244" y="94" width="162" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbRank" x="325" y="115" font-size="12" fill="#FBBF24" font-weight="bold" text-anchor="middle">1 莫耳重 44 克（最重！）</text>
+
+            <text id="sbNote" x="325" y="152" font-size="10.5" fill="#CBD5E1" text-anchor="middle">原子數只有 3 顆，但氧最重</text>
+            <text x="325" y="170" font-size="10" fill="#94A3B8" text-anchor="middle">質量＝莫耳數 × 分子量</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (B) CO₂ 分子量為 44，在四者中最大，因此相同莫耳數下質量最大。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const molConfigs = {
+      A: {
+        title: "(A) 乙烯 C₂H₄",
+        titleColor: "#FBBF24",
+        calc: "12×2 ＋ 1×4 ＝ 28",
+        rank: "1 莫耳重 28 克（第二重）",
+        note: "原子總數雖最多(6顆)，但 H 很輕",
+        caption: "(A) C₂H₄ 分子量＝12×2＋1×4＝28，1 莫耳重 28 克，小於 CO₂ 的 44 克。"
+      },
+      B: {
+        title: "(B) 二氧化碳 CO₂",
+        titleColor: "#34D399",
+        calc: "12×1 ＋ 16×2 ＝ 44",
+        rank: "1 莫耳重 44 克（最重！）",
+        note: "含 2 顆較重的氧原子(16)，總分子量最大",
+        caption: "(B) CO₂ 分子量為 44，在四者中最大，因此相同莫耳數下質量最大。"
+      },
+      C: {
+        title: "(C) 甲烷 CH₄",
+        titleColor: "#38BDF8",
+        calc: "12×1 ＋ 1×4 ＝ 16",
+        rank: "1 莫耳重 16 克（第三重）",
+        note: "僅 1 顆碳加 4 顆輕氫原子",
+        caption: "(C) CH₄ 分子量＝12×1＋1×4＝16，1 莫耳重 16 克，遠小於 CO₂。"
+      },
+      D: {
+        title: "(D) 氫氣 H₂",
+        titleColor: "#FB7185",
+        calc: "1×2 ＝ 2",
+        rank: "1 莫耳重 2 克（最輕）",
+        note: "自然界分子量最小的氣體",
+        caption: "(D) H₂ 分子量＝1×2＝2，1 莫耳僅重 2 克，為四者中質量最小。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "質量＝莫耳數 × 分子量 ➔ 同莫耳數時，直接比「分子量」大小！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「同莫耳數」 ➔ 莫耳數（n）固定，可假設皆為 <strong>1 莫耳</strong>直接計算</li>
+                <li>• 「質量最大」 ➔ 依 <strong>質量 ＝ 莫耳數 × 分子量</strong>，莫耳數相同時，<strong>分子量越大，質量越大</strong></li>
+                <li>• 「原子量 H＝1，C＝12，O＝16」 ➔ 將各化學式依下標乘上原子量相加即可秒殺</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>質量計算鐵律：</strong>質量（g）＝ 莫耳數（mol）× 分子量（g／mol）。<br>
+                2. <strong>切勿數原子顆數比重量：</strong>C₂H₄ 有 6 顆原子，但 H 原子量僅為 1；CO₂ 雖只有 3 顆原子，但 O 原子量高達 16，故 CO₂ 最重！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項物質</th>
+                    <th class="p-3 border border-gray-600/60">分子量計算式</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) C₂H₄</td>
+                    <td class="p-3 border border-gray-600/60">12×2 ＋ 1×4 ＝ <strong>28</strong></td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">第二重</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) CO₂</td>
+                    <td class="p-3 border border-gray-600/60">12×1 ＋ 16×2 ＝ <strong>44</strong>（最大）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) CH₄</td>
+                    <td class="p-3 border border-gray-600/60">12×1 ＋ 1×4 ＝ <strong>16</strong></td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">較輕</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) H₂</td>
+                    <td class="p-3 border border-gray-600/60">1×2 ＝ <strong>2</strong>（最小）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">最輕</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(A) C₂H₄ 分子量僅 28【錯誤・小於 CO₂ 的 44】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                C₂H₄ 的分子量為 12×2 ＋ 1×4 ＝ <strong>28</strong>，代表 1 莫耳重 28 克；雖然比 CH₄ 與 H₂ 重，但仍小於 CO₂ 的 44 克。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到 C₂H₄ 總共有「6 個原子」且看起來化學式最長，沒算就直接猜它最重！別忘了氫原子量只有 1，4 顆氫加起來還不到半顆氧。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) CO₂ 分子量最大為 44【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                設四種物質皆為 1 莫耳，依公式「質量 ＝ 莫耳數 × 分子量」計算：<br>
+                • C₂H₄：1 × (12×2 ＋ 1×4) ＝ 28 克<br>
+                • <strong>CO₂：1 × (12 ＋ 16×2) ＝ 44 克（最大）</strong><br>
+                • CH₄：1 × (12 ＋ 1×4) ＝ 16 克<br>
+                • H₂：1 × (1×2) ＝ 2 克<br>
+                因此同莫耳數下，CO₂ 的質量最大，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">考場秒殺技巧</span>
+              <p class="text-lg">同莫耳數比質量 ➔ 直接比分子量（CO₂＝44 ＞ C₂H₄＝28 ＞ CH₄＝16 ＞ H₂＝2）。</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) CH₄ 分子量僅 16【錯誤・非最大】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                CH₄ 的分子量為 12×1 ＋ 1×4 ＝ <strong>16</strong>，1 莫耳只有 16 克，明顯小於 C₂H₄（28 克）與 CO₂（44 克）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若誤把「同質量比莫耳數（分子量越小，莫耳數越大）」與本題「同莫耳數比質量（分子量越大，質量越大）」搞混，就容易選錯方向。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) H₂ 分子量僅 2【錯誤・質量最小】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                H₂ 的分子量僅為 1×2 ＝ <strong>2</strong>，是四個選項中分子量最小、同莫耳數下質量<strong>最輕</strong>的物質。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                反過來考「同質量時誰的莫耳數（分子數）最多？」答案才是 H₂！審題務必看清「同莫耳數」還是「同質量」。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setMolDemo(opt) {
+      const cfg = molConfigs[opt];
+      const tEl = document.getElementById('sbTitle');
+      tEl.textContent = cfg.title;
+      tEl.setAttribute('fill', cfg.titleColor);
+
+      document.getElementById('sbCalc').textContent = cfg.calc;
+      document.getElementById('sbRank').textContent = cfg.rank;
+      document.getElementById('sbNote').textContent = cfg.note;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const bar = document.getElementById('bar' + k);
+        if (k === opt) {
+          bar.setAttribute('fill', k === 'B' ? '#34D399' : '#38BDF8');
+        } else {
+          bar.setAttribute('fill', k === 'B' ? '#065F46' : '#475569');
+        }
+        const btn = document.getElementById('sb' + k);
+        btn.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setMolDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setMolDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r13_b03.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setMolDemo('B');
+    };
+  </script>
+</body>
+</html>

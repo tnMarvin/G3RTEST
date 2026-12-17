@@ -1,0 +1,493 @@
+<!-- 功能：國中理化第 13 回基礎第 15 題互動教學看板（氯化鈣水溶液電中性與陰陽離子個數比計算） | 產生時間：2026-12-12 09:07 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第13回 基礎第15題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 13 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 15 題：氯化鈣水溶液電中性與離子數計算</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊（獨立還原第 14 題情境） -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 8・電解質及酸鹼反應</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">題組延伸</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          15. 將<span class="text-sky-400">氯化鈣（CaCl<sub>2</sub>）</span>溶解於水中通以直流電，其中 ○ 為向正極移動的氯離子（Cl<sup>−</sup>），● 為向負極移動的鈣離子（Ca<sup>2+</sup>）。若水溶液中共有 <span class="text-amber-400">2n 個 ○ 粒子</span>，則應該有多少個 <span class="text-emerald-400">● 粒子</span>存在於水溶液中？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">0.5n</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">正電不足</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">n</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(電中性)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">2n</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">誤當個數相等</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">4n</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">比例乘反</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚖️</span> 水溶液電中性天平驗算沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setChargeDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">0.5n</button>
+            <button onclick="setChargeDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">n (平衡)</button>
+            <button onclick="setChargeDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">2n</button>
+            <button onclick="setChargeDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">4n</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左盤：陰離子總負電量 -->
+            <rect x="18" y="18" width="174" height="106" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="105" y="42" font-size="12.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">陰離子總負電量</text>
+            <text x="105" y="68" font-size="13" fill="#E2E8F0" font-weight="bold" text-anchor="middle">○ (Cl⁻) 有 2n 個</text>
+            <text x="105" y="92" font-size="12.5" fill="#94A3B8" text-anchor="middle">2n × 1 =</text>
+            <text x="105" y="114" font-size="16" fill="#38BDF8" font-weight="bold" text-anchor="middle">2n 單位負電</text>
+
+            <!-- 中間比較符號 -->
+            <text id="eqSign" x="215" y="78" font-size="24" fill="#34D399" font-weight="bold" text-anchor="middle">＝</text>
+
+            <!-- 右盤：陽離子總正電量 -->
+            <rect id="rightCard" x="238" y="18" width="174" height="106" rx="10" fill="#1E293B" stroke="#34D399" stroke-width="1.5"/>
+            <text x="325" y="42" font-size="12.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">陽離子總正電量</text>
+            <text id="caCountText" x="325" y="68" font-size="13" fill="#E2E8F0" font-weight="bold" text-anchor="middle">● (Ca²⁺) 設為 n 個</text>
+            <text id="caFormula" x="325" y="92" font-size="12.5" fill="#94A3B8" text-anchor="middle">n × 2 =</text>
+            <text id="caTotal" x="325" y="114" font-size="16" fill="#34D399" font-weight="bold" text-anchor="middle">2n 單位正電</text>
+
+            <!-- 底部判定列 -->
+            <rect x="18" y="138" width="394" height="38" rx="8" fill="#0F172A" stroke="#334155"/>
+            <text id="chargeStatus" x="215" y="162" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">✅ 正負總電量相等（2n = 2n）→ 符合電中性！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (n 個 ●) 每個 Ca²⁺ 帶 2 個正電，n 個 Ca²⁺ 帶 2n 正電，剛好與 2n 個 Cl⁻ 的 2n 負電完全抵消！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const chargeConfigs = {
+      A: {
+        sign: "＞", signColor: "#FB7185", cardStroke: "#FB7185",
+        count: "● (Ca²⁺) 設為 0.5n 個", formula: "0.5n × 2 =", total: "1n 單位正電", totalColor: "#FB7185",
+        status: "❌ 正電量不足（2n ≠ 1n），無法保持電中性！", statusColor: "#FB7185",
+        caption: "(0.5n 個 ●) 0.5n 個 Ca²⁺ 僅提供 1n 正電，少於 2n 負電，不符合電中性。"
+      },
+      B: {
+        sign: "＝", signColor: "#34D399", cardStroke: "#34D399",
+        count: "● (Ca²⁺) 設為 n 個", formula: "n × 2 =", total: "2n 單位正電", totalColor: "#34D399",
+        status: "✅ 正負總電量相等（2n = 2n）→ 符合電中性！", statusColor: "#34D399",
+        caption: "(n 個 ●) 每個 Ca²⁺ 帶 2 個正電，n 個 Ca²⁺ 帶 2n 正電，剛好與 2n 個 Cl⁻ 的 2n 負電完全抵消！"
+      },
+      C: {
+        sign: "＜", signColor: "#FB7185", cardStroke: "#FB7185",
+        count: "● (Ca²⁺) 設為 2n 個", formula: "2n × 2 =", total: "4n 單位正電", totalColor: "#FB7185",
+        status: "❌ 正電量過多（2n ≠ 4n），正負離子數不必然相等！", statusColor: "#FB7185",
+        caption: "(2n 個 ●) 2n 個 Ca²⁺ 會提供 4n 正電，是負電量的兩倍，違反水溶液電中性。"
+      },
+      D: {
+        sign: "＜", signColor: "#FB7185", cardStroke: "#FB7185",
+        count: "● (Ca²⁺) 設為 4n 個", formula: "4n × 2 =", total: "8n 單位正電", totalColor: "#FB7185",
+        status: "❌ 正電量嚴重過剩（2n ≠ 8n），比例乘反了！", statusColor: "#FB7185",
+        caption: "(4n 個 ●) 4n 個 Ca²⁺ 會帶 8n 正電，遠超過 2n 負電，這是把 2：1 乘反的結果。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "水溶液必呈電中性：「總正電量 ＝ 總負電量」，一秒解出 x = n！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「氯化鈣解離」 ➔ <strong>CaCl<sub>2</sub> → Ca<sup>2+</sup> ＋ 2Cl<sup>−</sup></strong>（1 個 Ca<sup>2+</sup> 配 2 個 Cl<sup>−</sup>）</li>
+                <li>• 「水溶液呈電中性」 ➔ <strong>陽離子總正電量 ＝ 陰離子總負電量</strong>（注意：是總電量相等，不是個數相等！）</li>
+                <li>• 「共有 2n 個 ○（Cl<sup>−</sup>）」 ➔ 列式 <strong>2n × 1 ＝ x × 2</strong> ➔ <strong>x ＝ n</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">兩種秒殺算法</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>電中性列式法：</strong>Cl<sup>−</sup> 總電量 ＝ Ca<sup>2+</sup> 總電量 ➔ <strong>2n × 1 ＝ x × 2</strong> ➔ <strong>x ＝ n</strong>。<br>
+                2. <strong>解離係數比例法：</strong>由 CaCl<sub>2</sub> → 1 Ca<sup>2+</sup> ＋ 2 Cl<sup>−</sup> 可知，個數比 Ca<sup>2+</sup>：Cl<sup>−</sup> ＝ 1：2，故有 2n 個 Cl<sup>−</sup> 就對應 <strong>n 個 Ca<sup>2+</sup></strong>。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項（● 個數）</th>
+                    <th class="p-3 border border-gray-600/60">總正電量 vs. 總負電量 (2n)</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 0.5n</td>
+                    <td class="p-3 border border-gray-600/60">0.5n × 2 = 1n ≠ 2n</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">不平衡</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) n</td>
+                    <td class="p-3 border border-gray-600/60">n × 2 = 2n ＝ 2n</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 電中性（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 2n</td>
+                    <td class="p-3 border border-gray-600/60">2n × 2 = 4n ≠ 2n</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">誤當個數相等</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 4n</td>
+                    <td class="p-3 border border-gray-600/60">4n × 2 = 8n ≠ 2n</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">比例乘反</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・除法多算一次",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 0.5n 個 Ca²⁺ 總正電量不足【計算錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若只有 0.5n 個 Ca<sup>2+</sup>，總正電量為 0.5n × 2 = 1n，無法抵消 2n 個 Cl<sup>−</sup> 所帶的 2n 負電量，故 (A) 錯誤。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到題目寫 2n，想著「Ca<sup>2+</sup> 只有一半」，卻誤把 n 再除以 2 算成 0.5n！正確是 2n ÷ 2 = n。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) n 個 Ca²⁺ 剛好達成電中性【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                電解質水溶液必呈電中性，即陰離子所帶總負電量等於陽離子所帶總正電量。設 Ca<sup>2+</sup> 有 x 個，則 <strong>2n × 1 ＝ x × 2</strong>，解得 <strong>x ＝ n</strong>！故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">看圖驗證技巧</span>
+              <p class="text-lg">第 14 題附圖中共有 4 顆 ○ 與 2 顆 ●，剛好就是 2n 與 n 的 2：1 關係！</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・誤當離子數相等",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 電中性是「總電量相等」，不是個數相等【計算錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若 Ca<sup>2+</sup> 也有 2n 個，因為每個 Ca<sup>2+</sup> 帶 2 單位正電，總正電量會高達 4n，遠大於 2n 個 Cl<sup>−</sup> 的 2n 負電量，違反電中性！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                最容易踩的經典陷阱：以為「電中性 ＝ 陰陽離子個數一樣多」，忘了要先乘上各自的帶電價數（Ca<sup>2+</sup> 乘 2、Cl<sup>−</sup> 乘 1）！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・比例乘反",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 把 2：1 乘反成 4n【計算錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                Ca<sup>2+</sup> 帶電量是 Cl<sup>−</sup> 的 2 倍，因此所需個數應是 Cl<sup>−</sup> 的「一半（÷2）」，而非「兩倍（×2）」。若取 4n 個，總正電量達 8n，嚴重失衡。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                口訣救星：「<strong>價數越大，個數越少</strong>」，因為 Ca<sup>2+</sup> 一個抵兩個 Cl<sup>−</sup>，所以 Ca<sup>2+</sup> 個數一定比較少！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setChargeDemo(opt) {
+      const cfg = chargeConfigs[opt];
+      const eq = document.getElementById('eqSign');
+      eq.textContent = cfg.sign;
+      eq.setAttribute('fill', cfg.signColor);
+
+      document.getElementById('rightCard').setAttribute('stroke', cfg.cardStroke);
+      document.getElementById('caCountText').textContent = cfg.count;
+      document.getElementById('caFormula').textContent = cfg.formula;
+
+      const tot = document.getElementById('caTotal');
+      tot.textContent = cfg.total;
+      tot.setAttribute('fill', cfg.totalColor);
+
+      const st = document.getElementById('chargeStatus');
+      st.textContent = cfg.status;
+      st.setAttribute('fill', cfg.statusColor);
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setChargeDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setChargeDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r13_b15.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setChargeDemo('B');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!-- 功能：國中理化第 10 回精熟第 6 題互動教學看板（密閉容器內大理岩與鹽酸生成氣泡之速率－時間圖） | 產生時間：2026-12-17 15:35 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第6題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 6 題：密閉系統氣泡生成速率圖</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">優質題・會考素養題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          6. 如圖，在密閉的瓶子裡置入大理岩與鹽酸，發現有氣泡生成，一段時間後，仍有大理岩碎塊殘留，但氣泡不再產生。若將生成氣泡的速率記錄下來，最可能是下列何者？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">圖(A)：速率從 0 開始隨時間直線上升</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">越來越大不合</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">圖(B)：速率維持固定大於 0 的水平線</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">與停止產生矛盾</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">圖(C)：速率由高漸降為 0 後維持在橫軸</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(達平衡)</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">圖(D)：速率從接近 0 隨時間向上加速上升</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">越來越快不合</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>📉</span> 密閉錐形瓶裝置與「速率－時間」曲線沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setGraphDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">圖(A)</button>
+            <button onclick="setGraphDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">圖(B)</button>
+            <button onclick="setGraphDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">圖(C)</button>
+            <button onclick="setGraphDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">圖(D)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：題目裝置圖（密閉錐形瓶＋大理岩＋鹽酸） -->
+            <rect x="12" y="12" width="166" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="95" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">密閉反應裝置（加塞）</text>
+
+            <!-- 橡皮塞與錐形瓶 -->
+            <polygon points="79,38 111,38 107,50 83,50" fill="#94A3B8"/>
+            <path d="M83 50 L83 72 L46 138 Q42 146 52 146 L138 146 Q148 146 144 138 L107 72 L107 50" fill="none" stroke="#CBD5E1" stroke-width="2.2"/>
+            <!-- 鹽酸液面 -->
+            <path d="M62 108 L128 108 L142 138 Q145 144 138 144 L52 144 Q45 144 48 138 Z" fill="#1D4ED8" opacity="0.45"/>
+            <!-- 大理岩碎塊 -->
+            <polygon points="72,138 84,129 94,140" fill="#E2E8F0"/>
+            <polygon points="98,140 109,128 120,139" fill="#CBD5E1"/>
+            <!-- 氣泡與標註 -->
+            <circle cx="88" cy="118" r="3" fill="#BAE6FD"/>
+            <circle cx="102" cy="100" r="3.5" fill="#BAE6FD"/>
+            <text x="95" y="88" font-size="9.5" fill="#FDE68A" font-weight="bold" text-anchor="middle">CO₂ 氣壓上升</text>
+            <text x="95" y="167" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">達平衡：不再冒新氣泡</text>
+
+            <!-- 右側：速率-時間座標圖 -->
+            <rect x="190" y="12" width="228" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="304" y="32" font-size="12.5" fill="#34D399" font-weight="bold" text-anchor="middle">圖(C)：速率先降後歸零（正解）</text>
+
+            <!-- 座標軸 -->
+            <line x1="230" y1="45" x2="230" y2="140" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="230" y1="140" x2="392" y2="140" stroke="#CBD5E1" stroke-width="2"/>
+            <text x="218" y="56" font-size="10" fill="#94A3B8" font-weight="bold" text-anchor="end">速率</text>
+            <text x="223" y="144" font-size="10" fill="#94A3B8" text-anchor="end">0</text>
+            <text x="394" y="153" font-size="10" fill="#94A3B8" font-weight="bold" text-anchor="end">時間</text>
+
+            <!-- 動態曲線 -->
+            <path id="sbCurve" d="M 232 54 Q 260 120 308 140 L 386 140" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round"/>
+
+            <text id="sbVerdict" x="304" y="168" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">起初最快 → 氣壓增加變慢 → 平衡為 0</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (C) 剛反應時鹽酸濃度高、氣泡速率最快；隨著密閉瓶內 CO₂ 壓力上升且鹽酸濃度下降，淨氣泡速率遞減，直到達平衡時不再產生氣泡（速率＝0）。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const graphConfigs = {
+      A: {
+        title: "圖(A)：速率直線上升（錯誤）",
+        titleCol: "#F87171",
+        pathD: "M 230 140 L 378 52",
+        strokeCol: "#F87171",
+        verdict: "❌ 錯：速率不可能從 0 越變越大",
+        verdictCol: "#F87171",
+        caption: "(A) 剛放入時大理岩與鹽酸就開始快速反應，不可能一開始速率為 0；且氣體累積與反應物消耗只會讓速率下降，不會直線上升。"
+      },
+      B: {
+        title: "圖(B)：速率固定不變（錯誤）",
+        titleCol: "#F87171",
+        pathD: "M 230 82 L 382 82",
+        strokeCol: "#F87171",
+        verdict: "❌ 錯：水平線代表氣泡永遠不停冒出",
+        verdictCol: "#F87171",
+        caption: "(B) 若速率一直維持固定正值，氣泡就會一直冒個不停，與題目「一段時間後氣泡不再產生」互相矛盾。"
+      },
+      C: {
+        title: "圖(C)：速率先降後歸零（正解）",
+        titleCol: "#34D399",
+        pathD: "M 232 54 Q 260 120 308 140 L 386 140",
+        strokeCol: "#34D399",
+        verdict: "⭕ 起初最快 → 漸慢 → 達平衡淨生成＝0",
+        verdictCol: "#34D399",
+        caption: "(C) 剛反應時鹽酸濃度高、氣泡速率最快；隨著密閉瓶內 CO₂ 壓力上升且鹽酸濃度下降，淨氣泡速率遞減，直到達平衡時不再產生氣泡（速率＝0）。"
+      },
+      D: {
+        title: "圖(D)：速率加速上升（錯誤）",
+        titleCol: "#F87171",
+        pathD: "M 230 138 Q 335 130 375 50",
+        strokeCol: "#F87171",
+        verdict: "❌ 錯：與氣泡停止生成的現象相反",
+        verdictCol: "#F87171",
+        caption: "(D) 曲線顯示速率隨時間加速暴增，代表氣泡越冒越快，完全違反密閉平衡的觀察結果。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "密閉系統達平衡：起初生成氣泡最快 → 漸慢 → 最後不再冒氣泡（淨速率歸 0）！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「密閉的瓶子」 ➔ 生成的 CO₂ 無法逸出，氣體壓力增大並開始進行逆反應</li>
+                <li>• 「仍有大理岩殘留，氣泡不再產生」 ➔ 非反應物用完，而是<strong>達到動態平衡</strong>（正速率＝逆速率）</li>
+                <li>• 「生成氣泡的速率」 ➔ 起初正反應遠大於逆反應（有氣泡），漸減至兩者相等時<strong>淨氣泡生成速率＝0</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>反應式：CaCO₃ ＋ 2H⁺ ⇌ Ca²⁺ ＋ CO₂ ＋ H₂O</strong><br>
+                1. <strong>剛混合時：</strong>鹽酸濃度最高、CO₂ 尚未累積，正反應速率最大，冒氣泡最快。<br>
+                2. <strong>過程中：</strong>CO₂ 壓力越來越大（逆反應變快），正反應減慢，因此淨氣泡生成速率<strong>逐漸下降</strong>。<br>
+                3. <strong>平衡後：</strong>正反應速率＝逆反應速率，巨觀上不再有氣泡冒出（曲線貼在橫軸 0 上）！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">圖形選項</th>
+                    <th class="p-3 border border-gray-600/60">曲線物理意義</th>
+                    <th class="p-3 border border-gray-600/60 text-center">是否符合題意</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 從 0 直線上升</td>
+                    <td class="p-3 border border-gray-600/60">氣泡越冒越快且不會停</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 固定水平線</td>
+                    <td class="p-3 border border-gray-600/60">氣泡以固定速度一直冒</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(C) 由高漸降為 0 後貼橫軸</td>
+                    <td class="p-3 border border-gray-600/60">氣泡由快變慢最後停止</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">⭕ 符合（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 由 0 向上彎曲加速</td>
+                    <td class="p-3 border border-gray-600/60">氣泡一開始極慢後來暴衝</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不符</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・圖形判讀",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 圖(A)：速率從 0 開始隨時間直線上升【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                直線上升代表「生成氣泡的速率越來越快」，但題目明確指出「一段時間後氣泡不再產生」，代表氣泡生成的速率必須降到 0，而不是一路往上增加。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                注意縱軸是「生成氣泡的速率」，不是「累積的氣體總量」！就算是「累積氣體總量」，最後也應該變成水平線，不會無限直線上升。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・圖形判讀",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 圖(B)：速率維持固定大於 0 的水平線【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                水平線位於 0 的上方，表示每個時間點都有固定速率的氣泡冒出（永遠不會停），與題幹「一段時間後，氣泡不再產生」完全不符。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                很多同學記住「平衡時速率會變成水平線」就秒選 (B)！但請看清楚：達平衡時是「正反應速率＝逆反應速率＝定值（＞0）」，而「氣泡（淨產生量）的速率」則會降到 0！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・速率遞減歸零",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 圖(C)：速率由高漸降為 0 後維持在橫軸【本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                一開始反應剛發生時，生成氣泡的速率最快；隨著密閉系統內二氧化碳累積、氣體壓力增加且鹽酸被消耗，正反應速率減慢、逆反應速率變快，淨生成氣泡速率持續下降，直到達到化學平衡時不再有氣泡產生（速率降為 0 並貼著橫軸維持），故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">看圖辨識技巧</span>
+              <p class="text-lg">「有氣泡 → 變少 → 沒氣泡」對應到速率圖，就是起點在上方、曲線往右下掉、最後落在橫軸（速率＝0）上！</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・圖形判讀",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 圖(D)：速率從接近 0 隨時間向上加速上升【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                圖(D) 表示氣泡生成速率不但沒降為 0，反而隨著時間呈弧線暴增，完全不符合反應物濃度降低與密閉平衡後停止冒泡的事實。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只要先讀懂題目的結尾「氣泡不再產生（速率＝0）」，就能馬上排除所有曲線最後不在橫軸 0 上的選項 (A)、(B)、(D)。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setGraphDemo(mode) {
+      const cfg = graphConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+
+      const c = document.getElementById('sbCurve');
+      c.setAttribute('d', cfg.pathD);
+      c.setAttribute('stroke', cfg.strokeCol);
+
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'C'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setGraphDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setGraphDemo('C');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m06.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setGraphDemo('C');
+    };
+  </script>
+</body>
+</html>

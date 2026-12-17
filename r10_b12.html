@@ -1,0 +1,539 @@
+<!-- 功能：國中理化第 10 回基礎第 12 題互動教學看板（判斷影響碳酸鈣與鹽酸反應速率的因素） | 產生時間：2026-12-16 15:18 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第12題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 12 題：影響反應速率的因素判別</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          12. 在「CaCO₃＋2HCl → CaCl₂＋H₂O＋CO₂」反應中，下列哪一項因素<span class="text-rose-400 underline decoration-2 underline-offset-4">最不會</span>影響反應速率？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">HCl的濃度</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">影響碰撞次數</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">反應時的溫度</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">影響動能與碰撞</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">容器的形狀</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(無影響)</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">CaCO₃顆粒的粗細</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">影響接觸面積</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚗️</span> 五大反應速率因素檢核沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setFactorDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 濃度</button>
+            <button onclick="setFactorDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 溫度</button>
+            <button onclick="setFactorDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(C) 容器形狀</button>
+            <button onclick="setFactorDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 顆粒粗細</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：對照實驗兩容器 -->
+            <rect x="14" y="12" width="186" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbSceneTitle" x="107" y="32" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">燒杯 vs 錐形瓶（同條件）</text>
+
+            <!-- 左容器：燒杯 -->
+            <path d="M36 52 L36 138 Q36 146 44 146 L84 146 Q92 146 92 138 L92 52" fill="none" stroke="#94A3B8" stroke-width="2"/>
+            <rect x="38" y="88" width="52" height="56" rx="3" fill="#1E3A8A" opacity="0.5"/>
+            <circle cx="58" cy="134" r="7" fill="#E2E8F0"/>
+            <circle cx="72" cy="136" r="6" fill="#E2E8F0"/>
+            <circle cx="52" cy="112" r="3" fill="#38BDF8"/>
+            <circle cx="72" cy="106" r="3" fill="#38BDF8"/>
+            <text id="sbLeftTxt" x="64" y="164" font-size="10" fill="#CBD5E1" text-anchor="middle">燒杯：速率不變</text>
+
+            <!-- 右容器：錐形瓶或變化對照 -->
+            <path id="sbRightVessel" d="M134 52 L134 74 L116 136 Q114 146 124 146 L170 146 Q180 146 178 136 L160 74 L160 52" fill="none" stroke="#94A3B8" stroke-width="2"/>
+            <path id="sbRightLiquid" d="M130 92 L164 92 L177 137 Q178 144 170 144 L124 144 Q116 144 117 137 Z" fill="#1E3A8A" opacity="0.5"/>
+            <circle cx="141" cy="134" r="7" fill="#E2E8F0"/>
+            <circle cx="155" cy="136" r="6" fill="#E2E8F0"/>
+            <circle cx="138" cy="112" r="3" fill="#38BDF8"/>
+            <circle cx="156" cy="106" r="3" fill="#38BDF8"/>
+            <text id="sbRightTxt" x="147" y="164" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">錐形瓶：速率相同</text>
+
+            <!-- 右側：因素檢核卡 -->
+            <rect x="210" y="12" width="206" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="313" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(C) 容器的形狀</text>
+
+            <rect x="220" y="48" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbCollide" x="313" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">分子碰撞頻率與能量：不變</text>
+
+            <rect x="220" y="88" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbList" x="313" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">屬於五大速率因素？ ❌ 不屬於</text>
+
+            <text id="sbVerdict" x="313" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">結論：🏆 最不會影響（正解）</text>
+            <text id="sbTip" x="313" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">溶液濃度、溫度、表面積都相同</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (C) 只要鹽酸濃度、溫度與大理石顆粒大小相同，無論裝在燒杯還是錐形瓶，粒子碰撞頻率都一樣，容器形狀最不會影響反應速率！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const factorConfigs = {
+      A: {
+        sceneTitle: "低濃度 HCl vs 高濃度 HCl",
+        leftTxt: "低濃度：粒子少",
+        rightTxt: "高濃度：碰撞多(快)",
+        title: "(A) 鹽酸（HCl）的濃度",
+        titleCol: "#38BDF8",
+        collide: "單位體積 H⁺ 粒子數改變 ➔ 會影響",
+        list: "屬於五大速率因素？ ⭕ 屬於（濃度）",
+        verdict: "結論：❌ 會影響速率（不選）",
+        verdictCol: "#FB7185",
+        tip: "濃度越高，碰撞機率越大、速率越快",
+        caption: "(A) 鹽酸濃度越高，單位體積內 H⁺ 離子越多，與碳酸鈣碰撞機會增加，反應速率明顯變快。"
+      },
+      B: {
+        sceneTitle: "低溫反應 vs 高溫反應",
+        leftTxt: "低溫：運動慢",
+        rightTxt: "高溫：動能大(快)",
+        title: "(B) 反應時的溫度",
+        titleCol: "#FBBF24",
+        collide: "粒子運動速率與能量改變 ➔ 會影響",
+        list: "屬於五大速率因素？ ⭕ 屬於（溫度）",
+        verdict: "結論：❌ 會影響速率（不選）",
+        verdictCol: "#FB7185",
+        tip: "溫度越高，有效碰撞比例與次數均上升",
+        caption: "(B) 溫度越高，粒子平均移動速率越快、碰撞更有力，生成二氧化碳的速率會顯著加快。"
+      },
+      C: {
+        sceneTitle: "燒杯 vs 錐形瓶（同條件）",
+        leftTxt: "燒杯：速率不變",
+        rightTxt: "錐形瓶：速率相同",
+        title: "(C) 容器的形狀",
+        titleCol: "#34D399",
+        collide: "分子碰撞頻率與能量：不變",
+        list: "屬於五大速率因素？ ❌ 不屬於",
+        verdict: "結論：🏆 最不會影響（正解）",
+        verdictCol: "#34D399",
+        tip: "溶液濃度、溫度、表面積都相同",
+        caption: "(C) 只要鹽酸濃度、溫度與大理石顆粒大小相同，無論裝在燒杯還是錐形瓶，粒子碰撞頻率都一樣，容器形狀最不會影響反應速率！"
+      },
+      D: {
+        sceneTitle: "大塊 CaCO₃ vs 粉末 CaCO₃",
+        leftTxt: "塊狀：表面積小",
+        rightTxt: "粉狀：表面積大(快)",
+        title: "(D) CaCO₃ 顆粒的粗細",
+        titleCol: "#38BDF8",
+        collide: "固體與酸接觸總表面積改變 ➔ 會影響",
+        list: "屬於五大速率因素？ ⭕ 屬於（接觸面積）",
+        verdict: "結論：❌ 會影響速率（不選）",
+        verdictCol: "#FB7185",
+        tip: "磨成細粉可大幅增加總表面積",
+        caption: "(D) 顆粒越細，總表面積越大，越多的 CaCO₃ 能同時接觸鹽酸，產生氣泡的速率越快。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "掌握影響反應速率五大因素：本性、濃度、溫度、接觸面積、催化劑",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「最不會影響反應速率」 ➔ 找出<strong>不在五大速率控制因素</strong>內的無關條件</li>
+                <li>• 「濃度／溫度／顆粒粗細」 ➔ 皆會直接改變粒子碰撞頻率或碰撞能量</li>
+                <li>• 「容器的形狀」 ➔ 不改變溶液濃度、溫度與固體表面積，對速率沒有影響</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                國中必背「影響反應速率五大因素」：<br>
+                <strong>1. 反應物本性</strong>（活性大小）、<strong>2. 濃度</strong>、<strong>3. 溫度</strong>、<strong>4. 接觸面積</strong>（顆粒粗細）、<strong>5. 催化劑</strong>。<br>
+                凡是「容器形狀、容器大小、溶液體積多寡（同濃度下）」等不會改變有效碰撞機率的條件，都不影響反應速率！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">變因項目</th>
+                    <th class="p-3 border border-gray-600/60">對應五大因素</th>
+                    <th class="p-3 border border-gray-600/60 text-center">對速率的影響</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) HCl 的濃度</td>
+                    <td class="p-3 border border-gray-600/60">濃度</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">會影響（濃度大則快）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 反應時的溫度</td>
+                    <td class="p-3 border border-gray-600/60">溫度</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">會影響（溫度高則快）</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(C) 容器的形狀</td>
+                    <td class="p-3 border border-gray-600/60">無（無關變因）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">🏆 最不會影響（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) CaCO₃ 顆粒的粗細</td>
+                    <td class="p-3 border border-gray-600/60">接觸面積</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">會影響（顆粒細則快）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・濃度因素",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(A) HCl的濃度【會影響速率・濃度越高越快】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鹽酸濃度越大，溶液中單位體積的 H⁺ 粒子數目越多，與碳酸鈣碰撞的機會就越大，產生二氧化碳的速率也會越快，因此「會」影響反應速率。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                要注意區分「濃度」與「體積」：在相同體積或足夠量的前提下，改變「濃度」必定影響反應速率；但若濃度不變只單純倒兩倍體積，初始反應速率反而不會改變。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・溫度因素",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 反應時的溫度【會影響速率・溫度越高越快】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                反應時的溫度越高，粒子的運動速率越快、能量越高，碰撞頻率與成功反應的機率都增加，因此溫度「會」明顯影響反應速率。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                沒看清楚題目問「最不會」影響，直覺把會影響的因素選成答案。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 容器的形狀【本題正解・不屬於五大影響因素】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                使用燒杯、錐形瓶或試管等不同形狀的容器來盛裝反應物，並不會改變鹽酸濃度、反應溫度或碳酸鈣顆粒本身的總表面積，因此對碰撞頻率幾乎沒有影響，<strong>最不會影響反應速率</strong>，故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">其他常見「無關干擾選項」</span>
+              <p class="text-lg">容器材質（玻璃或塑膠）、容器形狀、同濃度下只增加溶液體積（不影響初速率）、未達飽和前更換攪拌方向等。</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・接觸面積",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(D) CaCO₃顆粒的粗細【會影響速率・顆粒越細越快】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                等質量的碳酸鈣固體，顆粒越細（磨成粉狀）代表「總表面積」越大，與鹽酸的接觸面積越大，碰撞次數越多，反應速率就越快，因此「會」影響速率。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                容易把「顆粒越細＝表面積越小」搞反！切記：一塊方糖切碎後，新切開的內部表面全部露出來，<strong>總表面積反而變大</strong>。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setFactorDemo(mode) {
+      const cfg = factorConfigs[mode];
+      const st = document.getElementById('sbSceneTitle');
+      st.textContent = cfg.sceneTitle;
+      st.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLeftTxt').textContent = cfg.leftTxt;
+      document.getElementById('sbRightTxt').textContent = cfg.rightTxt;
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbCollide').textContent = cfg.collide;
+      document.getElementById('sbList').textContent = cfg.list;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'C'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setFactorDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setFactorDemo('C');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b12.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setFactorDemo('C');
+    };
+  </script>
+</body>
+</html>

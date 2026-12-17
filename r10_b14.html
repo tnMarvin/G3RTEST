@@ -1,0 +1,538 @@
+<!-- 功能：國中理化第 10 回基礎第 14 題互動教學看板（辨識影響反應速率敘述的正誤與碰撞條件） | 產生時間：2026-12-16 15:18 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第14題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 14 題：反應速率敘述正誤診斷</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">類似會考題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          14. 下列關於反應速率的敘述，何者<span class="text-rose-400 underline decoration-2 underline-offset-4">錯誤</span>？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">碳酸鈣與濃度較低的鹽酸反應，生成氣體的速率較快</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(敘述錯誤)</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">食物在低溫時可保存較久</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">固體總表面積越大者，反應速率越快</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">常溫下汽油與空氣接觸後，粒子雖然有碰撞，但溫度不夠，故不會起火燃燒</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>💥</span> 微觀碰撞模型與敘述診斷沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setCollisionDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(A) 低濃度</button>
+            <button onclick="setCollisionDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 低溫</button>
+            <button onclick="setCollisionDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 表面積</button>
+            <button onclick="setCollisionDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 有效碰撞</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：微觀碰撞示意盒 -->
+            <rect x="14" y="12" width="176" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbSceneTitle" x="102" y="32" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">低濃度 H⁺ 粒子稀疏</text>
+
+            <rect x="28" y="44" width="148" height="102" rx="8" fill="#1E293B" stroke="#334155"/>
+            <!-- 固體塊 / 粒子 -->
+            <rect id="sbSolidBlock" x="62" y="114" width="80" height="24" rx="4" fill="#94A3B8"/>
+            <g id="sbParticles">
+              <circle cx="54" cy="70" r="5" fill="#38BDF8"/>
+              <circle cx="144" cy="86" r="5" fill="#38BDF8"/>
+              <circle cx="102" cy="64" r="5" fill="#38BDF8"/>
+            </g>
+            <text id="sbSceneNote" x="102" y="166" font-size="10.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">碰撞次數少 ➔ 產氣變慢</text>
+
+            <!-- 右側：敘述檢核卡 -->
+            <rect x="202" y="12" width="214" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="309" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(A) 濃度低卻說速率快</text>
+
+            <rect x="212" y="48" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbRule" x="309" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">科學原理：濃度低 ➔ 碰撞少</text>
+
+            <rect x="212" y="88" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbReal" x="309" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">實際結果：生成氣體較慢</text>
+
+            <text id="sbVerdict" x="309" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">敘述正誤：❌ 錯誤（本題正解）</text>
+            <text id="sbTip" x="309" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">應改為「濃度較高，速率較快」</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (A) 鹽酸濃度越低，溶液中的 H⁺ 粒子越稀疏，與碳酸鈣碰撞的機會減少，所以生成二氧化碳的速率應該「較慢」才對！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const collisionConfigs = {
+      A: {
+        sceneTitle: "低濃度 H⁺ 粒子稀疏",
+        sceneNote: "碰撞次數少 ➔ 產氣變慢",
+        particleCol: "#38BDF8",
+        blockW: "80",
+        title: "(A) 濃度低卻說速率快",
+        titleCol: "#34D399",
+        rule: "科學原理：濃度低 ➔ 碰撞少",
+        real: "實際結果：生成氣體較慢",
+        verdict: "敘述正誤：❌ 錯誤（本題正解）",
+        verdictCol: "#34D399",
+        tip: "應改為「濃度較高，速率較快」",
+        caption: "(A) 鹽酸濃度越低，溶液中的 H⁺ 粒子越稀疏，與碳酸鈣碰撞的機會減少，所以生成二氧化碳的速率應該「較慢」才對！"
+      },
+      B: {
+        sceneTitle: "低溫下粒子移動緩慢",
+        sceneNote: "動能低 ➔ 腐敗反應慢",
+        particleCol: "#60A5FA",
+        blockW: "80",
+        title: "(B) 食物在低溫可放較久",
+        titleCol: "#38BDF8",
+        rule: "科學原理：溫度低 ➔ 動能小",
+        real: "實際結果：腐敗變質變慢",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "冰箱冷藏利用低溫減緩化學變化",
+        caption: "(B) 低溫環境中，分子與微生物的反應能量較低、碰撞次數減少，因此食物不容易腐敗，敘述正確。"
+      },
+      C: {
+        sceneTitle: "顆粒磨細、總表面積大",
+        sceneNote: "接觸機會多 ➔ 速率變快",
+        particleCol: "#FBBF24",
+        blockW: "36",
+        title: "(C) 總表面積大、速率越快",
+        titleCol: "#38BDF8",
+        rule: "科學原理：表面積大 ➔ 接觸多",
+        real: "實際結果：反應速率加快",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "磨成粉狀或切薄片皆可增加接觸面積",
+        caption: "(C) 固體顆粒越細小，曝露在外的總表面積越大，粒子碰撞機會越多，反應速率越快，敘述正確。"
+      },
+      D: {
+        sceneTitle: "常溫碰撞但能量不足",
+        sceneNote: "溫度未達燃點 ➔ 不會起火",
+        particleCol: "#FB7185",
+        blockW: "80",
+        title: "(D) 有碰撞但溫度不夠",
+        titleCol: "#38BDF8",
+        rule: "科學原理：反應需足夠能量",
+        real: "實際結果：常溫不會自燃",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "須有碰撞且能量足夠（達溫度）才反應",
+        caption: "(D) 發生化學反應不僅要互相碰撞，還要有足夠的能量（達到適當溫度），所以常溫下汽油與空氣接觸不會直接起火。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "反應發生必備條件：粒子必須「互相碰撞」且具備「足夠能量（溫度）」",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「何者錯誤」 ➔ 本題要挑出<strong>與反應速率原理矛盾</strong>的選項</li>
+                <li>• 「濃度較低，速率較快」 ➔ 方向完全相反！濃度低時碰撞減少，速率必<strong>較慢</strong></li>
+                <li>• 「碰撞但溫度不夠不燃燒」 ➔ 符合有效碰撞條件（碰撞＋足夠能量）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>碰撞學說核心（國中版）：</strong><br>
+                1. <strong>濃度越高</strong>、<strong>固體總表面積越大</strong> ➔ 碰撞機會越多 ➔ 速率越快。<br>
+                2. <strong>溫度越高</strong> ➔ 粒子運動快且能量足 ➔ 成功反應的機率越高 ➔ 速率越快。<br>
+                3. 粒子就算有碰撞，若<strong>溫度（能量）不夠</strong>，依然不會發生反應（如常溫汽油不會自動起火）。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">敘述項目</th>
+                    <th class="p-3 border border-gray-600/60">對應概念</th>
+                    <th class="p-3 border border-gray-600/60 text-center">敘述正誤</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 濃度較低，產氣較快</td>
+                    <td class="p-3 border border-gray-600/60">濃度越低 ➔ 速率越慢</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">❌ 錯誤（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 低溫時可放較久</td>
+                    <td class="p-3 border border-gray-600/60">低溫減緩腐敗速率</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 總表面積越大越快</td>
+                    <td class="p-3 border border-gray-600/60">接觸面積越大 ➔ 速率越快</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 碰撞但溫度不夠不燃</td>
+                    <td class="p-3 border border-gray-600/60">須具備足夠能量才反應</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・敘述錯誤",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 碳酸鈣與濃度較低的鹽酸反應，生成氣體的速率較快【本題正解・敘述錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                濃度越「低」，表示單位體積內的 H⁺ 粒子數目越少，與碳酸鈣（CaCO₃）固體碰撞的次數減少，因此生成二氧化碳氣體的速率應該<strong>「較慢」</strong>才對，選項卻寫成「較快」，明顯錯誤，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">延伸提醒：速率變慢 ≠ 氣體總量變少</span>
+              <p class="text-lg">若只改變濃度（假設鹽酸仍足量讓固定質量的碳酸鈣反應完），反應變慢需要等更久，但最後產生的 CO₂ 總量仍相同。</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(B) 食物在低溫時可保存較久【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                食物腐敗是一連串化學與生物反應，在低溫環境下分子能量較低、反應速率大幅減慢，所以食物能存放較長時間。本敘述完全正確，不符合題意「何者錯誤」。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                注意題幹問的是「何者錯誤」，別看到熟悉的正確敘述就急著選下去。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(C) 固體總表面積越大者，反應速率越快【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                固體總表面積越大（如粉狀比塊狀大），代表能同時與另一種反應物接觸碰撞的表面越多，反應速率就會越快。本敘述完全正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                生活例子：把木柴劈細生火、把大塊大理石磨成粉再加鹽酸，都是利用「總表面積越大、速率越快」的原理。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(D) 常溫下汽油與空氣接觸後，粒子雖然有碰撞，但溫度不夠，故不會起火燃燒【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                要發生化學反應，粒子不但要互相碰撞，還必須具備足夠的能量（溫度）。常溫下汽油蒸氣與氧氣分子雖然不斷碰撞，但溫度未達燃點（能量不足），因此不會自己起火，敘述正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到「粒子有碰撞卻不會反應」時容易心生懷疑；其實這正是課本強調的觀念：碰撞是必要條件，但還必須能量足夠（溫度夠高或靠火花引燃）才能成功反應！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCollisionDemo(mode) {
+      const cfg = collisionConfigs[mode];
+      const st = document.getElementById('sbSceneTitle');
+      st.textContent = cfg.sceneTitle;
+      st.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbSceneNote').textContent = cfg.sceneNote;
+      document.getElementById('sbSolidBlock').setAttribute('width', cfg.blockW);
+      document.querySelectorAll('#sbParticles circle').forEach(c => c.setAttribute('fill', cfg.particleCol));
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbRule').textContent = cfg.rule;
+      document.getElementById('sbReal').textContent = cfg.real;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'A'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setCollisionDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setCollisionDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b14.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setCollisionDemo('A');
+    };
+  </script>
+</body>
+</html>

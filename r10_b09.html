@@ -1,0 +1,477 @@
+<!-- 功能：國中理化第 10 回基礎第 9 題互動教學看板（硫代硫酸鈉與鹽酸反應的肉眼觀察指標） | 產生時間：2026-12-16 15:08 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第9題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 9 題：硫代硫酸鈉與鹽酸反應觀察實驗</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          9. 硫代硫酸鈉與鹽酸的反應為「Na₂S₂O₃ ＋ 2HCl → 2NaCl ＋ H₂O ＋ SO₂ ＋ S」，若要以肉眼觀察比較反應速率快慢，則選擇觀察下列何者較為方便？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">Na₂S₂O₃的消耗量</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">無色難觀察</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">HCl的消耗量</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">無色難觀察</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">S的生成量</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(黃色沉澱)</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">H₂O的生成量</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">混在水中難測</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⏱️</span> 白紙黑十字遮蔽實驗模擬沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setCrossDemo(0)" id="sbT0" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">反應開始 (t=0)</button>
+            <button onclick="setCrossDemo(1)" id="sbT1" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">硫逐漸生成</button>
+            <button onclick="setCrossDemo(2)" id="sbT2" class="text-xs px-2 py-1 rounded bg-amber-600 text-white font-bold">完全遮住十字</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：從瓶口往下看白紙十字 -->
+            <rect x="14" y="12" width="160" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="94" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">由瓶口往下觀察白紙</text>
+            <circle cx="94" cy="96" r="48" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+            <!-- 黑十字 -->
+            <line x1="72" y1="74" x2="116" y2="118" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <line x1="116" y1="74" x2="72" y2="118" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <!-- 黃色硫沉澱遮蔽層 -->
+            <circle id="sulfurMask" cx="94" cy="96" r="46" fill="#EAB308" opacity="0.95"/>
+            <text id="sbEyeTag" x="94" y="166" font-size="10.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">黃色 S 沉澱遮住「×」記號</text>
+
+            <!-- 右側：各物質狀態比較 -->
+            <rect x="186" y="12" width="230" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="301" y="36" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">方程式中各物質的外觀</text>
+
+            <rect x="198" y="48" width="206" height="28" rx="5" fill="#0F172A" stroke="#334155"/>
+            <text x="301" y="66" font-size="11" fill="#94A3B8" text-anchor="middle">Na₂S₂O₃、HCl、NaCl：無色透明溶液</text>
+
+            <rect x="198" y="82" width="206" height="28" rx="5" fill="#0F172A" stroke="#334155"/>
+            <text x="301" y="100" font-size="11" fill="#94A3B8" text-anchor="middle">H₂O：溶於大量水溶液中看不出增加</text>
+
+            <rect x="198" y="116" width="206" height="32" rx="5" fill="#422006" stroke="#FBBF24"/>
+            <text x="301" y="136" font-size="12" fill="#FDE047" font-weight="bold" text-anchor="middle">S（硫）：黃色固體沉澱 ➔ 最明顯！</text>
+
+            <text id="sbStageNote" x="301" y="166" font-size="10.5" fill="#CBD5E1" text-anchor="middle">遮住十字的時間越短，反應速率越快！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (完全遮住十字) 產生的「S（硫）」是黃色不溶沉澱，會讓溶液迅速變混濁而遮住瓶底黑十字，肉眼極好判斷！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const crossConfigs = {
+      0: {
+        opacity: 0.0,
+        eyeTag: "溶液澄清・可清楚看見黑十字",
+        note: "剛混合時尚未出現硫沉澱",
+        caption: "(t=0 剛混合) 此時溶液為無色澄清液體，透過瓶底可以清楚看見白紙上的黑色十字。"
+      },
+      1: {
+        opacity: 0.55,
+        eyeTag: "開始混濁・黃色硫微粒逐漸變多",
+        note: "S 沉澱生成越多，十字越模糊",
+        caption: "(硫逐漸生成) 反應進行中，黃色硫固體不斷析出，使原本清澈的溶液變得混濁。"
+      },
+      2: {
+        opacity: 0.96,
+        eyeTag: "黃色 S 沉澱完全遮住「×」記號",
+        note: "記下從混合到看不見十字的時間！",
+        caption: "(完全遮住十字) 產生的「S（硫）」是黃色不溶沉澱，會讓溶液迅速變混濁而遮住瓶底黑十字，肉眼極好判斷！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "溶液反應皆無色透明 ➔ 觀察「S 黃色沉澱」遮住黑十字最方便",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「以肉眼觀察比較快慢」 ➔ 要找有明顯<strong>顏色、氣泡或固體沉澱</strong>變化的物質</li>
+                <li>• 「選項未出現 SO₂ 氣體」 ➔ 只能從四個選項中挑選外觀最明顯的生成物</li>
+                <li>• 「生成物 S（硫）」 ➔ 為不溶於水的<strong>黃色固體沉澱</strong>，可使溶液變混濁遮住底部記號</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                硫代硫酸鈉（Na₂S₂O₃）與鹽酸（HCl）反應會產生刺激性的 SO₂ 氣泡與<strong>黃色硫（S）沉澱</strong>。由於 Na₂S₂O₃、HCl 與生成的 H₂O、NaCl 全部都是無色透明液體，只有<strong>黃色硫（S）沉澱</strong>可用肉眼輕易觀察！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項物質</th>
+                    <th class="p-3 border border-gray-600/60">外觀與狀態</th>
+                    <th class="p-3 border border-gray-600/60 text-center">肉眼觀察便利度</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) Na₂S₂O₃ 的消耗量</td>
+                    <td class="p-3 border border-gray-600/60">無色透明水溶液，看不出減少多少</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不方便</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) HCl 的消耗量</td>
+                    <td class="p-3 border border-gray-600/60">無色透明水溶液，看不出減少多少</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不方便</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(C) S 的生成量</td>
+                    <td class="p-3 border border-gray-600/60">黃色不溶沉澱，溶液迅速變混濁</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 最方便（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) H₂O 的生成量</td>
+                    <td class="p-3 border border-gray-600/60">無色液體，混在原有水溶液中看不出來</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不方便</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・無色難測量",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) Na₂S₂O₃ 的消耗量【錯誤・無色溶液無法肉眼看出消耗】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                Na₂S₂O₃ 水溶液本身是無色透明的，混入鹽酸後無法用肉眼直接看出還剩下多少毫莫耳的 Na₂S₂O₃，因此不適合直接觀察其消耗量。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為「理論上每個反應物消耗速度都跟反應速率有關，所以都能拿來觀察」；沒注意到題目強調的是「<strong>以肉眼觀察比較方便</strong>」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・無色難測量",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) HCl 的消耗量【錯誤・無色酸液無法肉眼判斷】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                鹽酸（HCl）也是無色透明的水溶液，反應過程中無法直接用肉眼看出鹽酸究竟被消耗掉了多少，不如觀察有顏色的沉澱來得直觀。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                雖然化學上可用反應物減少量表示速率，但在實驗現場無法直接用眼睛讀出鹽酸濃度下降了多少。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) S 的生成量【本題正解・黃色硫沉澱肉眼極易觀察】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                反應生成的 <strong>S（硫）</strong>為黃色固體沉澱，會讓溶液立刻變得混濁。實驗時把錐形瓶放在畫有黑「×」記號的白紙上，只要用肉眼觀察<strong>黃色硫沉澱完全遮住十字所需的時間</strong>，就能輕鬆比較反應速率快慢，故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">補充說明</span>
+              <p class="text-lg">此反應也能透過觀察 SO₂ 氣泡產生速率來判斷，但因選項僅列出 S、H₂O、反應物，且 S 沉澱是課本標準實驗指標，故選 (C)。</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・無法分辨",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) H₂O 的生成量【錯誤・水混在溶液中看不出增量】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                硫代硫酸鈉與鹽酸原本就已經配製成大量的水溶液，反應新生成的微量水（H₂O）也是無色液體，混在水中根本無法用肉眼看出增加了多少。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只看方程式右邊找生成物，卻忘記反應本來就在「水」裡面進行，水多一點點肉眼根本察覺不到。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCrossDemo(step) {
+      const cfg = crossConfigs[step];
+      document.getElementById('sulfurMask').setAttribute('opacity', cfg.opacity);
+      document.getElementById('sbEyeTag').textContent = cfg.eyeTag;
+      document.getElementById('sbStageNote').textContent = cfg.note;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      [0, 1, 2].forEach(n => {
+        const b = document.getElementById('sbT' + n);
+        b.className = n === step
+          ? 'text-xs px-2 py-1 rounded bg-amber-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setCrossDemo(opt === 'C' ? 2 : 0);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setCrossDemo(2);
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b09.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setCrossDemo(2);
+    };
+  </script>
+</body>
+</html>

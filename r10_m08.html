@@ -1,0 +1,566 @@
+<!-- 功能：國中理化第 10 回精熟第 8 題互動教學看板（貝殼與鹽酸影響反應速率綜合比較：面積、濃度與溫度） | 產生時間：2026-12-17 15:35 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第8題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 8 題：貝殼與鹽酸反應速率比較</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">實驗題・題組 (8～10 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed mb-3" id="questionText" contenteditable="false">
+          8. 根據上表的實驗條件，試判斷各個實驗產生氣泡的速率，何者最快？（題組情境：小英想利用實驗研究各因素影響反應速率的情形，以 10 公克貝殼與 10 毫升鹽酸設計甲～丁四組條件進行比較，如下表。）
+        </p>
+
+        <!-- 題幹實驗條件表 -->
+        <div class="overflow-x-auto rounded-xl border border-slate-600/70">
+          <table class="w-full text-center text-sm md:text-base border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-slate-100 font-bold">
+                <th class="py-2 px-2.5 border-b border-slate-600/70">反應條件＼編號</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">甲</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">乙</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">丙</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">丁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-700/60">
+                <td class="py-2 px-2.5 font-bold">10公克貝殼</td>
+                <td class="py-2 px-2.5">粉末</td>
+                <td class="py-2 px-2.5">碎片</td>
+                <td class="py-2 px-2.5">粉末</td>
+                <td class="py-2 px-2.5">粉末</td>
+              </tr>
+              <tr class="border-b border-slate-700/60">
+                <td class="py-2 px-2.5 font-bold">10毫升鹽酸</td>
+                <td class="py-2 px-2.5">1M</td>
+                <td class="py-2 px-2.5">1M</td>
+                <td class="py-2 px-2.5">2M</td>
+                <td class="py-2 px-2.5">2M</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold">溫度</td>
+                <td class="py-2 px-2.5">30℃</td>
+                <td class="py-2 px-2.5">30℃</td>
+                <td class="py-2 px-2.5">30℃</td>
+                <td class="py-2 px-2.5">40℃</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">甲</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">粉末・1M・30℃</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">乙</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">最慢(碎片・1M・30℃)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">丙</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">粉末・2M・30℃</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">丁</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(最快・全面優勢)</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>📊</span> 四組條件速率長條圖與三因素評分沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setRateDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 甲</button>
+            <button onclick="setRateDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 乙</button>
+            <button onclick="setRateDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 丙</button>
+            <button onclick="setRateDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(D) 丁</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：四組速率長條排行 -->
+            <rect x="12" y="12" width="184" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="104" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">速率排行：丁 ＞ 丙 ＞ 甲 ＞ 乙</text>
+
+            <text x="24" y="57" font-size="10.5" fill="#CBD5E1" font-weight="bold">甲</text>
+            <rect id="barA" x="48" y="46" width="84" height="15" rx="3" fill="#475569"/>
+            <text x="138" y="57" font-size="9.5" fill="#94A3B8">第 3 快</text>
+
+            <text x="24" y="85" font-size="10.5" fill="#CBD5E1" font-weight="bold">乙</text>
+            <rect id="barB" x="48" y="74" width="52" height="15" rx="3" fill="#475569"/>
+            <text x="106" y="85" font-size="9.5" fill="#94A3B8">最慢</text>
+
+            <text x="24" y="113" font-size="10.5" fill="#CBD5E1" font-weight="bold">丙</text>
+            <rect id="barC" x="48" y="102" width="112" height="15" rx="3" fill="#475569"/>
+            <text x="165" y="113" font-size="9.5" fill="#94A3B8">第 2</text>
+
+            <text x="24" y="141" font-size="10.5" fill="#34D399" font-weight="bold">丁</text>
+            <rect id="barD" x="48" y="130" width="138" height="15" rx="3" fill="#34D399"/>
+
+            <text x="104" y="168" font-size="10" fill="#FDE68A" font-weight="bold" text-anchor="middle">表面積大＋濃度高＋溫度高 ＝ 最快</text>
+
+            <!-- 右側：三因素檢核卡 -->
+            <rect x="206" y="12" width="212" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="312" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(D) 實驗丁：三大優勢全拿</text>
+
+            <rect x="216" y="48" width="192" height="26" rx="5" fill="#0F172A" stroke="#334155"/>
+            <text id="sbF1" x="312" y="65" font-size="10.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">接觸面積：粉末（表面積最大 ⭕）</text>
+
+            <rect x="216" y="80" width="192" height="26" rx="5" fill="#0F172A" stroke="#334155"/>
+            <text id="sbF2" x="312" y="97" font-size="10.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">鹽酸濃度：2M（高濃度 ⭕）</text>
+
+            <rect x="216" y="112" width="192" height="26" rx="5" fill="#0F172A" stroke="#334155"/>
+            <text id="sbF3" x="312" y="129" font-size="10.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">反應溫度：40℃（溫度最高 ⭕）</text>
+
+            <text id="sbVerdict" x="312" y="162" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">結論：產生氣泡速率最快（正解）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (D) 實驗丁同時擁有「粉末（接觸面積最大）」、「2M（濃度最高）」與「40℃（溫度最高）」三項優勢，故產生氣泡速率最快。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const rateConfigs = {
+      A: {
+        title: "(A) 實驗甲：第 3 快",
+        titleCol: "#FBBF24",
+        f1: "接觸面積：粉末（表面積大 ⭕）",
+        f2: "鹽酸濃度：1M（較低 ❌）",
+        f3: "反應溫度：30℃（較低 ❌）",
+        verdict: "結論：輸給丙(2M) 與 丁(2M, 40℃)",
+        verdictCol: "#F87171",
+        caption: "(A) 甲雖為粉末，但鹽酸僅 1M 且溫度只有 30℃，速率慢於丙與丁（只比乙快）。"
+      },
+      B: {
+        title: "(B) 實驗乙：四組中最慢",
+        titleCol: "#F87171",
+        f1: "接觸面積：碎片（表面積最小 ❌）",
+        f2: "鹽酸濃度：1M（較低 ❌）",
+        f3: "反應溫度：30℃（較低 ❌）",
+        verdict: "結論：三項條件皆最不利，速率最慢",
+        verdictCol: "#F87171",
+        caption: "(B) 乙為碎片、1M 鹽酸、30℃，三項加速條件全都沒有優勢，產生氣泡的速率最慢。"
+      },
+      C: {
+        title: "(C) 實驗丙：第 2 快（惜敗於丁）",
+        titleCol: "#FBBF24",
+        f1: "接觸面積：粉末（表面積大 ⭕）",
+        f2: "鹽酸濃度：2M（高濃度 ⭕）",
+        f3: "反應溫度：30℃（低於丁的 40℃ ❌）",
+        verdict: "結論：溫度比丁低 10℃，速率次之",
+        verdictCol: "#F87171",
+        caption: "(C) 丙與丁同為粉末與 2M 鹽酸，但丙的溫度（30℃）低於丁（40℃），因此丙僅排第二快。"
+      },
+      D: {
+        title: "(D) 實驗丁：三大優勢全拿",
+        titleCol: "#34D399",
+        f1: "接觸面積：粉末（表面積最大 ⭕）",
+        f2: "鹽酸濃度：2M（高濃度 ⭕）",
+        f3: "反應溫度：40℃（溫度最高 ⭕）",
+        verdict: "結論：產生氣泡速率最快（正解）",
+        verdictCol: "#34D399",
+        caption: "(D) 實驗丁同時擁有「粉末（接觸面積最大）」、「2M（濃度最高）」與「40℃（溫度最高）」三項優勢，故產生氣泡速率最快。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "接觸面積大（粉末）＋ 濃度高（2M）＋ 溫度高（40℃） ➔ 丁最快！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「產生氣泡的速率，何者最快」 ➔ 同時尋找<strong>粉末、濃度最高、溫度最高</strong>的組別</li>
+                <li>• 「丙與丁條件對照」 ➔ 丙、丁皆為粉末與 2M，但<strong>丁為 40℃ ＞ 丙的 30℃</strong></li>
+                <li>• 「四組速率排序」 ➔ 由快到慢依序為：<strong>丁 ＞ 丙 ＞ 甲 ＞ 乙</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>影響反應速率三大物理條件（本題皆同為貝殼＋鹽酸）：</strong><br>
+                1. <strong>接觸面積：</strong>粉末 ＞ 碎片（增加碰撞機會）。<br>
+                2. <strong>反應物濃度：</strong>2M ＞ 1M（單位體積粒子數更多）。<br>
+                3. <strong>反應溫度：</strong>40℃ ＞ 30℃（粒子動能大且有效碰撞大增）。<br>
+                逐一淘汰：乙(碎片) ＜ 甲(1M) ＜ 丙(30℃) ＜ <strong>丁(粉末＋2M＋40℃)</strong>！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">實驗組別</th>
+                    <th class="p-3 border border-gray-600/60">條件組合</th>
+                    <th class="p-3 border border-gray-600/60 text-center">速率排行</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 甲</td>
+                    <td class="p-3 border border-gray-600/60">粉末、1M、30℃</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">第 3 快</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 乙</td>
+                    <td class="p-3 border border-gray-600/60">碎片、1M、30℃</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">第 4（最慢）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 丙</td>
+                    <td class="p-3 border border-gray-600/60">粉末、2M、30℃</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">第 2 快</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 丁</td>
+                    <td class="p-3 border border-gray-600/60">粉末、2M、40℃</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">第 1 快（正解）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・條件比較",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(A) 甲【非最快・濃度與溫度皆偏低】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不是最快</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                甲雖然使用了表面積較大的貝殼「粉末」，但鹽酸濃度只有 <strong>1M</strong>，溫度也只有 <strong>30℃</strong>，與同樣是粉末的丁（2M、40℃）相比，甲的反應速率明顯較慢。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                比較反應速率時不能只看「粉末」一項條件，必須把接觸面積、濃度與溫度三者一起納入綜合比較。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・條件比較",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 乙【非最快・實為四組最慢】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不是最快</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                乙使用的是「碎片」（表面積最小）、1M 鹽酸（低濃度）與 30℃（較低溫），在所有條件中完全處於劣勢，實際上是四組實驗中產生氣泡<strong>最慢</strong>的一組。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若題目改問「何者產生氣泡的速率最慢？」，答案才會是乙。作答時務必看清題目問「最快」還是「最慢」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・條件比較",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 丙【非最快・溫度低於丁】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不是最快</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                丙與丁同樣使用貝殼粉末和 2M 鹽酸，但丙的反應溫度是 <strong>30℃</strong>，低於丁的 <strong>40℃</strong>。溫度較低使分子動能與碰撞頻率較小，因此丙的速率不如丁快。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                從左往右看表格容易只看到丙的濃度上升成 2M 就急著選丙，卻漏看最右側丁的溫度又比丙高了 10℃。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・三因素綜合比較",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 丁【本題正解・接觸面積×濃度×溫度全面最優】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                接觸面積越大（粉末）、反應物濃度越高（2M）、反應溫度越高（40℃），反應速率就越快。實驗丁在三項條件中皆為最高規格，完全沒有弱項，故產生氣泡速率最快，選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">進階補充：總氣體產量比較</span>
+              <p class="text-lg">若問「反應完全後的二氧化碳總產量」，則取決於限量試劑（10mL 的 2M 鹽酸含較多 HCl），因此丙、丁總產量相等且大於甲、乙！但本題問的是「速率」，故丁大於丙。</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setRateDemo(mode) {
+      const cfg = rateConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbF1').textContent = cfg.f1;
+      document.getElementById('sbF2').textContent = cfg.f2;
+      document.getElementById('sbF3').textContent = cfg.f3;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        const bar = document.getElementById('bar' + k);
+        if (k === mode) {
+          b.className = k === 'D'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+          bar.setAttribute('fill', k === 'D' ? '#34D399' : '#38BDF8');
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+          bar.setAttribute('fill', '#475569');
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setRateDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setRateDemo('D');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m08.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setRateDemo('D');
+    };
+  </script>
+</body>
+</html>

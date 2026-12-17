@@ -1,0 +1,567 @@
+<!-- 功能：國中理化第 10 回精熟第 5 題互動教學看板（放熱可逆反應與溫度／濃度對正逆反應速率與平衡之影響） | 產生時間：2026-12-17 15:35 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第5題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 5 題：放熱可逆反應的平衡與速率</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">講義類題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          5. 某一可逆反應式為「A＋B ⇌ C＋D＋熱」，當此反應達成平衡時，下列敘述何者正確？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">溫度上升時，正、逆反應的速率均會增加</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">溫度下降時，A、B的量會增加</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">右移應減少</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">增加A或B的濃度均會使平衡往左移動</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">應往右移動</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">正、逆反應皆為放熱反應</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">正放逆吸</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔥</span> 「A＋B ⇌ C＋D＋熱」速率與平衡移動儀
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setThermoDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(A) 升溫</button>
+            <button onclick="setThermoDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 降溫</button>
+            <button onclick="setThermoDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 加A/B</button>
+            <button onclick="setThermoDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 熱效應</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：正逆反應速率比較條 -->
+            <rect x="12" y="12" width="184" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbLeftHead" x="104" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">操作：升高溫度（加熱）</text>
+
+            <text x="24" y="58" font-size="10.5" fill="#E2E8F0" font-weight="bold">正反應 (放熱)</text>
+            <rect x="24" y="65" width="156" height="14" rx="4" fill="#1E293B"/>
+            <rect id="sbFwdBar" x="24" y="65" width="112" height="14" rx="4" fill="#38BDF8"/>
+            <text id="sbFwdText" x="24" y="93" font-size="10" fill="#7DD3FC" font-weight="bold">速率加快（↑）</text>
+
+            <text x="24" y="114" font-size="10.5" fill="#E2E8F0" font-weight="bold">逆反應 (吸熱)</text>
+            <rect x="24" y="121" width="156" height="14" rx="4" fill="#1E293B"/>
+            <rect id="sbRevBar" x="24" y="121" width="146" height="14" rx="4" fill="#F59E0B"/>
+            <text id="sbRevText" x="24" y="149" font-size="10" fill="#FBBF24" font-weight="bold">速率加快更多（↑↑）</text>
+
+            <text id="sbShiftDir" x="104" y="169" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">兩者皆增加，平衡向左移動</text>
+
+            <!-- 右側：選項檢核卡 -->
+            <rect x="206" y="12" width="212" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="312" y="36" font-size="12.5" fill="#34D399" font-weight="bold" text-anchor="middle">(A) 升溫使正、逆速率均增加</text>
+
+            <rect x="216" y="48" width="192" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="312" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">升溫 → 所有分子動能變大、碰撞變多</text>
+
+            <rect x="216" y="88" width="192" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="312" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">逆反應(吸熱)增加幅度 ＞ 正反應</text>
+
+            <text id="sbVerdict" x="312" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">判斷結果：⭕ 正確（本題正解）</text>
+            <text id="sbTip" x="312" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">切記：升溫永遠讓正、逆反應同時加快！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (A) 溫度上升時，粒子動能增加，無論正反應還是逆反應的速率都會增加（只是吸熱方向增加得比放熱方向更多）。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const thermoConfigs = {
+      A: {
+        leftHead: "操作：升高溫度（加熱）",
+        fwdW: 112,
+        fwdCol: "#38BDF8",
+        fwdText: "速率加快（↑）",
+        revW: 146,
+        revCol: "#F59E0B",
+        revText: "速率加快更多（↑↑）",
+        shiftDir: "兩者皆增加，平衡向左移動",
+        shiftCol: "#34D399",
+        title: "(A) 升溫使正、逆速率均增加",
+        titleCol: "#34D399",
+        line1: "升溫 → 所有分子動能變大、碰撞變多",
+        line2: "逆反應(吸熱)增加幅度 ＞ 正反應",
+        verdict: "判斷結果：⭕ 正確（本題正解）",
+        verdictCol: "#34D399",
+        tip: "切記：升溫永遠讓正、逆反應同時加快！",
+        caption: "(A) 溫度上升時，粒子動能增加，無論正反應還是逆反應的速率都會增加（只是吸熱方向增加得比放熱方向更多）。"
+      },
+      B: {
+        leftHead: "操作：降低溫度（冷卻）",
+        fwdW: 80,
+        fwdCol: "#38BDF8",
+        fwdText: "速率減慢較少（↓）",
+        revW: 48,
+        revCol: "#F59E0B",
+        revText: "速率減慢較多（↓↓）",
+        shiftDir: "正＞逆，平衡向右移動（A、B減少）",
+        shiftCol: "#FBBF24",
+        title: "(B) 降溫使 A、B 量增加？",
+        titleCol: "#F87171",
+        line1: "降溫移除「熱」，平衡向放熱(右)移",
+        line2: "向右進行 → 消耗 A、B，生成 C、D",
+        verdict: "判斷結果：❌ 錯誤（A、B 應減少）",
+        verdictCol: "#F87171",
+        tip: "把「熱」看成右側生成物即可秒判",
+        caption: "(B) 溫度下降代表減少右側的「熱」，平衡向右（放熱方向）移動，因此左側的 A、B 會被消耗而減少。"
+      },
+      C: {
+        leftHead: "操作：增加 A 或 B 的濃度",
+        fwdW: 144,
+        fwdCol: "#34D399",
+        fwdText: "正反應速率立刻大增（↑↑）",
+        revW: 85,
+        revCol: "#94A3B8",
+        revText: "逆反應速率暫時不變",
+        shiftDir: "正＞逆，平衡向右移動",
+        shiftCol: "#FBBF24",
+        title: "(C) 增加 A 或 B 平衡左移？",
+        titleCol: "#F87171",
+        line1: "增加左側反應物 A 或 B 的濃度",
+        line2: "正反應碰撞增加 → 平衡向右移動",
+        verdict: "判斷結果：❌ 錯誤（應向右移動）",
+        verdictCol: "#F87171",
+        tip: "哪邊變多，平衡就往另一邊躲避",
+        caption: "(C) 增加反應物 A 或 B 的濃度時，正反應速率大於逆反應速率，平衡會向右移動以消耗多餘的 A、B。"
+      },
+      D: {
+        leftHead: "檢核：正、逆反應熱效應",
+        fwdW: 120,
+        fwdCol: "#EF4444",
+        fwdText: "正反應（A+B→C+D+熱）：放熱",
+        revW: 120,
+        revCol: "#38BDF8",
+        revText: "逆反應（C+D+熱→A+B）：吸熱",
+        shiftDir: "同一可逆反應，正逆必一放一吸",
+        shiftCol: "#FBBF24",
+        title: "(D) 正、逆反應皆為放熱？",
+        titleCol: "#F87171",
+        line1: "「＋熱」寫在右邊 → 正反應是放熱",
+        line2: "倒過來進行必把熱吸收 → 逆反應吸熱",
+        verdict: "判斷結果：❌ 錯誤（一放一吸）",
+        verdictCol: "#F87171",
+        tip: "能量守恆：正向放多少熱，逆向就吸多少熱",
+        caption: "(D) 反應式右側有「＋熱」，表示正反應放出熱量（放熱反應），則逆反應必然吸收熱量（吸熱反應）。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "升溫使正、逆速率「同時增加」，且平衡向吸熱方向（左）移動！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「A＋B ⇌ C＋D＋熱」 ➔ 「＋熱」在右側，代表<strong>正反應為放熱、逆反應為吸熱</strong></li>
+                <li>• 「溫度上升」 ➔ 正、逆反應的速率<strong>均會增加</strong>（不是只有吸熱方增加！）</li>
+                <li>• 「溫度下降／增加 A 或 B」 ➔ 兩者都會讓平衡向<strong>右</strong>移動（A、B 減少，C、D 增加）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>必背口訣：升溫「雙增向吸」，降溫「雙減向放」！</strong><br>
+                1. 升溫時，正反應和逆反應的速率<strong>都會變快</strong>，只是吸熱方變快得更多。<br>
+                2. 降溫時，正反應和逆反應的速率<strong>都會變慢</strong>，只是吸熱方變慢得更多，故平衡向放熱方向移動。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">速率與平衡解析</th>
+                    <th class="p-3 border border-gray-600/60 text-center">正誤判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 升溫正逆速率均增</td>
+                    <td class="p-3 border border-gray-600/60">升溫使正、逆反應同時加快</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">⭕ 正確（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 降溫 A、B 量增加</td>
+                    <td class="p-3 border border-gray-600/60">降溫向右（放熱）移，A、B 應減少</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 增 A、B 平衡左移</td>
+                    <td class="p-3 border border-gray-600/60">增加左側反應物，平衡應向右移</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 正逆皆為放熱</td>
+                    <td class="p-3 border border-gray-600/60">正反應放熱、逆反應吸熱</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・溫度與速率",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 溫度上升時，正、逆反應的速率均會增加【本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                升高溫度會讓容器內所有粒子的運動速率與碰撞次數增加，因此無論是放熱的正反應還是吸熱的逆反應，<strong>反應速率都會增加</strong>（逆反應增加幅度更大，使平衡向左移動），故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">高頻考點提醒</span>
+              <p class="text-lg">會考最愛考誘答：「升溫使平衡左移，所以正反應速率變慢？」錯！正反應速率也是變快，只是沒有逆反應變快得那麼多而已。</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・降溫移動方向",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 溫度下降時，A、B的量會增加【錯誤・平衡應向右移】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                反應式將「＋熱」寫在右側，降溫相當於把右側的熱量拿走，平衡會向<strong>放熱方向（向右）</strong>移動來補回熱量。向右移動時會消耗 A 與 B，因此 A、B 的量應該<strong>減少</strong>。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                請將「熱」視為化學式中的一項產物：減少右邊的「熱」，系統就會往右補齊，所以右邊 C、D 增加，左邊 A、B 減少。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・濃度擾動方向",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 增加A或B的濃度均會使平衡往左移動【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                A 和 B 都在反應式的左側，增加 A 或 B 的濃度（若兩者皆為可改變濃度的氣體或溶液溶質），會讓左側粒子碰撞機率增加、正反應速率加快，平衡會向<strong>右</strong>移動（而非向左）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                平衡移動的原則是「哪一側濃度變多，就往另一側消耗移動」：增加左側 → 往右移動；增加右側 → 往左移動。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・吸放熱邏輯",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) 正、逆反應皆為放熱反應【錯誤・正放逆吸】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                根據能量守恆，同一個可逆反應中，正反應（A＋B → C＋D＋熱）為<strong>放熱反應</strong>，則逆反應（C＋D＋熱 → A＋B）就必須吸收熱量，屬於<strong>吸熱反應</strong>，兩者不可能同時放熱。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                判斷技巧：把「＋熱」當作一種物質，寫在箭頭右邊代表向右會產生熱（放熱）；反過來向左進行就必須吃掉熱（吸熱）。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setThermoDemo(mode) {
+      const cfg = thermoConfigs[mode];
+      document.getElementById('sbLeftHead').textContent = cfg.leftHead;
+      const fb = document.getElementById('sbFwdBar');
+      fb.setAttribute('width', String(cfg.fwdW));
+      fb.setAttribute('fill', cfg.fwdCol);
+      document.getElementById('sbFwdText').textContent = cfg.fwdText;
+
+      const rb = document.getElementById('sbRevBar');
+      rb.setAttribute('width', String(cfg.revW));
+      rb.setAttribute('fill', cfg.revCol);
+      document.getElementById('sbRevText').textContent = cfg.revText;
+
+      const sd = document.getElementById('sbShiftDir');
+      sd.textContent = cfg.shiftDir;
+      sd.setAttribute('fill', cfg.shiftCol);
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLine1').textContent = cfg.line1;
+      document.getElementById('sbLine2').textContent = cfg.line2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'A'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setThermoDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setThermoDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m05.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setThermoDemo('A');
+    };
+  </script>
+</body>
+</html>

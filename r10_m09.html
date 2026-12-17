@@ -1,0 +1,596 @@
+<!-- 功能：國中理化第 10 回精熟第 9 題互動教學看板（控制變因法比較接觸面積對氣泡生成速率之關係） | 產生時間：2026-12-17 15:37 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第9題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 9 題：控制變因比較接觸面積</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">實驗題・題組 (8～10 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed mb-3" id="questionText" contenteditable="false">
+          9. 由哪兩項實驗可比較接觸面積與氣泡生成速率的關係？（題組情境：小英想利用實驗研究各因素影響反應速率的情形，以 10 公克貝殼與 10 毫升鹽酸設計甲～丁四組條件進行比較，如下表。）
+        </p>
+
+        <!-- 題幹實驗條件表 -->
+        <div class="overflow-x-auto rounded-xl border border-slate-600/70">
+          <table class="w-full text-center text-sm md:text-base border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-slate-100 font-bold">
+                <th class="py-2 px-2.5 border-b border-slate-600/70">反應條件＼編號</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">甲</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">乙</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">丙</th>
+                <th class="py-2 px-2.5 border-b border-slate-600/70">丁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-700/60">
+                <td class="py-2 px-2.5 font-bold">10公克貝殼</td>
+                <td class="py-2 px-2.5">粉末</td>
+                <td class="py-2 px-2.5">碎片</td>
+                <td class="py-2 px-2.5">粉末</td>
+                <td class="py-2 px-2.5">粉末</td>
+              </tr>
+              <tr class="border-b border-slate-700/60">
+                <td class="py-2 px-2.5 font-bold">10毫升鹽酸</td>
+                <td class="py-2 px-2.5">1M</td>
+                <td class="py-2 px-2.5">1M</td>
+                <td class="py-2 px-2.5">2M</td>
+                <td class="py-2 px-2.5">2M</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 font-bold">溫度</td>
+                <td class="py-2 px-2.5">30℃</td>
+                <td class="py-2 px-2.5">30℃</td>
+                <td class="py-2 px-2.5">30℃</td>
+                <td class="py-2 px-2.5">40℃</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">甲乙</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(僅面積不同)</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">甲丙</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">比較濃度</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">乙丙</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">雙變因違規</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">甲丁</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">雙變因違規</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔍</span> 控制變因雙組比對檢核器（接觸面積）
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setPairDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(A) 甲乙</button>
+            <button onclick="setPairDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 甲丙</button>
+            <button onclick="setPairDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 乙丙</button>
+            <button onclick="setPairDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 甲丁</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：兩組三條件逐列比對 -->
+            <rect x="12" y="12" width="194" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbPairTitle" x="109" y="30" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">比對組合：甲 vs 乙</text>
+
+            <rect x="20" y="42" width="178" height="34" rx="5" fill="#1E293B" stroke="#34D399"/>
+            <text id="sbRow1" x="109" y="63" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">接觸面積：粉末 vs 碎片（唯一差異）</text>
+
+            <rect x="20" y="83" width="178" height="34" rx="5" fill="#1E293B" stroke="#334155"/>
+            <text id="sbRow2" x="109" y="104" font-size="10.5" fill="#CBD5E1" font-weight="bold" text-anchor="middle">鹽酸濃度：1M vs 1M（相同 🔒）</text>
+
+            <rect x="20" y="124" width="178" height="34" rx="5" fill="#1E293B" stroke="#334155"/>
+            <text id="sbRow3" x="109" y="145" font-size="10.5" fill="#CBD5E1" font-weight="bold" text-anchor="middle">反應溫度：30℃ vs 30℃（相同 🔒）</text>
+
+            <!-- 右側：判定卡 -->
+            <rect x="216" y="12" width="202" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="317" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(A) 甲乙：合法實驗對照組</text>
+
+            <rect x="226" y="48" width="182" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="317" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">操縱變因：貝殼接觸面積</text>
+
+            <rect x="226" y="88" width="182" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="317" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">控制變因：濃度 1M、溫度 30℃</text>
+
+            <text id="sbVerdict" x="317" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">判斷結果：⭕ 可比較面積（正解）</text>
+            <text id="sbTip" x="317" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">控制變因原則：一次只能改一個變因</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (A) 甲與乙的鹽酸濃度（1M）與溫度（30℃）完全相同，只有貝殼顆粒（粉末 vs 碎片）不同，符合控制變因法。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const pairConfigs = {
+      A: {
+        pairTitle: "比對組合：甲 vs 乙",
+        pairCol: "#34D399",
+        row1: "接觸面積：粉末 vs 碎片（唯一差異）",
+        row1Col: "#34D399",
+        row2: "鹽酸濃度：1M vs 1M（相同 🔒）",
+        row2Col: "#CBD5E1",
+        row3: "反應溫度：30℃ vs 30℃（相同 🔒）",
+        row3Col: "#CBD5E1",
+        title: "(A) 甲乙：合法實驗對照組",
+        titleCol: "#34D399",
+        line1: "操縱變因：貝殼接觸面積",
+        line2: "控制變因：濃度 1M、溫度 30℃",
+        verdict: "判斷結果：⭕ 可比較面積（正解）",
+        verdictCol: "#34D399",
+        tip: "控制變因原則：一次只能改一個變因",
+        caption: "(A) 甲與乙的鹽酸濃度（1M）與溫度（30℃）完全相同，只有貝殼顆粒（粉末 vs 碎片）不同，符合控制變因法。"
+      },
+      B: {
+        pairTitle: "比對組合：甲 vs 丙",
+        pairCol: "#F87171",
+        row1: "接觸面積：粉末 vs 粉末（相同 🔒）",
+        row1Col: "#CBD5E1",
+        row2: "鹽酸濃度：1M vs 2M（不同）",
+        row2Col: "#FBBF24",
+        row3: "反應溫度：30℃ vs 30℃（相同 🔒）",
+        row3Col: "#CBD5E1",
+        title: "(B) 甲丙：比較的是濃度",
+        titleCol: "#F87171",
+        line1: "操縱變因：鹽酸濃度 (1M vs 2M)",
+        line2: "兩組皆為粉末，無法比較接觸面積",
+        verdict: "判斷結果：❌ 非研究接觸面積",
+        verdictCol: "#F87171",
+        tip: "甲丙比較的是「濃度與速率」的關係",
+        caption: "(B) 甲和丙的貝殼皆為粉末、溫度皆為 30℃，唯一不同的是鹽酸濃度（1M vs 2M），因此用來比較濃度而非接觸面積。"
+      },
+      C: {
+        pairTitle: "比對組合：乙 vs 丙",
+        pairCol: "#F87171",
+        row1: "接觸面積：碎片 vs 粉末（不同 ❌）",
+        row1Col: "#F87171",
+        row2: "鹽酸濃度：1M vs 2M（不同 ❌）",
+        row2Col: "#F87171",
+        row3: "反應溫度：30℃ vs 30℃（相同 🔒）",
+        row3Col: "#CBD5E1",
+        title: "(C) 乙丙：同時改變兩個變因",
+        titleCol: "#F87171",
+        line1: "接觸面積與鹽酸濃度「同時改變」",
+        line2: "無法區分速率加快是誰造成的！",
+        verdict: "判斷結果：❌ 違反控制變因法",
+        verdictCol: "#F87171",
+        tip: "一個實驗組對照不可出現兩個差異",
+        caption: "(C) 乙與丙同時改變了「貝殼顆粒（碎片 vs 粉末）」與「鹽酸濃度（1M vs 2M）」，無法單獨歸因接觸面積的影響。"
+      },
+      D: {
+        pairTitle: "比對組合：甲 vs 丁",
+        pairCol: "#F87171",
+        row1: "接觸面積：粉末 vs 粉末（相同 🔒）",
+        row1Col: "#CBD5E1",
+        row2: "鹽酸濃度：1M vs 2M（不同 ❌）",
+        row2Col: "#F87171",
+        row3: "反應溫度：30℃ vs 40℃（不同 ❌）",
+        row3Col: "#F87171",
+        title: "(D) 甲丁：接觸面積根本相同",
+        titleCol: "#F87171",
+        line1: "兩組皆為粉末，且濃度與溫度全變",
+        line2: "既不能比面積，也違反單一變因原則",
+        verdict: "判斷結果：❌ 兩項條件皆不符",
+        verdictCol: "#F87171",
+        tip: "甲丁的面積一樣、其餘兩項卻都不同",
+        caption: "(D) 甲與丁兩組貝殼皆為粉末（面積沒變），而且濃度與溫度同時改變，完全無法用來比較接觸面積。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "控制變因鐵律：要比較「接觸面積」，就只能讓接觸面積不同（甲乙）！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「比較接觸面積與速率的關係」 ➔ <strong>接觸面積（粉末 vs 碎片）必須不同</strong></li>
+                <li>• 「控制變因原則」 ➔ 其餘條件（<strong>鹽酸濃度</strong>與<strong>溫度</strong>）必須完全相同</li>
+                <li>• 「掃描乙的唯一對照」 ➔ 只有<strong>乙</strong>是碎片，與乙同為 1M、30℃ 的正是<strong>甲</strong>！</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>控制變因速查口訣：「要誰不同，其他全同！」</strong><br>
+                表格中四組實驗只有<strong>乙</strong>採用貝殼「碎片」（其餘甲、丙、丁皆為粉末），因此要比較接觸面積，一定要挑選<strong>乙</strong>搭配另一組「1M、30℃」的實驗——也就是<strong>甲</strong>！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項組合</th>
+                    <th class="p-3 border border-gray-600/60">變動條件分析</th>
+                    <th class="p-3 border border-gray-600/60 text-center">結論判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 甲乙</td>
+                    <td class="p-3 border border-gray-600/60">僅貝殼（粉末 vs 碎片）不同；1M、30℃ 皆同</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">⭕ 比較面積（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 甲丙</td>
+                    <td class="p-3 border border-gray-600/60">僅濃度（1M vs 2M）不同</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">比較濃度</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 乙丙</td>
+                    <td class="p-3 border border-gray-600/60">接觸面積與濃度同時改變</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">兩變因無效對照</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 甲丁</td>
+                    <td class="p-3 border border-gray-600/60">濃度與溫度同時改變（面積相同）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">兩變因無效對照</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・控制變因",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 甲乙【本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                比對甲和乙的實驗條件：貝殼質量同為 10 公克、鹽酸同為 10 毫升 1M、溫度同為 30℃，<strong>唯一不同的變因只有貝殼型態（甲為粉末、乙為碎片）</strong>，因此可以準確比較接觸面積與氣泡生成速率的關係，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">實驗結論延伸</span>
+              <p class="text-lg">實驗結果會發現：甲（粉末）產生氣泡的速率大於乙（碎片），證明固體顆粒越小、接觸面積越大，反應速率越快。</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・變因錯認",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 甲丙【錯誤・比較的是濃度】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                甲和丙都是使用「粉末」狀貝殼（接觸面積相同），且溫度都是 30℃；兩者唯一不同的條件是「鹽酸濃度（1M vs 2M）」，所以甲丙是用來探討<strong>濃度</strong>對反應速率的影響。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                讀表時務必逐列核對「哪一列不同」，不要看到都是粉末就忘記檢查題目要研究的是接觸面積！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・雙變因錯誤",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 乙丙【錯誤・同時改變兩個變因】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                乙（碎片、1M）與丙（粉末、2M）之間，<strong>接觸面積和鹽酸濃度同時都改變了</strong>。即使最後丙比乙快，我們也無法判斷究竟是粉末造成的，還是 2M 濃鹽酸造成的。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                部分同學看到乙是碎片、丙是粉末就直覺選 (C)，卻忽略了兩者的鹽酸濃度分別是 1M 與 2M，沒有控制好「濃度」這個變因。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・雙變因錯誤",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 甲丁【錯誤・面積相同且多變因改變】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                甲和丁兩組的貝殼都是「粉末」，根本沒有改變接觸面積；而且鹽酸濃度（1M vs 2M）與溫度（30℃ vs 40℃）還同時不同，完全不能用於實驗對照比較。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                一組四個實驗（甲乙丙丁）中，只有「甲乙（面積）」、「甲丙（濃度）」、「丙丁（溫度）」是有效的控制變因配對！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPairDemo(mode) {
+      const cfg = pairConfigs[mode];
+      const pt = document.getElementById('sbPairTitle');
+      pt.textContent = cfg.pairTitle;
+      pt.setAttribute('fill', cfg.pairCol);
+
+      const r1 = document.getElementById('sbRow1');
+      r1.textContent = cfg.row1;
+      r1.setAttribute('fill', cfg.row1Col);
+      const r2 = document.getElementById('sbRow2');
+      r2.textContent = cfg.row2;
+      r2.setAttribute('fill', cfg.row2Col);
+      const r3 = document.getElementById('sbRow3');
+      r3.textContent = cfg.row3;
+      r3.setAttribute('fill', cfg.row3Col);
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLine1').textContent = cfg.line1;
+      document.getElementById('sbLine2').textContent = cfg.line2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'A'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setPairDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setPairDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m09.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setPairDemo('A');
+    };
+  </script>
+</body>
+</html>

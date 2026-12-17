@@ -1,0 +1,496 @@
+<!-- 功能：國中理化第 13 回精熟第 1 題互動教學看板（浮體液面下體積比例與密度比關係） | 產生時間：2026-12-12 10:06 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第13回 精熟第1題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 13 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 1 題：浮體液面下體積比例計算</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 11・力與壓力</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">類</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          1. 將密度 0.6 g/cm<sup>3</sup> 的物體放入密度 1.0 g/cm<sup>3</sup> 的水中，若物體與水不會發生反應，則物體會有多少比例的體積在<span class="text-sky-400 underline decoration-2 underline-offset-4">液面下</span>？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-lg md:text-xl font-semibold">1/5</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">數值錯誤</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-lg md:text-xl font-semibold">2/5</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">常見誘答(液面上)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-lg md:text-xl font-bold">3/5</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-lg md:text-xl font-semibold">4/5</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">數值錯誤</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧊</span> 浮體吃水深度互動模擬（D<sub>液</sub>＝1.0）
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setFloatMode('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">D=0.2(1/5)</button>
+            <button onclick="setFloatMode('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">D=0.4(2/5)</button>
+            <button onclick="setFloatMode('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">本題0.6(3/5)</button>
+            <button onclick="setFloatMode('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">D=0.8(4/5)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 水槽 -->
+            <path d="M 24 44 L 24 174 L 172 174 L 172 44" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+            <rect x="26" y="92" width="144" height="80" fill="rgba(56, 189, 248, 0.28)"/>
+            <line x1="26" y1="92" x2="170" y2="92" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 2"/>
+            <text x="150" y="86" font-size="10" fill="#38BDF8" font-weight="bold" text-anchor="end">水面</text>
+
+            <!-- 浮體木塊（總高 80，5等分每格 16） -->
+            <g id="floatBlock" transform="translate(68, 60)">
+              <rect x="0" y="0" width="60" height="80" rx="4" fill="#F59E0B" fill-opacity="0.82" stroke="#FEF3C7" stroke-width="2"/>
+              <line x1="0" y1="16" x2="60" y2="16" stroke="#78350F" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="0" y1="32" x2="60" y2="32" stroke="#78350F" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="0" y1="48" x2="60" y2="48" stroke="#78350F" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="0" y1="64" x2="60" y2="64" stroke="#78350F" stroke-width="1" stroke-dasharray="2 2"/>
+              <text id="blockDText" x="30" y="45" font-size="12" fill="#0F172A" font-weight="900" text-anchor="middle">D=0.6</text>
+            </g>
+
+            <!-- 液面上下比例標記 -->
+            <text id="aboveLabel" x="45" y="78" font-size="10.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">上 2/5</text>
+            <text id="belowLabel" x="45" y="122" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">下 3/5</text>
+
+            <!-- 右側推導板 -->
+            <rect x="186" y="14" width="230" height="162" rx="10" fill="#1E293B" stroke="#475569"/>
+            <text id="sbTitle" x="301" y="38" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">本題 (C)：液面下佔 3/5</text>
+            <rect x="198" y="48" width="206" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEq1" x="301" y="68" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">浮力 B ＝ 物重 W（浮體平衡）</text>
+            <rect x="198" y="88" width="206" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEq2" x="301" y="109" font-size="12" fill="#38BDF8" font-weight="bold" text-anchor="middle">V下 / V總 ＝ D物 / D液 ＝ 0.6 / 1.0</text>
+            <text id="sbRes1" x="301" y="144" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle">液面下 ＝ 3/5（60%）</text>
+            <text id="sbRes2" x="301" y="164" font-size="10.5" fill="#94A3B8" text-anchor="middle">液面上露出 ＝ 1 − 3/5 ＝ 2/5</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (本題正解) D物＝0.6 ＜ D水＝1.0 必為浮體！液面下比例 ＝ D物/D液 ＝ 0.6/1.0 ＝ 3/5。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const floatConfigs = {
+      A: {
+        y: 28, dText: "D=0.2", above: "上 4/5", below: "下 1/5",
+        title: "(A) 僅當 D物＝0.2 才是 1/5", titleColor: "#FB7185",
+        eq2: "V下 / V總 ＝ 0.2 / 1.0 ＝ 1/5",
+        r1: "與本題 D物＝0.6 不符", r2: "吃水太淺，僅沒入 1 格",
+        caption: "若液面下僅佔 1/5（20%），物體密度必須是 0.2 g/cm³，與題目 0.6 g/cm³ 不符。"
+      },
+      B: {
+        y: 44, dText: "D=0.4", above: "上 3/5", below: "下 2/5",
+        title: "(B) 2/5 是本題「液面上」的比例！", titleColor: "#FBBF24",
+        eq2: "露出比例 ＝ 1 − (0.6 / 1.0) ＝ 2/5",
+        r1: "陷阱：題目問的是「液面下」", r2: "若 D物＝0.4 液面下才是 2/5",
+        caption: "最大誘答陷阱！本題 D物＝0.6 時「液面上」露出 2/5，「液面下」沒入 3/5，千萬別看反！"
+      },
+      C: {
+        y: 60, dText: "D=0.6", above: "上 2/5", below: "下 3/5",
+        title: "本題 (C)：液面下佔 3/5", titleColor: "#34D399",
+        eq2: "V下 / V總 ＝ D物 / D液 ＝ 0.6 / 1.0",
+        r1: "液面下 ＝ 3/5（60%）✅", r2: "液面上露出 ＝ 1 − 3/5 ＝ 2/5",
+        caption: "(本題正解) D物＝0.6 ＜ D水＝1.0 必為浮體！液面下比例 ＝ D物/D液 ＝ 0.6/1.0 ＝ 3/5。"
+      },
+      D: {
+        y: 76, dText: "D=0.8", above: "上 1/5", below: "下 4/5",
+        title: "(D) 僅當 D物＝0.8 才是 4/5", titleColor: "#FB7185",
+        eq2: "V下 / V總 ＝ 0.8 / 1.0 ＝ 4/5",
+        r1: "與本題 D物＝0.6 不符", r2: "吃水過深，沒入達 4 格",
+        caption: "若液面下佔 4/5（80%），物體密度必須是 0.8 g/cm³，與題目 0.6 g/cm³ 不符。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "浮體秒殺黃金比例：液面下體積比例 ＝ 物體密度 ÷ 液體密度！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「物體密度 0.6 ＜ 水密度 1.0」 ➔ 必為<strong>浮體</strong>，所受浮力 <strong>B ＝ 物重 W</strong></li>
+                <li>• 「不會發生反應」 ➔ 體積與密度維持不變，可直接套用浮體平衡式</li>
+                <li>• 「在液面下（沒入液體）」 ➔ 求 <strong>V<sub>排開</sub> / V<sub>物體</sub></strong>，務必看清不是問「液面上」</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">一步推導浮體秒殺公式</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. 浮體平衡：<strong>浮力 B ＝ 物重 W</strong><br>
+                2. 展開公式：<strong>V<sub>液面下</sub> × D<sub>液</sub> ＝ V<sub>物體</sub> × D<sub>物</sub></strong><br>
+                3. 移項得黃金比例：<span class="text-amber-400 font-bold">V<sub>液面下</sub> / V<sub>物體</sub> ＝ D<sub>物</sub> / D<sub>液</sub> ＝ 0.6 / 1.0 ＝ 3/5</span>
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">比例部位</th>
+                    <th class="p-3 border border-gray-600/60">公式推導</th>
+                    <th class="p-3 border border-gray-600/60 text-center">本題結果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">液面下（沒入體積）</td>
+                    <td class="p-3 border border-gray-600/60">D<sub>物</sub> / D<sub>液</sub> ＝ 0.6 / 1.0</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 3/5（選 C）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">液面上（露出體積）</td>
+                    <td class="p-3 border border-gray-600/60">1 − (D<sub>物</sub> / D<sub>液</sub>) ＝ 1 − 3/5</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">2/5（誘答 B）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・數值錯誤",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 1/5【錯誤・對應密度為 0.2 g/cm³】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若浮體在水中只有 1/5 的體積沒入液面下，代表 D<sub>物</sub> / 1.0 ＝ 1/5 ＝ 0.2，即物體密度必須是 0.2 g/cm<sup>3</sup>，與題目所給的 0.6 g/cm<sup>3</sup> 不符。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                浮體密度越接近液體密度，沒入水中越深；0.6 已經超過水密度的一半（0.5），因此液面下比例必然超過 1/2，可直接秒刪 (A) 與 (B)！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 2/5【錯誤・這是「液面上」露出的比例！】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                本題算出的沒入比例是 0.6 / 1.0 ＝ <strong>3/5（在液面下）</strong>，而 1 − 3/5 ＝ <strong>2/5 是在液面上露出</strong>的比例。題目明確詢問「在液面下」，因此選 (B) 剛好答反！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                最常見的審題失誤！很多題目會故意改問「露出液面的體積佔多少」，學生背了公式卻沒圈出題幹問「液面下」還是「液面上」，白白送分給出題老師。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 3/5【正確無誤・正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                因 D<sub>物</sub>（0.6）＜ D<sub>水</sub>（1.0），物體浮於水面。<br>
+                浮力 B ＝ 物重 W ➔ V<sub>排開</sub> × D<sub>液</sub> ＝ V<sub>物</sub> × D<sub>物</sub><br>
+                代入數值：V<sub>排開</sub> × 1.0 ＝ V<sub>物</sub> × 0.6<br>
+                移項得：<strong>V<sub>排開</sub> / V<sub>物</sub> ＝ 0.6 / 1.0 ＝ 3/5</strong>，故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">生活實例記憶</span>
+              <p class="text-lg">冰山（密度 0.9）浮在海水（密度約 1.0）中，液面下佔了 0.9/1.0 ＝ <strong>9/10</strong>，水面只露出一角（1/10），正是同一條公式！</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・數值錯誤",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 4/5【錯誤・對應密度為 0.8 g/cm³】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                4/5 ＝ 0.8，代表物體密度須為 0.8 g/cm<sup>3</sup>（例如放入酒精 D＝0.8 時，0.6/0.8＝3/4，也非 4/5）。本題在水中（D＝1.0），0.6 / 1.0 應化簡為 3/5，故 (D) 錯誤。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                小數換分數務必細心：0.6 ＝ 6/10 ＝ 3/5，切勿粗心約分錯誤。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setFloatMode(opt) {
+      const cfg = floatConfigs[opt];
+      document.getElementById('floatBlock').setAttribute('transform', `translate(68, ${cfg.y})`);
+      document.getElementById('blockDText').textContent = cfg.dText;
+      document.getElementById('aboveLabel').textContent = cfg.above;
+      document.getElementById('belowLabel').textContent = cfg.below;
+
+      const tEl = document.getElementById('sbTitle');
+      tEl.textContent = cfg.title;
+      tEl.setAttribute('fill', cfg.titleColor);
+      document.getElementById('sbEq2').textContent = cfg.eq2;
+      document.getElementById('sbRes1').textContent = cfg.r1;
+      document.getElementById('sbRes2').textContent = cfg.r2;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === opt
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setFloatMode(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setFloatMode('C');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r13_m01.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setFloatMode('C');
+    };
+  </script>
+</body>
+</html>

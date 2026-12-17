@@ -1,0 +1,516 @@
+<!-- 功能：國中理化第 13 回基礎第 2 題互動教學看板（流沙單腳與雙腳接觸面積與壓力關係） | 產生時間：2026-12-11 22:17 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第13回 基礎第2題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 13 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 2 題：單腳拔起與壓力變化（P＝F／A）</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 11・力與壓力</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          2. 小偉去撒哈拉沙漠旅遊，一不小心兩腳陷入流沙中，當他一隻腳拔起時，另一隻腳卻陷得更深，試問造成另一隻腳陷得更深的主要原因為下列何者？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">接觸面積減少，壓力減少</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">正反比誤判</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">接觸面積減少，壓力增加</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">重量增加，壓力減少</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">體重不變</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">重量增加，壓力增加</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">體重不變</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🏜️</span> 雙腳 vs. 單腳壓力（P＝F／A）沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setStance('two')" id="sbTwo" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">雙腳站立</button>
+            <button onclick="setStance('one')" id="sbOne" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">單腳站立（拔起一腳）</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側流沙與腳步模擬 -->
+            <rect x="14" y="10" width="166" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <!-- 流沙層 -->
+            <rect x="16" y="108" width="162" height="70" rx="6" fill="#D97706" opacity="0.35"/>
+            <line x1="16" y1="108" x2="178" y2="108" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="97" y="168" font-size="10.5" fill="#FCD34D" text-anchor="middle">流沙表面與下陷深度</text>
+
+            <!-- 身體重量向下箭頭 -->
+            <rect x="67" y="22" width="60" height="26" rx="6" fill="#38BDF8" opacity="0.25" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="97" y="39" font-size="11" fill="#E0F2FE" font-weight="bold" text-anchor="middle">體重 F 不變</text>
+
+            <!-- 左腳（支撐腳） -->
+            <rect id="leftLeg" x="58" y="54" width="24" height="84" rx="5" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"/>
+            <text id="leftLegTxt" x="70" y="96" font-size="10" fill="#0F172A" font-weight="bold" text-anchor="middle">左腳</text>
+
+            <!-- 右腳（可拔起） -->
+            <rect id="rightLeg" x="112" y="54" width="24" height="34" rx="5" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text id="rightLegTxt" x="124" y="75" font-size="10" fill="#0F172A" font-weight="bold" text-anchor="middle">拔起</text>
+
+            <!-- 右側公式與數值面板 -->
+            <rect x="192" y="10" width="224" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="304" y="34" font-size="14" fill="#FB923C" font-weight="bold" text-anchor="middle">單腳站立：接觸面積減半！</text>
+
+            <rect x="204" y="46" width="200" height="30" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbForce" x="304" y="65" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">正向力 F ＝ 體重（維持不變）</text>
+
+            <rect x="204" y="84" width="200" height="30" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbArea" x="304" y="103" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">接觸面積 A ＝ 1 隻腳（減半）</text>
+
+            <rect x="204" y="122" width="200" height="32" rx="6" fill="#0F172A" stroke="#FB923C"/>
+            <text id="sbPressure" x="304" y="142" font-size="12" fill="#FB923C" font-weight="bold" text-anchor="middle">壓力 P ＝ F／A → 變為 2 倍！</text>
+
+            <text id="sbResult" x="304" y="170" font-size="10.5" fill="#CBD5E1" text-anchor="middle">面積越小、壓力越大 → 陷得越深</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (單腳站立) 小偉總重量不變，但接觸面積剩下一半，因此作用於流沙的壓力變為原本的 2 倍，導致陷得更深。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const stanceConfigs = {
+      two: {
+        leftH: 64,
+        rightH: 64,
+        rightFill: "#38BDF8",
+        rightDash: "none",
+        rightTxt: "右腳",
+        rightTxtY: 96,
+        title: "雙腳站立：兩腳共同分擔體重",
+        titleColor: "#38BDF8",
+        area: "接觸面積 A ＝ 2 隻腳（較大）",
+        pressure: "壓力 P ＝ F／(2A) → 壓力較小",
+        pressureColor: "#34D399",
+        result: "接觸面積較大 → 下陷深度較淺",
+        caption: "(雙腳站立) 體重平均分散在兩隻腳底，接觸面積較大，壓力較小，下陷深度較淺。"
+      },
+      one: {
+        leftH: 88,
+        rightH: 34,
+        rightFill: "#94A3B8",
+        rightDash: "3,2",
+        rightTxt: "拔起",
+        rightTxtY: 75,
+        title: "單腳站立：接觸面積減半！",
+        titleColor: "#FB923C",
+        area: "接觸面積 A ＝ 1 隻腳（減少）",
+        pressure: "壓力 P ＝ F／A → 壓力變 2 倍！",
+        pressureColor: "#FB923C",
+        result: "面積越小、壓力越大 → 陷得更深",
+        caption: "(單腳站立) 小偉總重量不變，但接觸面積剩下一半，因此作用於流沙的壓力變為原本的 2 倍，導致陷得更深。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "正向力（體重）固定時，壓力與接觸面積成反比",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「一隻腳拔起」 ➔ 支撐身體的<strong>接觸面積 A 減少</strong>（由雙腳變單腳）</li>
+                <li>• 「同一個人（小偉）」 ➔ 身體總重量（正向力 <strong>F</strong>）<strong>維持不變</strong></li>
+                <li>• 「陷得更深」 ➔ 地面承受的<strong>壓力 P（＝ F／A）變大</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>壓力公式：</strong>P ＝ F ÷ A（正向力除以接觸面積）。<br>
+                2. <strong>控制變因分析：</strong>拔起一隻腳並不會讓體重變重，因此 F 固定；接觸面積 A 減半，故壓力 P 變大（反比關係）。<br>
+                3. <strong>生活延伸：</strong>陷入流沙或雪地時應「平躺」增加接觸面積，才能減小壓力避免下陷。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">科學核對（P ＝ F／A）</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 接觸面積減少，壓力減少</td>
+                    <td class="p-3 border border-gray-600/60">面積與壓力成反比，面積減少壓力應增加</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 接觸面積減少，壓力增加</td>
+                    <td class="p-3 border border-gray-600/60">體重不變，單腳接觸面積減小，壓力變大</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 重量增加，壓力減少</td>
+                    <td class="p-3 border border-gray-600/60">體重未增加，且壓力並非減少</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 重量增加，壓力增加</td>
+                    <td class="p-3 border border-gray-600/60">小偉的總重量沒有增加，改變的是面積</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 面積與壓力正反比誤判【錯誤・面積越小壓力越大】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                依壓力定義 <strong>P ＝ F ÷ A</strong>，接觸面積 A 在分母。當總重量 F 不變時，接觸面積減少（分母變小），算出的壓力 P 應該<strong>增加</strong>而非減少；而且壓力若減少，腳應該不會陷得更深。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                容易受直覺「變少就跟著變少」影響而誤選，記得用「穿高跟鞋踩到人比平底鞋更痛」來秒記：面積越小，壓力越大！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 單腳面積減少使壓力倍增【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                當小偉拔起一隻腳時，全身的重量（正向力 F）全部集中在另一隻腳上。由於總重量不變，但與流沙的<strong>接觸面積 A 減為原本的一半</strong>，依據 P ＝ F ÷ A，單位面積承受的<strong>壓力 P 增加為原來的 2 倍</strong>，所以另一隻腳會陷得更深，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">公式推導速記</span>
+              <p class="text-lg">F 固定，A 變為 1／2 ➔ P ＝ F ÷ (A／2) ＝ 2 × (F／A)（壓力加倍）</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 重量與壓力判斷雙錯【錯誤・總重量不變且壓力增加】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                拔起一隻腳並不會讓小偉的體重突然增加，而且壓力若減少，腳只會更穩定而不會陷得更深，前後兩句敘述皆不符合事實。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                未釐清「身體總重量（F）」與「壓力（P）」的差別，且將陷得更深與壓力減少混為一談。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) 誤認體重增加【錯誤・改變的是接觸面積】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                小偉站在流沙中拔起一隻腳，並沒有多背重物，因此<strong>總重量沒有增加</strong>！壓力增加的真正原因是「接觸面積變小」，而非重量增加。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                單腳支撐時會「感覺另一隻腳承受變重」，其實那是單腳分擔的比例變高（等同接觸面積減半），人的總體重本身並未改變！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setStance(mode) {
+      const cfg = stanceConfigs[mode];
+      document.getElementById('leftLeg').setAttribute('height', cfg.leftH);
+      const rLeg = document.getElementById('rightLeg');
+      rLeg.setAttribute('height', cfg.rightH);
+      rLeg.setAttribute('fill', cfg.rightFill);
+      rLeg.setAttribute('stroke-dasharray', cfg.rightDash);
+
+      const rTxt = document.getElementById('rightLegTxt');
+      rTxt.textContent = cfg.rightTxt;
+      rTxt.setAttribute('y', cfg.rightTxtY);
+
+      const tEl = document.getElementById('sbTitle');
+      tEl.textContent = cfg.title;
+      tEl.setAttribute('fill', cfg.titleColor);
+
+      document.getElementById('sbArea').textContent = cfg.area;
+      const pEl = document.getElementById('sbPressure');
+      pEl.textContent = cfg.pressure;
+      pEl.setAttribute('fill', cfg.pressureColor);
+
+      document.getElementById('sbResult').textContent = cfg.result;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      document.getElementById('sbTwo').className = mode === 'two'
+        ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      document.getElementById('sbOne').className = mode === 'one'
+        ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (opt === 'B') setStance('one');
+      else setStance('two');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setStance('one');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r13_b02.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setStance('one');
+    };
+  </script>
+</body>
+</html>

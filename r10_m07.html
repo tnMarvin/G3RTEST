@@ -1,0 +1,515 @@
+<!-- 功能：國中理化第 10 回精熟第 7 題互動教學看板（密閉瓶打開塞子後氣體逸出之平衡移動） | 產生時間：2026-12-17 15:35 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 精熟第7題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 10 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 7 題：打開瓶塞後的平衡破壞</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">題組 (6～7 題)</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          7. 承上題，此時若將塞子打開，會有何種現象發生？（題組情境：在密閉的瓶子裡置入大理岩與鹽酸，發現有氣泡生成，一段時間後，仍有大理岩碎塊殘留，但氣泡不再產生。）
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">又有氣泡生成</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(平衡右移)</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">大理岩的量增多</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">消耗而減少</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">逆反應停止</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">僅速率減慢</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">沒有變化</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">氣體會逸出</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🍾</span> 拔塞前後「密閉平衡 ➔ 開放右移」沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setCapDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(A) 再冒泡</button>
+            <button onclick="setCapDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 大理岩</button>
+            <button onclick="setCapDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 逆反應</button>
+            <button onclick="setCapDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 變化?</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：拔塞對照圖 -->
+            <rect x="12" y="12" width="174" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="99" y="30" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">打開塞子（開放系統）</text>
+
+            <!-- 飄離瓶口的 CO2 -->
+            <text x="99" y="48" font-size="10.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">⬆ CO₂ 大量溢出</text>
+            <path d="M84 56 L84 74 L48 138 Q44 146 54 146 L144 146 Q154 146 150 138 L114 74 L114 56" fill="none" stroke="#CBD5E1" stroke-width="2.2"/>
+            <path d="M64 110 L134 110 L148 138 Q151 144 144 144 L54 144 Q47 144 50 138 Z" fill="#1D4ED8" opacity="0.45"/>
+            <!-- 大理岩與氣泡 -->
+            <polygon points="72,138 84,130 94,140" fill="#E2E8F0"/>
+            <polygon points="100,140 110,130 120,139" fill="#CBD5E1"/>
+            <circle cx="88" cy="120" r="3" fill="#34D399"/>
+            <circle cx="96" cy="102" r="3.5" fill="#34D399"/>
+            <circle cx="106" cy="86" r="3" fill="#34D399"/>
+            <text x="99" y="167" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">正反應速率 ＞ 逆反應速率</text>
+
+            <!-- 右側：選項檢核卡 -->
+            <rect x="196" y="12" width="222" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="307" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(A) 又有氣泡生成</text>
+
+            <rect x="206" y="48" width="202" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="307" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">打開塞子 → CO₂ 氣體濃度下降</text>
+
+            <rect x="206" y="88" width="202" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="307" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">平衡向右移動 → 繼續產生 CO₂</text>
+
+            <text id="sbVerdict" x="307" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">判斷結果：⭕ 正確（本題正解）</text>
+            <text id="sbTip" x="307" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">剩餘大理岩與鹽酸再度反應冒泡</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (A) 打開塞子使瓶內 CO₂ 氣體逸出、逆反應速率大幅下降，此時正反應速率大於逆反應速率，平衡向右移動而又有氣泡生成。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const capConfigs = {
+      A: {
+        title: "(A) 又有氣泡生成",
+        titleCol: "#34D399",
+        line1: "打開塞子 → CO₂ 氣體濃度下降",
+        line2: "平衡向右移動 → 繼續產生 CO₂",
+        verdict: "判斷結果：⭕ 正確（本題正解）",
+        verdictCol: "#34D399",
+        tip: "剩餘大理岩與鹽酸再度反應冒泡",
+        caption: "(A) 打開塞子使瓶內 CO₂ 氣體逸出、逆反應速率大幅下降，此時正反應速率大於逆反應速率，平衡向右移動而又有氣泡生成。"
+      },
+      B: {
+        title: "(B) 大理岩的量增多？",
+        titleCol: "#F87171",
+        line1: "平衡向右移動消耗大理岩 (CaCO₃)",
+        line2: "剩餘的碎塊繼續反應 → 質量減少",
+        verdict: "判斷結果：❌ 錯誤（量應減少）",
+        verdictCol: "#F87171",
+        tip: "除非加壓迫使左移，否則大理岩不會變多",
+        caption: "(B) 打開瓶蓋後平衡向右移動，殘留的大理岩會持續與鹽酸反應，因此大理岩的量會減少而非增多。"
+      },
+      C: {
+        title: "(C) 逆反應停止？",
+        titleCol: "#F87171",
+        line1: "氣體逸散使逆反應速率「減慢」",
+        line2: "溶液中仍有少許 CO₂，逆反應未停止",
+        verdict: "判斷結果：❌ 錯誤（不會完全停止）",
+        verdictCol: "#F87171",
+        tip: "只要「正＞逆」就會產生淨氣泡",
+        caption: "(C) 打開塞子使逆反應速率減小（小於正反應速率），但不會立刻停止（只是來不及補回逸出的氣體）。"
+      },
+      D: {
+        title: "(D) 沒有變化？",
+        titleCol: "#F87171",
+        line1: "原先之所以停住是因為「密閉加壓」",
+        line2: "開蓋後密閉條件破壞 → 平衡必移動",
+        verdict: "判斷結果：❌ 錯誤（會再度冒泡）",
+        verdictCol: "#F87171",
+        tip: "就像打開汽水瓶蓋會立刻冒氣泡！",
+        caption: "(D) 瓶內仍有大理岩殘留，原本是因為密閉達到平衡才沒氣泡；一打開塞子打破平衡，就會繼續反應冒氣泡。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "打開塞子使 CO₂ 溢出 ➔ 平衡向右移動，再度產生氣泡！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「承上題，仍有大理岩殘留」 ➔ 代表反應物還沒用完，先前是因為<strong>密閉達平衡</strong>才暫停冒泡</li>
+                <li>• 「將塞子打開」 ➔ 相當於<strong>移除右側產物 CO₂ 氣體</strong>，打破原本的動態平衡</li>
+                <li>• 「CO₂ 溢出」 ➔ 逆反應速率減小、<strong>正反應速率＞逆反應速率</strong>，反應繼續向右冒泡</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>反應式：CaCO₃ ＋ 2H⁺ ⇌ Ca²⁺ ＋ CO₂↑ ＋ H₂O</strong><br>
+                打開塞子等同於「開汽水瓶蓋」：原本被壓在瓶內的 CO₂ 大量逸出，生成物濃度降低，導致<strong>正反應速率＞逆反應速率</strong>，平衡向右移動，再度冒出大量氣泡，直到鹽酸或大理岩耗盡為止！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">科學推導</th>
+                    <th class="p-3 border border-gray-600/60 text-center">正誤判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 又有氣泡生成</td>
+                    <td class="p-3 border border-gray-600/60">CO₂ 逸出使平衡右移，再度冒泡</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">⭕ 正確（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 大理岩的量增多</td>
+                    <td class="p-3 border border-gray-600/60">向右移動會消耗大理岩，量應減少</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 逆反應停止</td>
+                    <td class="p-3 border border-gray-600/60">逆反應速率減小（小於正反應），非停止</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 沒有變化</td>
+                    <td class="p-3 border border-gray-600/60">密閉條件破壞，反應立刻向右進行</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・平衡破壞",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 又有氣泡生成【本題正解】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                打開瓶塞後，瓶內累積的二氧化碳氣體迅速向外逸出，使逆反應速率大幅小於正反應速率，平衡向<strong>右</strong>移動；瓶底殘留的大理岩繼續與鹽酸反應，因此會觀察到<strong>又有氣泡生成</strong>，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">生活類比（汽水開瓶）</span>
+              <p class="text-lg">未開瓶的碳酸飲料內「H₂CO₃ ⇌ H₂O＋CO₂」處於平衡，看不到氣泡；一開蓋使 CO₂ 逸出，平衡向右移動就會立刻湧出大量氣泡！</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・物質增減",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 大理岩的量增多【錯誤・應消耗減少】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                大理岩（CaCO₃）位於反應式的左側。打開塞子後平衡向<strong>右</strong>移動，左側的大理岩會持續被消耗變成右側的物質，因此大理岩的量只會<strong>減少</strong>，不可能變多。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                大理岩與鹽酸在開放系統下，會一直反應直到其中一種反應物完全耗盡才會真正停止（屬於不可逆的外觀）。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・速率概念",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 逆反應停止【錯誤・仍存在但小於正反應】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                打開塞子使 CO₂ 濃度降低，逆反應速率是「<strong>大幅減慢</strong>（小於正反應速率）」，但水溶液中依然溶有少量二氧化碳與鈣離子，逆反應並沒有完全停止。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                科學敘述中出現「完全停止」、「速率為零」時要特別警覺！在化學平衡移動過程中，速率通常是「變快或變慢」，極少直接歸零。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・迷思誘答",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 沒有變化【錯誤・誤以為反應物已耗盡】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心科學漏洞</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若只是在一般燒杯反應完畢，打開蓋子確實沒變化；但本題是在「密閉瓶」內因為 CO₂ 氣壓累積而達成的平衡，只要打開塞子讓氣體逸出，系統就會立刻重新發生反應。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「沒有氣泡」不代表裡面已經沒有鹽酸或大理岩，在密閉容器中往往是因為達成平衡，所以開蓋就會恢復冒泡。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCapDemo(mode) {
+      const cfg = capConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbLine1').textContent = cfg.line1;
+      document.getElementById('sbLine2').textContent = cfg.line2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'A'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setCapDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setCapDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_m07.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setCapDemo('A');
+    };
+  </script>
+</body>
+</html>

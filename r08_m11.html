@@ -1,0 +1,478 @@
+<!-- 功能：國中理化第 8 回精熟第 11 題互動教學看板（不加蓋錐形瓶中大理岩與稀鹽酸反應之電子秤讀數變化） | 產生時間：2026-12-14 21:30 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第8回 精熟第11題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 8 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 11 題：開放系統產氣的質量變化</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊（完整還原 11~12 題組共用情境） -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 7・質量守恆實驗（題組 11～12）</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          11. 反應過程中，電子秤上的數字會如何變化？<br><span class="text-sm md:text-base font-normal text-sky-400">【共用情境：將「不加蓋」錐形瓶（內含大理岩碎片與立著裝有稀鹽酸的試管）放在電子秤上，秤得總質量為 251.28 公克。接著傾倒試管使稀鹽酸流出與大理岩混合，觀察電子秤質量變化直到穩定（不考慮蒸發現象）。】</span>
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">越來越小，最後維持穩定</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解（CO₂ 逸散）</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">越來越大，最後維持穩定</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">氣體跑出不會變重</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">一直維持在251.28公克</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">加蓋密閉才會不變</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">忽大忽小</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">不會突然變重</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚗️</span> 開放式 vs. 密閉式電子秤實驗沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setLab('before')" id="sbBefore" class="text-xs px-2 py-1 rounded bg-gray-700 text-white font-bold">傾倒前</button>
+            <button onclick="setLab('open')" id="sbOpen" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">不加蓋（本題）</button>
+            <button onclick="setLab('closed')" id="sbClosed" class="text-xs px-2 py-1 rounded bg-gray-700 text-white font-bold">對照：加蓋密閉</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="10" y="10" width="410" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="svgTitle" x="215" y="32" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">不加蓋傾倒混合 ➔ CO₂ 氣體不斷逸散，讀數漸減後穩定！</text>
+
+            <!-- 錐形瓶與電子秤 -->
+            <polygon points="86,62 114,62 138,124 62,124" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+            <rect id="svgCap" x="82" y="54" width="36" height="8" rx="2" fill="#F59E0B" opacity="0"/>
+            <!-- 氣泡逸散箭頭 -->
+            <text id="svgGas" x="100" y="52" font-size="11.5" fill="#FB7185" font-weight="bold" text-anchor="middle">↑ CO₂ 逸散 ↑</text>
+            <!-- 電子秤底座 -->
+            <rect x="44" y="126" width="112" height="36" rx="6" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+            <rect x="56" y="133" width="88" height="22" rx="4" fill="#020617"/>
+            <text id="svgScale" x="100" y="149" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">251.28 ↓</text>
+
+            <!-- 右側說明卡 -->
+            <rect x="176" y="50" width="228" height="112" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+            <text id="svgL1" x="190" y="76" font-size="13" fill="#FBBF24" font-weight="bold">系統狀態：不加蓋（開放系統）</text>
+            <text id="svgL2" x="190" y="100" font-size="12.5" fill="#E2E8F0">反應：大理岩＋稀鹽酸 ➔ CO₂↑</text>
+            <text id="svgL3" x="190" y="124" font-size="12.5" fill="#34D399" font-weight="bold">讀數變化：越來越小 → 穩定</text>
+            <text id="svgL4" x="190" y="148" font-size="11.5" fill="#94A3B8">（仍遵守質量守恆，只是氣體跑走了）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          【不加蓋（本題）】生成的 CO₂ 氣體從瓶口逸散至空氣中，電子秤數字越來越小，直到反應結束後維持穩定！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const labConfigs = {
+      before: {
+        title: "傾倒前：稀鹽酸與大理岩尚未接觸，總質量固定為 251.28g",
+        titleColor: "#38BDF8",
+        capOpacity: "0",
+        gasText: "",
+        scale: "251.28 g",
+        l1: "系統狀態：尚未混合（未反應）",
+        l2: "稀鹽酸在立著的試管內",
+        l3: "讀數變化：固定顯示 251.28g",
+        l4: "（傾倒試管後才會開始產氣）",
+        caption: "【傾倒前】試管尚未傾倒，大理岩與稀鹽酸未混合，電子秤靜止顯示 251.28 公克。"
+      },
+      open: {
+        title: "不加蓋傾倒混合 ➔ CO₂ 氣體不斷逸散，讀數漸減後穩定！",
+        titleColor: "#34D399",
+        capOpacity: "0",
+        gasText: "↑ CO₂ 逸散 ↑",
+        scale: "251.28 ↓",
+        l1: "系統狀態：不加蓋（開放系統）",
+        l2: "反應：大理岩＋稀鹽酸 ➔ CO₂↑",
+        l3: "讀數變化：越來越小 → 穩定",
+        l4: "（仍遵守質量守恆，只是氣體跑走了）",
+        caption: "【不加蓋（本題）】生成的 CO₂ 氣體從瓶口逸散至空氣中，電子秤數字越來越小，直到反應結束後維持穩定！"
+      },
+      closed: {
+        title: "對照組（若加蓋密閉）➔ CO₂ 留在瓶內，讀數一直維持 251.28g！",
+        titleColor: "#FBBF24",
+        capOpacity: "1",
+        gasText: "CO₂ 留瓶內",
+        scale: "251.28 g",
+        l1: "系統狀態：加蓋（密閉系統）",
+        l2: "CO₂ 無法逸散，全留在瓶中",
+        l3: "讀數變化：始終維持 251.28g",
+        l4: "（本題題幹強調「不加蓋」，勿選 C！）",
+        caption: "【加蓋對照】只有加蓋密閉防止 CO₂ 逸散，讀數才會一直維持 251.28g；本題明確寫「不加蓋」！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "大理岩＋稀鹽酸產生 CO₂ 氣體，且「不加蓋」➔ 氣體逸散，讀數越來越小最後穩定！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「不加蓋錐形瓶」 ➔ 屬於<strong>開放系統</strong>，只要有氣體生成就會跑出瓶外！</li>
+                <li>• 「大理岩碎片（CaCO₃）＋ 稀鹽酸（HCl）」 ➔ 反應產生<strong>二氧化碳（CO₂）氣體</strong></li>
+                <li>• 「氣體持續逸散 → 反應結束」 ➔ 電子秤讀數<strong>越來越小，最後維持穩定</strong>（選 A！）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">超級重要觀念澄清：這樣還有遵守質量守恆嗎？</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>有！絕對有遵守質量守恆定律！</strong><br>
+                電子秤讀數變小，並不是質量憑空消失，而是因為「不加蓋」讓生成的 <strong>CO₂ 氣體逸散到空氣中</strong>，電子秤沒秤到跑走的氣體罷了！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">實驗條件</th>
+                    <th class="p-3 border border-gray-600/60 text-center">產生的 CO₂ 去向</th>
+                    <th class="p-3 border border-gray-600/60 text-center">電子秤讀數變化</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">不加蓋（本題）</td>
+                    <td class="p-3 border border-gray-600/60 text-center">逸散至空氣中</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">越來越小，最後穩定 ✅ (A)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">加蓋密閉（對照）</td>
+                    <td class="p-3 border border-gray-600/60 text-center">被鎖在錐形瓶內</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">一直維持 251.28 公克</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 越來越小，最後維持穩定【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                大理岩（主要成分 CaCO₃）與稀鹽酸（HCl）反應會產生 <strong>CO₂ 氣體</strong>。由於錐形瓶不加蓋，CO₂ 會不斷逸散至空氣中，使秤盤上的總質量<strong>越來越小</strong>，直到反應完全結束不再產氣後，讀數就會<strong>維持穩定</strong>，故選 (A)。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 越來越大，最後維持穩定【錯誤・不會吸收空氣變重】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                此反應是「產生氣體往外跑」，而不是像鋼絲絨生鏽或鎂帶燃燒那樣「吸收空氣中的氧氣」，因此秤盤質量只會減少，不會變大！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把「金屬在空氣中氧化變重」的現象錯套在大理岩加鹽酸產氣的實驗上。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 一直維持在251.28公克【錯誤・題目是不加蓋！】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只有<strong>加蓋（密閉系統）</strong>讓二氧化碳留在瓶內，電子秤讀數才會一直維持 251.28 公克！本題明確寫「不加蓋錐形瓶」，CO₂ 會跑掉，讀數必然下降。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                背了「化學反應遵守質量守恆 ➔ 質量不變」，就沒看清題幹的「<strong>不加蓋</strong>」三個字而直接掉進陷阱！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 忽大忽小【錯誤・氣體單向逸散】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                反應產生的 CO₂ 氣體是單向持續離開錐形瓶，不會再跑回瓶裡增加質量，因此電子秤讀數會單調遞減直到反應停止，不會忽大忽小。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setLab(mode) {
+      const cfg = labConfigs[mode];
+      const t = document.getElementById('svgTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleColor);
+      document.getElementById('svgCap').setAttribute('opacity', cfg.capOpacity);
+      document.getElementById('svgGas').textContent = cfg.gasText;
+      document.getElementById('svgScale').textContent = cfg.scale;
+      document.getElementById('svgL1').textContent = cfg.l1;
+      document.getElementById('svgL2').textContent = cfg.l2;
+      document.getElementById('svgL3').textContent = cfg.l3;
+      document.getElementById('svgL4').textContent = cfg.l4;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      const map = { before: 'sbBefore', open: 'sbOpen', closed: 'sbClosed' };
+      Object.keys(map).forEach(k => {
+        const b = document.getElementById(map[k]);
+        b.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setLab(opt === 'C' ? 'closed' : 'open');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setLab('open');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r08_m11.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setLab('open');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!-- 功能：國中理化第 10 回基礎第 20 題互動教學看板（飽和冰糖水溶液的溶解與析出動態平衡） | 產生時間：2026-12-16 15:21 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第20題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 20 題：飽和冰糖水的溶解平衡</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          20. 在水中加入冰糖，充分攪拌後，發現杯底仍有未溶解的糖沉澱，則下列敘述何者<span class="text-rose-400 underline decoration-2 underline-offset-4">錯誤</span>？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">溶液已達飽和</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">冰糖不再溶解</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(敘述錯誤)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">沉澱的糖可能是溶解後又析出所產生的</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">溶液已達動態平衡</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">正確敘述</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧊</span> 飽和糖水「溶解 ⇌ 析出」微觀平衡沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setSugarDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 已飽和</button>
+            <button onclick="setSugarDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(B) 停止溶解?</button>
+            <button onclick="setSugarDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 溶解又析出</button>
+            <button onclick="setSugarDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 動態平衡</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：杯底沉澱與雙向分子交換 -->
+            <rect x="14" y="12" width="176" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="102" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">微觀視角：溶解 ⇌ 析出</text>
+
+            <path d="M46 44 L46 144 Q46 154 56 154 L148 154 Q158 154 158 144 L158 44" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+            <rect x="49" y="70" width="106" height="81" rx="4" fill="#1E3A8A" opacity="0.4"/>
+
+            <!-- 杯中糖分子 -->
+            <circle cx="72" cy="86" r="4.5" fill="#FBBF24"/>
+            <circle cx="132" cy="84" r="4.5" fill="#FBBF24"/>
+            <circle cx="102" cy="96" r="4.5" fill="#FBBF24"/>
+
+            <!-- 雙向交換箭頭 -->
+            <text x="74" y="120" font-size="11" fill="#34D399" font-weight="bold">⬆ 溶解</text>
+            <text x="108" y="120" font-size="11" fill="#38BDF8" font-weight="bold">⬇ 析出</text>
+
+            <!-- 杯底冰糖沉澱 -->
+            <rect x="64" y="132" width="76" height="18" rx="4" fill="#E2E8F0"/>
+            <text x="102" y="145" font-size="10" fill="#0F172A" font-weight="bold" text-anchor="middle">杯底糖沉澱</text>
+            <text x="102" y="170" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">溶解速率 ＝ 析出速率 ≠ 0</text>
+
+            <!-- 右側：敘述檢核卡 -->
+            <rect x="202" y="12" width="214" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="309" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(B) 冰糖不再溶解？</text>
+
+            <rect x="212" y="48" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbMicro" x="309" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">微觀：糖分子仍不斷溶入水中</text>
+
+            <rect x="212" y="88" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbMacro" x="309" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">同時也有等量糖分子析出沉澱</text>
+
+            <text id="sbVerdict" x="309" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">敘述正誤：❌ 錯誤（本題正解）</text>
+            <text id="sbTip" x="309" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">「量不變」不等於「停止溶解」</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (B) 看到沉澱量沒有變少，不代表冰糖停止溶解！實際上冰糖一直在溶解，同時也有相同數量的糖分子從水裡析出回到杯底。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const sugarConfigs = {
+      A: {
+        title: "(A) 溶液已達飽和",
+        titleCol: "#38BDF8",
+        micro: "判斷依據：充分攪拌仍有未溶沉澱",
+        macro: "狀態：該溫度下已溶解至最大量",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "有未溶沉澱即代表為飽和溶液",
+        caption: "(A) 固定溫度下充分攪拌後杯底仍有冰糖沉澱，表示水已經溶解了極限量的糖，溶液已達飽和。"
+      },
+      B: {
+        title: "(B) 冰糖不再溶解？",
+        titleCol: "#34D399",
+        micro: "微觀：糖分子仍不斷溶入水中",
+        macro: "同時也有等量糖分子析出沉澱",
+        verdict: "敘述正誤：❌ 錯誤（本題正解）",
+        verdictCol: "#34D399",
+        tip: "「量不變」不等於「停止溶解」",
+        caption: "(B) 看到沉澱量沒有變少，不代表冰糖停止溶解！實際上冰糖一直在溶解，同時也有相同數量的糖分子從水裡析出回到杯底。"
+      },
+      C: {
+        title: "(C) 溶解後又析出？",
+        titleCol: "#38BDF8",
+        micro: "微觀交換：原本的糖溶進水裡",
+        macro: "原本溶在水裡的糖重新析出",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "「溶解 ⇌ 析出」交換一直在進行",
+        caption: "(C) 因為溶解與析出同時不斷發生，久置後沉澱晶體的分子其實與溶液中的糖分子一直互相替換，敘述正確。"
+      },
+      D: {
+        title: "(D) 溶液已達動態平衡",
+        titleCol: "#38BDF8",
+        micro: "平衡式：冰糖(固) ⇌ 糖(水溶液)",
+        macro: "平衡條件：溶解速率 ＝ 析出速率 ≠ 0",
+        verdict: "敘述正誤：⭕ 正確（不選）",
+        verdictCol: "#94A3B8",
+        tip: "飽和溶液屬於物理變化的動態平衡",
+        caption: "(D) 飽和溶液中沉澱質量與溶液濃度不再改變，且溶解與析出持續等速進行，正是物理動態平衡。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "飽和溶液的物理動態平衡：溶解速率 ＝ 析出速率 ≠ 0（兩者皆未停止）",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「充分攪拌後仍有沉澱」 ➔ 代表溶液已經<strong>達到飽和</strong>且處於<strong>動態平衡</strong></li>
+                <li>• 「何者錯誤」 ➔ 尋找把「動態平衡」誤寫成「停止不動」的敘述</li>
+                <li>• 「冰糖不再溶解」 ➔ 錯誤！微觀上溶解與析出都在進行，只是速率相等</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>飽和溶液平衡式：冰糖（固體） ⇌ 冰糖（水溶液）</strong><br>
+                1. <strong>巨觀觀察：</strong>溶液濃度不變、杯底沉澱質量不變（已達飽和）。<br>
+                2. <strong>微觀真相：</strong>溶解與析出<strong>同時都在進行（均不為零）</strong>，且 <strong>溶解速率 ＝ 析出速率</strong>。因此原先溶在水中與沉澱的糖分子會持續互換！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">敘述項目</th>
+                    <th class="p-3 border border-gray-600/60">物理平衡解析</th>
+                    <th class="p-3 border border-gray-600/60 text-center">敘述正誤</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 溶液已達飽和</td>
+                    <td class="p-3 border border-gray-600/60">充分攪拌仍有沉澱即為飽和</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 冰糖不再溶解</td>
+                    <td class="p-3 border border-gray-600/60">溶解仍在進行（只是＝析出）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">❌ 錯誤（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 溶解後又析出</td>
+                    <td class="p-3 border border-gray-600/60">動態交換使分子不斷進出結晶</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 已達動態平衡</td>
+                    <td class="p-3 border border-gray-600/60">溶解速率＝析出速率 ≠ 0</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">⭕ 正確</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(A) 溶液已達飽和【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                經過「充分攪拌」後，杯底依然有未溶解的冰糖沉澱，代表在該溫度下水溶液已經無法再容納更多溶質，溶液確定已達飽和狀態，敘述正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                注意「充分攪拌」這個條件很重要，若只是剛倒下去沒攪拌沉底，還不能確定是否已飽和；充分攪拌後仍不溶才是飽和。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・敘述錯誤",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 冰糖不再溶解【本題正解・違背動態平衡本質】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                杯底糖沉澱看似不再減少，並不是「冰糖不再溶解」，而是因為在飽和的動態平衡下，<strong>單位時間內冰糖溶解的速率，恰好等於水中糖分子析出結晶的速率</strong>（兩者皆大於零）。溶解與析出其實一直持續進行中，故 (B) 敘述錯誤，選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">經典實證實驗</span>
+              <p class="text-lg">若將一顆帶有缺角的藍色硫酸銅大晶體放入飽和硫酸銅溶液中，幾天後總質量不變，但晶體形狀會變成完整對稱，證明溶解與析出同時在進行！</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(C) 沉澱的糖可能是溶解後又析出所產生的【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在溶解平衡的狀態下，原本已溶解的糖分子會不斷重新析出沉澱，而原本杯底的糖晶體也會不斷溶解進入水中，兩邊的分子持續交換，因此這句敘述完全正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                很多同學讀到「溶解後又析出」會覺得很奇怪，甚至以為沉澱一定是當初沒溶掉的那幾顆；其實只要理解動態平衡的「交換」概念，就知道這是對的！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・正確敘述",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(D) 溶液已達動態平衡【敘述正確・不選】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 為何不選此項</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                飽和溶液中「溶解速率＝析出速率≠0」，且濃度與沉澱量皆保持定值，完全符合動態平衡的定義，敘述正確。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到 (D) 說「已達動態平衡」，就應該立刻推論出 (B)「不再溶解」必然是矛盾且錯誤的選項（兩者必選其一，而動態平衡才是正確觀念）。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setSugarDemo(mode) {
+      const cfg = sugarConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbMicro').textContent = cfg.micro;
+      document.getElementById('sbMacro').textContent = cfg.macro;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'B'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setSugarDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setSugarDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b20.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setSugarDemo('B');
+    };
+  </script>
+</body>
+</html>

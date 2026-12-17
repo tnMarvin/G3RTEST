@@ -1,0 +1,583 @@
+<!-- 功能：國中理化第 10 回基礎第 16 題互動教學看板（比較不同 pH 值溶液與碳酸鈣反應速率） | 產生時間：2026-12-16 15:21 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第16題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 16 題：pH 值與反應速率的關係</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">類似會考題</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed mb-3" id="questionText" contenteditable="false">
+          16. 甲～丁四種溶液的 pH 值如下表所示，則相同體積的何種溶液與相同大小、質量的碳酸鈣作用時，反應速率最快？
+        </p>
+
+        <!-- 題幹實驗數據表 -->
+        <div class="overflow-x-auto rounded-xl border border-slate-600/70">
+          <table class="w-full text-center text-sm md:text-base border-collapse">
+            <thead>
+              <tr class="bg-slate-800 text-slate-100 font-bold">
+                <th class="py-2 px-3 border-b border-slate-600/70">溶液</th>
+                <th class="py-2 px-3 border-b border-slate-600/70">甲</th>
+                <th class="py-2 px-3 border-b border-slate-600/70">乙</th>
+                <th class="py-2 px-3 border-b border-slate-600/70">丙</th>
+                <th class="py-2 px-3 border-b border-slate-600/70">丁</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="py-2 px-3 font-bold">pH 值</td>
+                <td class="py-2 px-3">9.3</td>
+                <td class="py-2 px-3">5.5</td>
+                <td class="py-2 px-3">4.0</td>
+                <td class="py-2 px-3">2.2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">甲</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">pH 9.3（鹼性不產氣）</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">乙</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">pH 5.5（弱酸性・慢）</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">丙</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">pH 4.0（中等酸性）</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">丁</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(pH 2.2 濃度最高)</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧪</span> pH 值、H⁺ 濃度與冒泡速率沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setPhDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">甲 (9.3)</button>
+            <button onclick="setPhDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">乙 (5.5)</button>
+            <button onclick="setPhDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">丙 (4.0)</button>
+            <button onclick="setPhDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">丁 (2.2)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：pH 數線與燒杯密度 -->
+            <rect x="14" y="12" width="186" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="107" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">pH 0～14 數線指標</text>
+
+            <!-- pH 橫條 -->
+            <defs>
+              <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#EF4444"/>
+                <stop offset="50%" stop-color="#22C55E"/>
+                <stop offset="100%" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <rect x="26" y="42" width="162" height="12" rx="6" fill="url(#phGrad)"/>
+            <text x="26" y="66" font-size="9.5" fill="#FCA5A5">0 強酸</text>
+            <text x="107" y="66" font-size="9.5" fill="#86EFAC" text-anchor="middle">7 中性</text>
+            <text x="188" y="66" font-size="9.5" fill="#93C5FD" text-anchor="end">14 強鹼</text>
+            <polygon id="sbPhArrow" points="51,40 46,32 56,32" fill="#FBBF24"/>
+
+            <!-- 燒杯 CaCO3 + H+ -->
+            <path d="M58 76 L58 148 Q58 156 66 156 L148 156 Q156 156 156 148 L156 76" fill="none" stroke="#94A3B8" stroke-width="2"/>
+            <rect x="61" y="96" width="92" height="58" rx="3" fill="#1E3A8A" opacity="0.45"/>
+            <rect x="86" y="138" width="42" height="14" rx="4" fill="#E2E8F0"/>
+            <text id="sbIonCount" x="107" y="122" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">H⁺ 濃度最高（密集）</text>
+            <text id="sbBubbleNote" x="107" y="171" font-size="10" fill="#34D399" font-weight="bold" text-anchor="middle">劇烈冒出 CO₂ 氣泡</text>
+
+            <!-- 右側：選中溶液資訊卡 -->
+            <rect x="210" y="12" width="206" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="313" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(D) 丁溶液（pH ＝ 2.2）</text>
+
+            <rect x="220" y="48" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbAcid" x="313" y="68" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">酸鹼性：酸性最強</text>
+
+            <rect x="220" y="88" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbConc" x="313" y="108" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">H⁺ 濃度：四杯中最高</text>
+
+            <text id="sbVerdict" x="313" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">反應速率：🏆 最快（正解）</text>
+            <text id="sbTip" x="313" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">pH 越小 ➔ H⁺ 濃度越高 ➔ 速率越快</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (D) pH 值越小代表溶液中 H⁺ 濃度越高！丁的 pH ＝ 2.2 最小、酸性最強，與碳酸鈣碰撞最頻繁，產生氣泡最快！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const phConfigs = {
+      A: {
+        arrowPts: "134,40 129,32 139,32",
+        ionCount: "幾乎無 H⁺（鹼性）",
+        ionCol: "#FB7185",
+        bubbleNote: "無 CO₂ 氣泡產生",
+        bubbleCol: "#FB7185",
+        title: "(A) 甲溶液（pH ＝ 9.3）",
+        titleCol: "#FB7185",
+        acid: "酸鹼性：鹼性（pH ＞ 7）",
+        conc: "H⁺ 濃度：極低（OH⁻ ＞ H⁺）",
+        verdict: "反應速率：❌ 不發生反應",
+        verdictCol: "#FB7185",
+        tip: "碳酸鈣只與酸反應產氣，不與鹼反應",
+        caption: "(A) 甲的 pH ＝ 9.3 大於 7 屬於鹼性溶液，與碳酸鈣（CaCO₃）不會發生產氣反應。"
+      },
+      B: {
+        arrowPts: "90,40 85,32 95,32",
+        ionCount: "H⁺ 濃度較稀疏",
+        ionCol: "#FBBF24",
+        bubbleNote: "冒氣泡速率較慢",
+        bubbleCol: "#FBBF24",
+        title: "(B) 乙溶液（pH ＝ 5.5）",
+        titleCol: "#FBBF24",
+        acid: "酸鹼性：弱酸性",
+        conc: "H⁺ 濃度：偏低",
+        verdict: "反應速率：較慢（不選）",
+        verdictCol: "#FBBF24",
+        tip: "酸性比丙、丁弱很多",
+        caption: "(B) 乙的 pH ＝ 5.5 雖為酸性，但 H⁺ 濃度遠低於丙與丁，碰撞機會少，反應很慢。"
+      },
+      C: {
+        arrowPts: "72,40 67,32 77,32",
+        ionCount: "H⁺ 濃度中等",
+        ionCol: "#38BDF8",
+        bubbleNote: "冒泡速率第 2 快",
+        bubbleCol: "#38BDF8",
+        title: "(C) 丙溶液（pH ＝ 4.0）",
+        titleCol: "#38BDF8",
+        acid: "酸鹼性：酸性",
+        conc: "H⁺ 濃度：高於甲與乙，低於丁",
+        verdict: "反應速率：第 2 快（不選）",
+        verdictCol: "#38BDF8",
+        tip: "還不是四杯中最酸的溶液",
+        caption: "(C) 丙的 pH ＝ 4.0，H⁺ 濃度是乙的數十倍，但仍小於 pH ＝ 2.2 的丁，因此速率排第 2。"
+      },
+      D: {
+        arrowPts: "51,40 46,32 56,32",
+        ionCount: "H⁺ 濃度最高（密集）",
+        ionCol: "#34D399",
+        bubbleNote: "劇烈冒出 CO₂ 氣泡",
+        bubbleCol: "#34D399",
+        title: "(D) 丁溶液（pH ＝ 2.2）",
+        titleCol: "#34D399",
+        acid: "酸鹼性：酸性最強",
+        conc: "H⁺ 濃度：四杯中最高",
+        verdict: "反應速率：🏆 最快（正解）",
+        verdictCol: "#34D399",
+        tip: "pH 越小 ➔ H⁺ 濃度越高 ➔ 速率越快",
+        caption: "(D) pH 值越小代表溶液中 H⁺ 濃度越高！丁的 pH ＝ 2.2 最小、酸性最強，與碳酸鈣碰撞最頻繁，產生氣泡最快！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "跨單元結合：pH 值越小 ➔ 酸性越強（H⁺ 濃度越高）➔ 反應速率越快",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「相同體積、相同大小與質量碳酸鈣」 ➔ 控制變因固定，只需比較<strong>酸的濃度 [H⁺]</strong></li>
+                <li>• 「表格給予 pH 值」 ➔ 25℃ 下 <strong>pH 值越小，表示 [H⁺] 濃度越高</strong>（酸性越強）</li>
+                <li>• 「pH ＝ 9.3（甲）」 ➔ 屬於鹼性溶液，不會與碳酸鈣反應產生二氧化碳</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                碳酸鈣（CaCO₃）遇到酸中的 <strong>H⁺</strong> 會產生二氧化碳：<br>
+                CaCO₃ ＋ 2H⁺ → Ca²⁺ ＋ H₂O ＋ CO₂↑<br>
+                因為 <strong>pH 值越小 ➔ [H⁺] 越高</strong> ➔ 碰撞機率越大 ➔ <strong>反應速率越快</strong>。<br>
+                本題四杯 pH 大小為 甲(9.3) ＞ 乙(5.5) ＞ 丙(4.0) ＞ 丁(2.2)，因此 H⁺ 濃度與反應速率皆為 <strong>丁 ＞ 丙 ＞ 乙</strong>（甲不反應）！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">溶液</th>
+                    <th class="p-3 border border-gray-600/60">pH 值</th>
+                    <th class="p-3 border border-gray-600/60">酸鹼性質</th>
+                    <th class="p-3 border border-gray-600/60 text-center">速率比較</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 甲</td>
+                    <td class="p-3 border border-gray-600/60">9.3</td>
+                    <td class="p-3 border border-gray-600/60">鹼性</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">不反應</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 乙</td>
+                    <td class="p-3 border border-gray-600/60">5.5</td>
+                    <td class="p-3 border border-gray-600/60">弱酸性</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">第 3 快（慢）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 丙</td>
+                    <td class="p-3 border border-gray-600/60">4.0</td>
+                    <td class="p-3 border border-gray-600/60">酸性</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">第 2 快</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 丁</td>
+                    <td class="p-3 border border-gray-600/60">2.2</td>
+                    <td class="p-3 border border-gray-600/60">強酸性（[H⁺] 最高）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">🏆 最快（正解）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・鹼性誤區",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 甲【錯誤・pH 數字最大卻是鹼性】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                甲溶液 pH ＝ 9.3 ＞ 7，屬於鹼性溶液，H⁺ 濃度極微，與碳酸鈣（CaCO₃）混合並不會反應產生二氧化碳氣泡。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到數字「9.3」最大，就誤以為「濃度最大、反應最快」！務必記牢：pH 值跟酸性濃度是反方向，<strong>數字越小越酸</strong>。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・酸性較弱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 乙【錯誤・pH 5.5 酸性微弱】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                乙溶液 pH ＝ 5.5，雖然呈弱酸性可與碳酸鈣反應，但 H⁺ 濃度比丙、丁低非常多，因此反應速率遠慢於丙與丁。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                能辨認出 pH ＞ 7 的甲是鹼性排除後，卻把「數字較大的酸性（5.5）」誤當成較濃的酸。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・並非最酸",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(C) 丙【錯誤・pH 4.0 速率僅排第 2】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                丙的 pH ＝ 4.0，比丁（pH ＝ 2.2）大，表示丙的 H⁺ 濃度小於丁，碰撞次數不如丁頻繁，不是最快的一杯。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                複習 pH 值尺度觀念：pH 每減少 1，[H⁺] 就變成原來的 10 倍；丁（2.2）比丙（4.0）足足高出數十倍以上！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 丁【本題正解・pH 最小，H⁺ 濃度最高】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在相同溶液體積與相同大小、質量的碳酸鈣條件下，反應速率快慢由酸液的<strong>濃度（[H⁺]）</strong>決定。因為 <strong>pH 值越小，代表 H⁺ 濃度越高</strong>，丁溶液 pH ＝ 2.2 為四者中最小，H⁺ 碰撞碳酸鈣表面最頻繁，反應速率最快，故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">pH 值與速率秒殺口訣</span>
+              <p class="text-lg">「酸性物質比快慢，先看 pH 誰最小；pH 越小酸越濃，碰撞越猛冒泡快！」</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPhDemo(mode) {
+      const cfg = phConfigs[mode];
+      document.getElementById('sbPhArrow').setAttribute('points', cfg.arrowPts);
+      const ic = document.getElementById('sbIonCount');
+      ic.textContent = cfg.ionCount;
+      ic.setAttribute('fill', cfg.ionCol);
+      const bn = document.getElementById('sbBubbleNote');
+      bn.textContent = cfg.bubbleNote;
+      bn.setAttribute('fill', cfg.bubbleCol);
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbAcid').textContent = cfg.acid;
+      document.getElementById('sbConc').textContent = cfg.conc;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'D'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setPhDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setPhDemo('D');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b16.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setPhDemo('D');
+    };
+  </script>
+</body>
+</html>

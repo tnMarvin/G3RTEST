@@ -1,0 +1,507 @@
+<!-- 功能：國中理化第 10 回基礎第 3 題互動教學看板（低溫冷藏減慢反應速率的原理） | 產生時間：2026-12-16 15:05 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第3題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 3 題：冰箱低溫保鮮的原理</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          3. 夏天時常將食物放入冰箱保存，其主要原因為何？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">食物在低溫下活性變小</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">性質無關溫度</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">食物在低溫下反應速率較慢</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">食物在低溫下粒子質量變小</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">質量不變</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">食物在低溫下粒子數量變少</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">數量不變</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>❄️</span> 室溫 vs. 冰箱低溫微觀狀態比較沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setTempDemo('warm')" id="sbWarm" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">夏天室溫 (32℃)</button>
+            <button onclick="setTempDemo('cold')" id="sbCold" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">冰箱冷藏 (4℃)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側環境與粒子卡 -->
+            <rect x="14" y="12" width="166" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbEnvTitle" x="97" y="32" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">冰箱低溫（4℃）</text>
+            <g id="svgTempParticles"></g>
+            <text id="sbEnvTag" x="97" y="166" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">粒子數相同・質量相同・移動慢</text>
+
+            <!-- 右側指標檢核卡 -->
+            <rect x="192" y="12" width="224" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbRightTitle" x="304" y="36" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">低溫下發生了什麼變化？</text>
+
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEnergy" x="304" y="68" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">粒子能量較低 ➔ 速率變慢</text>
+
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbConstant" x="304" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">不變量：粒子數、質量、物質活性</text>
+
+            <text id="sbResult" x="304" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">腐敗化學反應變慢 ➔ 可延長保鮮</text>
+            <text id="sbTip" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">低溫只是減慢反應，並非殺死所有細菌</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (冰箱 4℃) 溫度降低使粒子能量變低、碰撞速率減慢，進而延緩食物腐敗，但粒子的數量、質量與物質本身活性都不會改變。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const tempConfigs = {
+      warm: {
+        envTitle: "夏天室溫（32℃）",
+        envTag: "粒子數＝6顆・運動能量高",
+        tagColor: "#FB7185",
+        rightTitle: "高溫環境為什麼容易壞？",
+        titleColor: "#FB7185",
+        energy: "粒子能量較高 ➔ 速率變快",
+        constant: "不變量：粒子數、質量、物質活性",
+        result: "腐敗化學反應快速 ➔ 食物容易變質",
+        resultColor: "#FB7185",
+        tip: "夏天氣溫高，微生物與氧化反應都加速",
+        caption: "(室溫 32℃) 溫度高時粒子動能大、碰撞劇烈，食物腐敗的化學反應速率明顯加快。",
+        svgHtml: `
+          <circle cx="50" cy="68" r="9" fill="#F97316"/><path d="M60 66 L80 58" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="136" cy="68" r="9" fill="#F97316"/><path d="M126 70 L108 78" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="62" cy="108" r="9" fill="#F97316"/><path d="M72 106 L94 98" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="122" cy="106" r="9" fill="#F97316"/><path d="M112 108 L94 118" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="54" cy="136" r="9" fill="#F97316"/><path d="M64 134 L82 126" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="138" cy="136" r="9" fill="#F97316"/><path d="M128 134 L110 126" stroke="#FBBF24" stroke-width="2"/>
+        `
+      },
+      cold: {
+        envTitle: "冰箱低溫（4℃）",
+        envTag: "粒子數＝6顆・質量不變・移動慢",
+        tagColor: "#34D399",
+        rightTitle: "低溫下發生了什麼變化？",
+        titleColor: "#34D399",
+        energy: "粒子能量較低 ➔ 速率變慢",
+        constant: "不變量：粒子數、質量、物質活性",
+        result: "腐敗化學反應變慢 ➔ 可延長保鮮",
+        resultColor: "#34D399",
+        tip: "低溫只是減慢反應，並非殺死所有細菌",
+        caption: "(冰箱 4℃) 溫度降低使粒子能量變低、碰撞速率減慢，進而延緩食物腐敗，但粒子的數量、質量與物質本身活性都不會改變。",
+        svgHtml: `
+          <circle cx="50" cy="68" r="9" fill="#38BDF8"/><path d="M60 68 L67 66" stroke="#7DD3FC" stroke-width="2"/>
+          <circle cx="136" cy="68" r="9" fill="#38BDF8"/><path d="M126 68 L119 70" stroke="#7DD3FC" stroke-width="2"/>
+          <circle cx="62" cy="106" r="9" fill="#38BDF8"/><path d="M72 106 L79 104" stroke="#7DD3FC" stroke-width="2"/>
+          <circle cx="122" cy="106" r="9" fill="#38BDF8"/><path d="M112 106 L105 108" stroke="#7DD3FC" stroke-width="2"/>
+          <circle cx="54" cy="136" r="9" fill="#38BDF8"/><path d="M64 136 L71 134" stroke="#7DD3FC" stroke-width="2"/>
+          <circle cx="138" cy="136" r="9" fill="#38BDF8"/><path d="M128 136 L121 134" stroke="#7DD3FC" stroke-width="2"/>
+        `
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "降低溫度會降低粒子能量，使化學反應速率變慢",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「夏天食物放冰箱」 ➔ 利用<strong>低溫環境</strong>來延緩食物腐敗</li>
+                <li>• 「溫度對反應的影響」 ➔ 低溫使<strong>粒子能量變低、移動變慢</strong>，反應速率隨之減慢</li>
+                <li>• 「不變的物理量」 ➔ 降溫不會改變物質的<strong>活性、粒子質量或粒子數量</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                食物腐敗本質上屬於化學反應。放入冰箱降溫時，<strong>粒子的能量變小、移動變慢</strong>，造成<strong>反應速率減慢</strong>；但物質本身的「活性」、「單顆粒子質量」與「粒子總數」都不會因降溫而縮小或減少！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">低溫是否真的會造成此變化</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 活性變小</td>
+                    <td class="p-3 border border-gray-600/60">活性是物質本身性質，與溫度無關</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 反應速率較慢</td>
+                    <td class="p-3 border border-gray-600/60">低溫下粒子能量較低，碰撞變慢</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 粒子質量變小</td>
+                    <td class="p-3 border border-gray-600/60">分子質量是固定值，不隨溫度改變</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 粒子數量變少</td>
+                    <td class="p-3 border border-gray-600/60">放進冰箱不會讓食物分子憑空消失</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 食物在低溫下活性變小【錯誤・活性與溫度無關】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                物質的「活性」是指該物質本身的化學本性（由原子與分子結構決定），不會因為放進冰箱降溫就變成另一種低活性的物質。降溫改變的是粒子的能量與「反應速率」，不是改變物質的「活性」。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                常把生活中的「細菌比較不活躍」和理化名詞「物質活性」混為一談！在理化測驗中，「活性」專指物質天生參與反應的傾向，不受溫度高低影響。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 食物在低溫下反應速率較慢【本題正解・粒子能量降低】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在低溫環境下，反應物粒子的能量較低、移動速度較慢，導致有效碰撞的機會減少，因此食物腐敗的<strong>化學反應速率變慢</strong>，就能延長保鮮期限，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">生活實例延伸</span>
+              <p class="text-lg">用熱水泡茶比冷水快、夏天食物容易酸敗、藥品冷藏儲放，全都是「溫度與反應速率」的應用。</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・基本觀念錯誤",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 食物在低溫下粒子質量變小【錯誤・粒子質量固定不變】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                組成食物的原子、分子種類與個別質量是固定的基本性質，放進冰箱只會讓分子的熱運動（能量）變小，<strong>單顆粒子的質量不會因為冷熱而改變</strong>。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤把「動能／速度變小」記成「質量變小」，或者受熱脹冷縮影響而誤以為粒子本身變輕了。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・基本觀念錯誤",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 食物在低溫下粒子數量變少【錯誤・降溫不會減少粒子數】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把食物放入冰箱降溫屬於物理環境溫度的改變，並不會把食物的分子消滅掉，所以<strong>粒子總數量不會變少</strong>（若把食物拿去秤重，質量與分子數都維持一樣）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為冰箱可以讓腐敗物質「直接消失」或「粒子數減少」，忽略了冷藏只能減慢反應速率，並不能消除原有的物質分子。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setTempDemo(mode) {
+      const cfg = tempConfigs[mode];
+      document.getElementById('svgTempParticles').innerHTML = cfg.svgHtml;
+      document.getElementById('sbEnvTitle').textContent = cfg.envTitle;
+      const tag = document.getElementById('sbEnvTag');
+      tag.textContent = cfg.envTag;
+      tag.setAttribute('fill', cfg.tagColor);
+
+      const rt = document.getElementById('sbRightTitle');
+      rt.textContent = cfg.rightTitle;
+      rt.setAttribute('fill', cfg.titleColor);
+
+      document.getElementById('sbEnergy').textContent = cfg.energy;
+      document.getElementById('sbConstant').textContent = cfg.constant;
+      const res = document.getElementById('sbResult');
+      res.textContent = cfg.result;
+      res.setAttribute('fill', cfg.resultColor);
+
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      document.getElementById('sbWarm').className = mode === 'warm'
+        ? 'text-xs px-2 py-1 rounded bg-rose-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      document.getElementById('sbCold').className = mode === 'cold'
+        ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setTempDemo('cold');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setTempDemo('cold');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b03.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setTempDemo('cold');
+    };
+  </script>
+</body>
+</html>

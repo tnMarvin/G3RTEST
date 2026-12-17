@@ -1,0 +1,543 @@
+<!-- 功能：國中理化第 10 回基礎第 11 題互動教學看板（辨識催化劑對反應速率的影響） | 產生時間：2026-12-16 15:18 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第11題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 11 題：催化劑對反應速率的影響</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          11. 下列哪一個反應速率的增加與加入催化劑有關？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">稀鹽酸加入碳酸鈣產生二氧化碳</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">皆為反應物</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">雙氧水加入二氧化錳產生氧氣</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(催化劑)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">生鮮食物靠近熱源會更容易腐敗</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">溫度影響</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">木材淋上汽油之後更容易燃燒</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">反應物本性</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🧪</span> 催化劑識別與反應前後比較沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setCatalystDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 酸＋碳酸鈣</button>
+            <button onclick="setCatalystDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(B) 雙氧水＋MnO₂</button>
+            <button onclick="setCatalystDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 靠近熱源</button>
+            <button onclick="setCatalystDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 淋上汽油</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：反應容器示意 -->
+            <rect x="14" y="12" width="176" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbBoxTitle" x="102" y="32" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">雙氧水 ＋ 二氧化錳</text>
+
+            <!-- 燒杯輪廓 -->
+            <path d="M54 50 L54 148 Q54 158 64 158 L140 158 Q150 158 150 148 L150 50" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+            <rect x="57" y="88" width="90" height="67" rx="4" fill="#1E3A8A" opacity="0.55"/>
+            <!-- 氣泡 / 熱源 / 火焰狀態 -->
+            <g id="sbBubbles">
+              <circle cx="80" cy="128" r="4.5" fill="#34D399"/>
+              <circle cx="96" cy="112" r="5.5" fill="#34D399"/>
+              <circle cx="114" cy="124" r="4" fill="#34D399"/>
+              <circle cx="104" cy="96" r="5" fill="#6EE7B7"/>
+              <circle cx="88" cy="76" r="4" fill="#A7F3D0"/>
+              <circle cx="122" cy="80" r="3.5" fill="#A7F3D0"/>
+            </g>
+            <!-- 杯底固體或物質 -->
+            <ellipse id="sbSolid" cx="102" cy="150" rx="28" ry="6" fill="#10B981"/>
+            <text id="sbSolidLabel" x="102" y="172" font-size="10" fill="#A7F3D0" font-weight="bold" text-anchor="middle">MnO₂ 質量與性質皆不變</text>
+
+            <!-- 右側：判定檢核卡 -->
+            <rect x="202" y="12" width="214" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="309" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(B) 加入催化劑（MnO₂）</text>
+
+            <rect x="212" y="48" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbFactor" x="309" y="68" font-size="11.5" fill="#38BDF8" font-weight="bold" text-anchor="middle">關鍵因素：催化劑</text>
+
+            <rect x="212" y="88" width="194" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbConsume" x="309" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">加入物質會消耗嗎？ ❌ 不消耗</text>
+
+            <text id="sbResult" x="309" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">判定：🏆 屬於催化劑（正解）</text>
+            <text id="sbTip" x="309" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">加速 2H₂O₂ → 2H₂O ＋ O₂ 分解</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (B) 二氧化錳（MnO₂）能大幅加快雙氧水分解產生氧氣，且反應前後自身質量與化學性質不變，是國中實驗最經典的催化劑！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const catalystConfigs = {
+      A: {
+        boxTitle: "稀鹽酸 ＋ 碳酸鈣",
+        solidCol: "#F59E0B",
+        solidLabel: "CaCO₃ 會漸漸溶解消耗",
+        bubbleCol: "#FBBF24",
+        title: "(A) 反應物直接反應（非催化）",
+        titleCol: "#FBBF24",
+        factor: "關鍵因素：反應物發生化學反應",
+        consume: "加入物質會消耗嗎？ ⭕ 會被消耗",
+        result: "判定：❌ 不是催化劑（不選）",
+        resultCol: "#FB7185",
+        tip: "CaCO₃ 與 HCl 反應生成 CaCl₂、H₂O、CO₂",
+        caption: "(A) 碳酸鈣和鹽酸都是「反應物」，反應過程中兩者都會被消耗轉變成新物質，因此不是催化劑。"
+      },
+      B: {
+        boxTitle: "雙氧水 ＋ 二氧化錳",
+        solidCol: "#10B981",
+        solidLabel: "MnO₂ 質量與性質皆不變",
+        bubbleCol: "#34D399",
+        title: "(B) 加入催化劑（MnO₂）",
+        titleCol: "#34D399",
+        factor: "關鍵因素：催化劑",
+        consume: "加入物質會消耗嗎？ ❌ 不消耗",
+        result: "判定：🏆 屬於催化劑（正解）",
+        resultCol: "#34D399",
+        tip: "加速 2H₂O₂ → 2H₂O ＋ O₂ 分解",
+        caption: "(B) 二氧化錳（MnO₂）能大幅加快雙氧水分解產生氧氣，且反應前後自身質量與化學性質不變，是國中實驗最經典的催化劑！"
+      },
+      C: {
+        boxTitle: "生鮮食物靠近熱源",
+        solidCol: "#F43F5E",
+        solidLabel: "溫度上升使粒子動能增加",
+        bubbleCol: "#FB7185",
+        title: "(C) 溫度升高加快腐敗",
+        titleCol: "#FB7185",
+        factor: "關鍵因素：反應溫度",
+        consume: "有無加入催化物質？ ❌ 無（僅加熱）",
+        result: "判定：❌ 溫度因素（不選）",
+        resultCol: "#FB7185",
+        tip: "溫度越高，反應物碰撞頻率與能量越大",
+        caption: "(C) 靠近熱源是因為「溫度升高」加快食物腐敗與微生物繁殖速率，與催化劑無關。"
+      },
+      D: {
+        boxTitle: "木材淋上汽油燃燒",
+        solidCol: "#F97316",
+        solidLabel: "汽油本身會起火燃燒消耗",
+        bubbleCol: "#FDBA74",
+        title: "(D) 換成更易燃的反應物",
+        titleCol: "#FBBF24",
+        factor: "關鍵因素：反應物本性（活性）",
+        consume: "加入物質會消耗嗎？ ⭕ 汽油會燒光",
+        result: "判定：❌ 不是催化劑（不選）",
+        resultCol: "#FB7185",
+        tip: "汽油本身就是易燃物，非催化劑",
+        caption: "(D) 汽油本身燃點低、極易與氧氣燃燒且會被燒光消耗，屬於改變「反應物本性」，並非催化劑。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "催化劑定義：加速反應，且反應前後自身質量與化學性質不變",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「與加入催化劑有關」 ➔ 找加入後能加快速率、但<strong>本身不被消耗</strong>的物質</li>
+                <li>• 「雙氧水＋二氧化錳」 ➔ 國中課本必考催化劑組合，加快 H₂O₂ 分解產生氧氣</li>
+                <li>• 「靠近熱源／淋上汽油」 ➔ 分別屬於「溫度升高」與「反應物本性」，不是催化劑</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                <strong>催化劑三大檢驗標準：</strong><br>
+                1. 能改變（通常為加快）化學反應速率。<br>
+                2. 反應前後<strong>本身的質量與化學性質都不改變</strong>（可重複使用）。<br>
+                3. <strong>不影響生成物的總產量</strong>（雙氧水一樣多，產生的氧氣總量就不變）。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項情境</th>
+                    <th class="p-3 border border-gray-600/60">真正原因／角色</th>
+                    <th class="p-3 border border-gray-600/60 text-center">是否為催化劑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 稀鹽酸＋碳酸鈣</td>
+                    <td class="p-3 border border-gray-600/60">兩者皆為反應物（會消耗）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 否</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 雙氧水＋二氧化錳</td>
+                    <td class="p-3 border border-gray-600/60">MnO₂ 催化雙氧水分解產氧</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">🏆 是（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 食物靠近熱源</td>
+                    <td class="p-3 border border-gray-600/60">溫度升高加快速率</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 否</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 木材淋上汽油</td>
+                    <td class="p-3 border border-gray-600/60">汽油為易燃反應物（會燒光）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 否</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・反應物本身",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(A) 稀鹽酸加入碳酸鈣產生二氧化碳【錯誤・兩者皆為反應物】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                反應式為「CaCO₃ ＋ 2HCl → CaCl₂ ＋ H₂O ＋ CO₂」。碳酸鈣和鹽酸都是反應物，反應進行時兩者都會逐漸消耗減少，並非催化劑。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為「把固體加進液體冒出很多泡泡」就等於加了催化劑；其實只有「本身不參與變成產物、反應前後質量不變」的物質才叫催化劑。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 雙氧水加入二氧化錳產生氧氣【本題正解・經典催化反應】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                純雙氧水（H₂O₂ 水溶液）在常溫下自行分解非常緩慢，加入黑色固體<strong>二氧化錳（MnO₂）</strong>作為<strong>催化劑</strong>後，能迅速分解產生大量氧氣（O₂）與水，且反應結束後二氧化錳的質量與化學性質均保持不變，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">其他國中常見催化劑</span>
+              <p class="text-lg">1. 哈伯法製氨使用「鐵粉（Fe）」作為催化劑。<br>2. 生物體內的「酵素（酶）」也是一種蛋白質催化劑。</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・溫度因素",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 生鮮食物靠近熱源會更容易腐敗【錯誤・溫度影響】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                食物靠近熱源使環境溫度升高，微生物活動與化學反應加快而更易腐敗，這裡改變的影響因素是「溫度」，完全沒有加入任何催化劑。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只看到「更容易腐敗（反應變快）」就誤選，忘記題目問的是「與加入催化劑有關」，需先分辨五大影響因素（本性、濃度、溫度、接觸面積、催化劑）。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・反應物本性",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) 木材淋上汽油之後更容易燃燒【錯誤・汽油會燃燒消耗】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                淋上汽油容易點燃，是因為汽油本身是極易揮發且易燃的物質（改變了反應物本性），燃燒過程中汽油本身也會與氧氣反應而燒完消耗，並不是催化劑。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                這是最常混淆的誘答選項！學生常覺得「幫忙燒起來的東西」像催化劑，但只要自問「燒完後汽油還在不在？」就能立刻排除。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCatalystDemo(mode) {
+      const cfg = catalystConfigs[mode];
+      const boxTitle = document.getElementById('sbBoxTitle');
+      boxTitle.textContent = cfg.boxTitle;
+      boxTitle.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbSolid').setAttribute('fill', cfg.solidCol);
+      document.getElementById('sbSolidLabel').textContent = cfg.solidLabel;
+      document.querySelectorAll('#sbBubbles circle').forEach(c => c.setAttribute('fill', cfg.bubbleCol));
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbFactor').textContent = cfg.factor;
+      document.getElementById('sbConsume').textContent = cfg.consume;
+      const r = document.getElementById('sbResult');
+      r.textContent = cfg.result;
+      r.setAttribute('fill', cfg.resultCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'B'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setCatalystDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setCatalystDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b11.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setCatalystDemo('B');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!-- 功能：國中理化第 10 回基礎第 1 題互動教學看板（碰撞理論與反應速率操作辨析） | 產生時間：2026-12-16 15:05 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第1題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 1 題：粒子碰撞機會與反應速率操作</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          1. 反應物的粒子互相碰撞的機會越多，反應速率越快，則下列何項操作對增加反應速率是<span class="text-rose-400 underline decoration-2 underline-offset-4">無效</span>的？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">提高反應時的溫度</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">有效加速</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">將反應物的溶液稀釋</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(無效)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">將塊狀反應物磨成粉狀</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">有效加速</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">將可溶性的固體反應物配製成溶液</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">有效加速</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔬</span> 微觀粒子碰撞機率模擬沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setCollisionDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">升溫</button>
+            <button onclick="setCollisionDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-rose-600 text-white font-bold">稀釋</button>
+            <button onclick="setCollisionDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">磨粉</button>
+            <button onclick="setCollisionDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">配成溶液</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側微觀燒杯區 -->
+            <rect x="14" y="12" width="166" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbBoxTitle" x="97" y="31" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">微觀粒子分布與碰撞</text>
+            <g id="svgParticlesLayer"></g>
+            <text id="sbBoxFooter" x="97" y="167" font-size="10.5" fill="#FB7185" font-weight="bold" text-anchor="middle">單位體積粒子變少</text>
+
+            <!-- 右側碰撞指標卡 -->
+            <rect x="192" y="12" width="224" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbActionTitle" x="304" y="36" font-size="13.5" fill="#FB7185" font-weight="bold" text-anchor="middle">(B) 將反應物溶液稀釋</text>
+
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbFactor" x="304" y="68" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">影響變因：濃度降低</text>
+
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbCollide" x="304" y="108" font-size="11.5" fill="#FB7185" font-weight="bold" text-anchor="middle">碰撞機會：減少（速率變慢）</text>
+
+            <text id="sbVerdict" x="304" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">❌ 對增加速率「無效」➔ 正解</text>
+            <text id="sbTip" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">加水稀釋會降低單位體積內的粒子數</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (稀釋溶液) 加水稀釋會降低反應物濃度，粒子彼此距離變遠、碰撞機會減少，速率反而變慢！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const demoConfigs = {
+      A: {
+        boxFooter: "粒子動能上升、快速移動",
+        footerColor: "#34D399",
+        actionTitle: "(A) 提高反應時的溫度",
+        titleColor: "#34D399",
+        factor: "影響變因：溫度升高",
+        collide: "碰撞機會：大幅增加（速率變快）",
+        collideColor: "#34D399",
+        verdict: "✅ 有效加速反應",
+        tip: "升溫使粒子移動更快且能量更高",
+        caption: "(提高溫度) 溫度越高，粒子運動速度與能量都增加，碰撞頻率與有效碰撞機率雙雙提高。",
+        particlesHtml: `
+          <circle cx="52" cy="70" r="9" fill="#F97316"/><path d="M62 70 L82 64" stroke="#FBBF24" stroke-width="2" stroke-dasharray="3,2"/>
+          <circle cx="136" cy="64" r="9" fill="#38BDF8"/><path d="M126 65 L104 72" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="3,2"/>
+          <circle cx="96" cy="96" r="10" fill="#F97316"/><circle cx="110" cy="100" r="10" fill="#38BDF8"/>
+          <path d="M90 82 L84 74 M116 88 L124 80 M102 114 L102 124" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="54" cy="128" r="9" fill="#38BDF8"/><path d="M64 126 L84 118" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="3,2"/>
+          <circle cx="138" cy="132" r="9" fill="#F97316"/><path d="M128 130 L110 120" stroke="#FBBF24" stroke-width="2" stroke-dasharray="3,2"/>
+        `
+      },
+      B: {
+        boxFooter: "單位體積粒子變少・距離變遠",
+        footerColor: "#FB7185",
+        actionTitle: "(B) 將反應物溶液稀釋",
+        titleColor: "#FB7185",
+        factor: "影響變因：濃度降低",
+        collide: "碰撞機會：減少（速率變慢）",
+        collideColor: "#FB7185",
+        verdict: "❌ 對增加速率「無效」➔ 正解",
+        tip: "加水稀釋會降低單位體積內的粒子數",
+        caption: "(稀釋溶液) 加水稀釋會降低反應物濃度，粒子彼此距離變遠、碰撞機會減少，速率反而變慢！",
+        particlesHtml: `
+          <rect x="20" y="48" width="154" height="98" rx="6" fill="#0EA5E9" opacity="0.12"/>
+          <circle cx="48" cy="70" r="8" fill="#F97316" opacity="0.9"/>
+          <circle cx="144" cy="126" r="8" fill="#38BDF8" opacity="0.9"/>
+          <circle cx="52" cy="130" r="8" fill="#38BDF8" opacity="0.9"/>
+          <text x="97" y="102" font-size="11" fill="#64748B" text-anchor="middle">粒子稀疏・很難撞到</text>
+        `
+      },
+      C: {
+        boxFooter: "固體打碎・表面積大幅增加",
+        footerColor: "#34D399",
+        actionTitle: "(C) 塊狀磨成粉狀",
+        titleColor: "#34D399",
+        factor: "影響變因：接觸面積增大",
+        collide: "碰撞機會：大幅增加（速率變快）",
+        collideColor: "#34D399",
+        verdict: "✅ 有效加速反應",
+        tip: "內部原本被包住的粒子也露出來參與碰撞",
+        caption: "(磨成粉狀) 總質量不變但表面積大增，更多反應物粒子同時接觸外界，反應明顯變快。",
+        particlesHtml: `
+          <circle cx="46" cy="64" r="5.5" fill="#FBBF24"/><circle cx="70" cy="58" r="5.5" fill="#FBBF24"/>
+          <circle cx="96" cy="68" r="5.5" fill="#FBBF24"/><circle cx="122" cy="60" r="5.5" fill="#FBBF24"/>
+          <circle cx="146" cy="72" r="5.5" fill="#FBBF24"/><circle cx="56" cy="96" r="5.5" fill="#FBBF24"/>
+          <circle cx="84" cy="92" r="5.5" fill="#FBBF24"/><circle cx="112" cy="98" r="5.5" fill="#FBBF24"/>
+          <circle cx="138" cy="102" r="5.5" fill="#FBBF24"/><circle cx="48" cy="128" r="5.5" fill="#FBBF24"/>
+          <circle cx="76" cy="132" r="5.5" fill="#FBBF24"/><circle cx="106" cy="128" r="5.5" fill="#FBBF24"/>
+          <circle cx="136" cy="134" r="5.5" fill="#FBBF24"/>
+          <circle cx="62" cy="78" r="4" fill="#38BDF8"/><circle cx="124" cy="80" r="4" fill="#38BDF8"/>
+          <circle cx="92" cy="112" r="4" fill="#38BDF8"/>
+        `
+      },
+      D: {
+        boxFooter: "溶於水分散成自由移動微小粒子",
+        footerColor: "#34D399",
+        actionTitle: "(D) 可溶性固體配成溶液",
+        titleColor: "#34D399",
+        factor: "影響變因：接觸面積增大",
+        collide: "碰撞機會：大幅增加（速率變快）",
+        collideColor: "#34D399",
+        verdict: "✅ 有效加速反應",
+        tip: "溶質微粒均勻散布在水中，接觸最徹底",
+        caption: "(配成溶液) 固體溶解後拆散為微小粒子均勻分散於水中，接觸面積遠大於固體塊狀。",
+        particlesHtml: `
+          <rect x="20" y="48" width="154" height="98" rx="6" fill="#0EA5E9" opacity="0.22"/>
+          <circle cx="46" cy="70" r="6" fill="#34D399"/><circle cx="74" cy="64" r="6" fill="#38BDF8"/>
+          <circle cx="104" cy="72" r="6" fill="#34D399"/><circle cx="138" cy="68" r="6" fill="#38BDF8"/>
+          <circle cx="58" cy="98" r="6" fill="#38BDF8"/><circle cx="90" cy="100" r="6" fill="#34D399"/>
+          <circle cx="122" cy="96" r="6" fill="#38BDF8"/><circle cx="146" cy="104" r="6" fill="#34D399"/>
+          <circle cx="48" cy="130" r="6" fill="#34D399"/><circle cx="82" cy="128" r="6" fill="#38BDF8"/>
+          <circle cx="114" cy="132" r="6" fill="#34D399"/><circle cx="142" cy="128" r="6" fill="#38BDF8"/>
+        `
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "增加碰撞機會就能加速；「稀釋」會降低濃度使碰撞變少",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「碰撞機會越多，速率越快」 ➔ 凡能提高<strong>粒子能量、濃度或接觸面積</strong>的操作都有效</li>
+                <li>• 「對增加反應速率無效」 ➔ 找出讓碰撞變少或條件往反方向走的操作</li>
+                <li>• 「稀釋」 ➔ 加入更多溶劑使<strong>單位體積粒子數下降</strong>（濃度變低），碰撞機率反而降低</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                要讓化學反應變快，必須讓反應物粒子「<strong>更常撞在一起</strong>」或「<strong>撞得更有力</strong>」：<br>
+                • <strong>升溫</strong>（能量高、移動快）✅<br>
+                • <strong>磨成粉／配成溶液</strong>（接觸面積暴增）✅<br>
+                • <strong>增加濃度</strong>（單位空間粒子變多）✅；反之<strong>稀釋</strong>會讓濃度變低 ❌！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">操作選項</th>
+                    <th class="p-3 border border-gray-600/60">改變的條件</th>
+                    <th class="p-3 border border-gray-600/60 text-center">加速效果</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 提高溫度</td>
+                    <td class="p-3 border border-gray-600/60">溫度升高，粒子動能變大</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">✅ 變快</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 溶液稀釋</td>
+                    <td class="p-3 border border-gray-600/60">濃度降低，單位體積粒子減少</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">❌ 變慢（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 磨成粉狀</td>
+                    <td class="p-3 border border-gray-600/60">固體表面積大幅增加</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">✅ 變快</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 配成溶液</td>
+                    <td class="p-3 border border-gray-600/60">形成微小粒子均勻分散，接觸面積增大</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">✅ 變快</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・有效加速條件",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(A) 提高反應時的溫度【錯誤・會加速而非無效】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                提高溫度會讓反應物粒子獲得更多能量、移動速率變快，不但互相碰撞的頻率增加，每次碰撞也更容易達到反應所需的能量門檻，因此能<strong>有效加快反應速率</strong>。題目要找「無效」的選項，故不選 (A)。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤把題目看成問「何者會加快反應速率」，看到「提高溫度」就直接勾選，忘了題幹末尾寫的是「<strong>無效</strong>」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 將反應物的溶液稀釋【本題正解・濃度降低使碰撞變少】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                將反應物溶液「稀釋」（例如加水），會使溶液的<strong>濃度降低</strong>，單位體積內的反應物粒子數量變少、彼此距離變遠，粒子碰撞的機會隨之減少，導致<strong>反應速率變慢</strong>。因此稀釋操作對增加反應速率是<strong>無效</strong>的，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">濃度記憶口訣</span>
+              <p class="text-lg">越濃越擠越容易撞（變快）；越稀越空越難撞到（變慢）！</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・有效加速條件",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(C) 將塊狀反應物磨成粉狀【錯誤・接觸面積增大】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把大塊固體磨成粉末，雖然總質量沒有改變，但原本躲在內部的粒子全部暴露出來，<strong>總表面積（接觸面積）大幅增加</strong>，碰撞機會變多，反應速率會明顯增快（例如木炭粉比木炭塊更容易燒起來）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                部分同學以為磨成粉後總質量沒變、速率就不變；其實化學反應是在「接觸表面」發生的，表面積變大就能加速。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・有效加速條件",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(D) 將可溶性的固體反應物配製成溶液【錯誤・分散微粒接觸面積大】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                固體配製成水溶液後，會分散成極微小的分子或離子均勻散布在水中，<strong>接觸面積比固體顆粒大非常多</strong>，粒子更容易自由移動與相互碰撞，因此反應速率會大幅增快。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                容易把 (D)「配製成溶液」與 (B)「將溶液稀釋」搞混！從固體加水溶解成溶液是讓顆粒徹底分散（增加接觸面積）；把已經溶好的溶液再繼續加水稀釋則是降低濃度。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCollisionDemo(mode) {
+      const cfg = demoConfigs[mode];
+      document.getElementById('svgParticlesLayer').innerHTML = cfg.particlesHtml;
+
+      const footEl = document.getElementById('sbBoxFooter');
+      footEl.textContent = cfg.boxFooter;
+      footEl.setAttribute('fill', cfg.footerColor);
+
+      const titleEl = document.getElementById('sbActionTitle');
+      titleEl.textContent = cfg.actionTitle;
+      titleEl.setAttribute('fill', cfg.titleColor);
+
+      document.getElementById('sbFactor').textContent = cfg.factor;
+      const colEl = document.getElementById('sbCollide');
+      colEl.textContent = cfg.collide;
+      colEl.setAttribute('fill', cfg.collideColor);
+
+      document.getElementById('sbVerdict').textContent = cfg.verdict;
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'B'
+            ? 'text-xs px-2 py-1 rounded bg-rose-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setCollisionDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setCollisionDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b01.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setCollisionDemo('B');
+    };
+  </script>
+</body>
+</html>

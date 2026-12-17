@@ -1,0 +1,532 @@
+<!-- 功能：國中理化第 13 回基礎第 9 題互動教學看板（最大靜摩擦力與下壓重量關係圖判讀材質光滑度） | 產生時間：2026-12-11 22:31 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第13回 基礎第9題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 13 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 9 題：最大靜摩擦力與下壓重量關係圖</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 11・力與壓力</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          9. 文毅取相同木塊分別置於甲、乙、丙三種不同材質的平面上，所測得最大靜摩擦力和下壓重量的關係如下方座標圖所示（縱軸為下壓重量 gw，橫軸為最大靜摩擦力 gw；在下壓重量 100 gw 時，甲、乙、丙對應之最大靜摩擦力分別為 100、200、300 gw），則三種平面中，何者的材質最光滑？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">甲</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">乙</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">粗糙度居中</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">丙</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">最粗糙</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">無法判斷</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">圖表可判讀</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒（完整還原原題關係圖＋水平切線比較） -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>📈</span> 原題座標圖還原與等重水平切線沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setGraphDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">甲（最光滑）</button>
+            <button onclick="setGraphDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">乙（中等）</button>
+            <button onclick="setGraphDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">丙（最粗糙）</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-56 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 205" class="w-full h-full">
+            <!-- 座標圖外框 -->
+            <rect x="8" y="8" width="236" height="189" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+
+            <!-- 縱軸與橫軸 -->
+            <line x1="60" y1="26" x2="60" y2="164" stroke="#CBD5E1" stroke-width="2"/>
+            <line x1="60" y1="164" x2="230" y2="164" stroke="#CBD5E1" stroke-width="2"/>
+
+            <!-- 軸標籤 -->
+            <text x="28" y="84" font-size="10.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">下壓</text>
+            <text x="28" y="98" font-size="10.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">重量</text>
+            <text x="28" y="112" font-size="10" fill="#94A3B8" text-anchor="middle">(gw)</text>
+
+            <text x="145" y="191" font-size="10.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">最大靜摩擦力 (gw)</text>
+
+            <!-- 刻度 -->
+            <text x="53" y="175" font-size="10" fill="#94A3B8" text-anchor="end">0</text>
+            <text x="53" y="74" font-size="10.5" fill="#E2E8F0" font-weight="bold" text-anchor="end">100</text>
+            <text x="110" y="177" font-size="10" fill="#E2E8F0" text-anchor="middle">100</text>
+            <text x="160" y="177" font-size="10" fill="#E2E8F0" text-anchor="middle">200</text>
+            <text x="210" y="177" font-size="10" fill="#E2E8F0" text-anchor="middle">300</text>
+
+            <!-- 水平基準線 y=70 (下壓重量=100) -->
+            <line x1="60" y1="70" x2="224" y2="70" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+            <!-- 三條斜直線 (0,0)=(60,164) -->
+            <!-- 甲：(100,100) -> (110,70)，延伸至 (125,42) -->
+            <line id="lineA" x1="60" y1="164" x2="122" y2="47" stroke="#34D399" stroke-width="3"/>
+            <text x="122" y="40" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">甲</text>
+
+            <!-- 乙：(200,100) -> (160,70)，延伸至 (185,46) -->
+            <line id="lineB" x1="60" y1="164" x2="185" y2="46" stroke="#94A3B8" stroke-width="2"/>
+            <text x="188" y="40" font-size="11.5" fill="#CBD5E1" font-weight="bold" text-anchor="middle">乙</text>
+
+            <!-- 丙：(300,100) -> (210,70)，延伸至 (228,59) -->
+            <line id="lineC" x1="60" y1="164" x2="226" y2="60" stroke="#94A3B8" stroke-width="2"/>
+            <text x="228" y="54" font-size="11.5" fill="#CBD5E1" font-weight="bold" text-anchor="middle">丙</text>
+
+            <!-- 動態垂線與交點 -->
+            <line id="dropLine" x1="110" y1="70" x2="110" y2="164" stroke="#34D399" stroke-width="2" stroke-dasharray="3,2"/>
+            <circle id="focusDot" cx="110" cy="70" r="5" fill="#34D399" stroke="#FFFFFF" stroke-width="1.5"/>
+
+            <!-- 右側讀圖判讀卡 -->
+            <rect x="252" y="8" width="170" height="189" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="337" y="34" font-size="14" fill="#34D399" font-weight="bold" text-anchor="middle">甲平面（最光滑）</text>
+
+            <rect x="262" y="48" width="150" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text x="337" y="69" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">固定下壓重量＝100 gw</text>
+
+            <rect x="262" y="92" width="150" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbFric" x="337" y="113" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">最大靜摩擦＝100 gw</text>
+
+            <text id="sbRank" x="337" y="150" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">摩擦力最小 → 最光滑！</text>
+            <text x="337" y="172" font-size="10" fill="#CBD5E1" text-anchor="middle">摩擦大小：丙＞乙＞甲</text>
+            <text x="337" y="188" font-size="10" fill="#94A3B8" text-anchor="middle">小心橫軸才是摩擦力！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (甲平面) 固定下壓重量 100 gw 時，甲的最大靜摩擦力僅 100 gw（最小），代表材質最光滑。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const graphConfigs = {
+      A: {
+        x: 110,
+        color: "#34D399",
+        title: "甲平面（最光滑）",
+        fric: "最大靜摩擦＝100 gw",
+        rank: "摩擦力最小 → 最光滑！",
+        caption: "(甲平面) 固定下壓重量 100 gw 時，甲的最大靜摩擦力僅 100 gw（最小），代表材質最光滑。"
+      },
+      B: {
+        x: 160,
+        color: "#38BDF8",
+        title: "乙平面（粗糙度居中）",
+        fric: "最大靜摩擦＝200 gw",
+        rank: "摩擦力居中（介於甲丙間）",
+        caption: "(乙平面) 固定下壓重量 100 gw 時，乙的最大靜摩擦力為 200 gw，粗糙度介於甲與丙之間。"
+      },
+      C: {
+        x: 210,
+        color: "#FB7185",
+        title: "丙平面（最粗糙）",
+        fric: "最大靜摩擦＝300 gw",
+        rank: "摩擦力最大 → 最粗糙！",
+        caption: "(丙平面) 固定下壓重量 100 gw 時，丙的最大靜摩擦力高達 300 gw（最大），代表材質最粗糙。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "看清座標軸！固定下壓重量（橫切 100 gw），摩擦力最小者最光滑",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「縱軸＝下壓重量、橫軸＝最大靜摩擦力」 ➔ 先確認座標軸方向，切勿直接背斜率！</li>
+                <li>• 「控制變因法」 ➔ 在<strong>相同下壓重量（100 gw）</strong>畫水平線，讀出橫軸的最大靜摩擦力大小</li>
+                <li>• 「材質最光滑」 ➔ 相同正向力下，<strong>最大靜摩擦力越小</strong>，代表接觸面越光滑（甲＝100 ＜ 乙＝200 ＜ 丙＝300）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                1. <strong>讀圖第一步永遠先看軸名：</strong>本題把「最大靜摩擦力」放在<strong>橫軸</strong>，因此越靠<strong>右邊</strong>的線摩擦力越大（丙最粗糙），越靠<strong>左邊</strong>的線摩擦力越小（甲最光滑）。<br>
+                2. <strong>直接代數字最保險：</strong>當下壓重量＝100 gw 時，甲＝100 gw、乙＝200 gw、丙＝300 gw ➔ 光滑度：<strong>甲 ＞ 乙 ＞ 丙</strong>。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">平面材質</th>
+                    <th class="p-3 border border-gray-600/60">下壓 100 gw 時之最大靜摩擦力</th>
+                    <th class="p-3 border border-gray-600/60 text-center">光滑度判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 甲</td>
+                    <td class="p-3 border border-gray-600/60">100 gw（最小）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 最光滑（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 乙</td>
+                    <td class="p-3 border border-gray-600/60">200 gw（居中）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">中等</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 丙</td>
+                    <td class="p-3 border border-gray-600/60">300 gw（最大）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">最粗糙</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 無法判斷</td>
+                    <td class="p-3 border border-gray-600/60">關係圖數據完整，可明確判斷</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 甲平面最大靜摩擦力最小，最光滑【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                在縱軸「下壓重量 ＝ 100 gw」處向右畫一條水平輔助線，分別交甲、乙、丙三條線於橫軸 <strong>100 gw、200 gw、300 gw</strong>。相同正向力下，最大靜摩擦力 <strong>丙 ＞ 乙 ＞ 甲</strong>，因此<strong>甲</strong>平面的阻力最小、材質最光滑，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">圖表題防呆鐵律</span>
+              <p class="text-lg">切記「固定一軸、讀另一軸數值」，就算考題故意將縱橫軸對調也絕不會上當！</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 乙平面粗糙度居中【錯誤・非最光滑】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                下壓重量為 100 gw 時，乙的最大靜摩擦力為 200 gw，大於甲（100 gw）但小於丙（300 gw），因此乙的粗糙程度居中，並非最光滑。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                讀圖時沒畫輔助線核對數值，只憑感覺猜中間值。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 丙平面其實最粗糙【錯誤・中了縱橫軸對調陷阱】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                當下壓重量為 100 gw 時，丙的最大靜摩擦力高達 <strong>300 gw</strong>，是三者中最大的！摩擦力最大代表接觸面<strong>最粗糙</strong>，完全與題目要找的「最光滑」相反。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                背了「斜率越平緩越光滑」的死公式，卻沒看清楚本題把「最大靜摩擦力」改放在<strong>橫軸</strong>！軸線一對調，斜率大小意義就完全反轉。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 數據完整可明確判斷【錯誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                題目已明確給予相同木塊在三種平面上的「下壓重量－最大靜摩擦力」量化關係圖，只要固定相同下壓重量即可比較接觸面粗糙度，完全可以判斷。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                以為沒告訴我們木塊本身的重量就無法判斷；但題幹已說明「取相同木塊」，且直接給了總下壓重量 100 gw 的比較基準。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setGraphDemo(mode) {
+      const cfg = graphConfigs[mode];
+      const drop = document.getElementById('dropLine');
+      drop.setAttribute('x1', cfg.x);
+      drop.setAttribute('x2', cfg.x);
+      drop.setAttribute('stroke', cfg.color);
+
+      const dot = document.getElementById('focusDot');
+      dot.setAttribute('cx', cfg.x);
+      dot.setAttribute('fill', cfg.color);
+
+      ['A', 'B', 'C'].forEach(k => {
+        const line = document.getElementById('line' + k);
+        line.setAttribute('stroke', k === mode ? graphConfigs[k].color : '#64748B');
+        line.setAttribute('stroke-width', k === mode ? '3.5' : '2');
+        const btn = document.getElementById('sb' + k);
+        btn.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+
+      const tEl = document.getElementById('sbTitle');
+      tEl.textContent = cfg.title;
+      tEl.setAttribute('fill', cfg.color);
+
+      const fEl = document.getElementById('sbFric');
+      fEl.textContent = cfg.fric;
+      fEl.setAttribute('fill', cfg.color);
+
+      document.getElementById('sbRank').textContent = cfg.rank;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (['A', 'B', 'C'].includes(opt)) setGraphDemo(opt);
+      else setGraphDemo('A');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setGraphDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r13_b09.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setGraphDemo('A');
+    };
+  </script>
+</body>
+</html>

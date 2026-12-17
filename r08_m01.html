@@ -1,0 +1,521 @@
+<!-- 功能：國中理化第 8 回精熟第 1 題互動教學看板（丙烷燃燒化學反應式係數平衡與最小整數總和） | 產生時間：2026-12-14 21:23 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第8回 精熟第1題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 8 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 1 題：化學反應式平衡與係數總和</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 7・化學反應式平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          1. 某化學反應式為「aC₃H₈＋bO₂→cCO₂＋dH₂O」，若a、b、c、d分別為整數，則a＋b＋c＋d的最小值為何？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">4</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">未平衡全填 1</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">9</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">漏算 O₂ 係數</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">13</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解 (1＋5＋3＋4)</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">17</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">氧原子數錯算</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚖️</span> 四步平衡動畫沙盒（先碳→再氫→最後氧）
+          </span>
+          <div class="flex flex-wrap gap-1">
+            <button onclick="setStep(1)" id="sb1" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">① 設 a＝1</button>
+            <button onclick="setStep(2)" id="sb2" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">② 平衡 C、H</button>
+            <button onclick="setStep(3)" id="sb3" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">③ 平衡 O</button>
+            <button onclick="setStep(4)" id="sb4" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">④ 加總係數</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="10" y="10" width="410" height="170" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="svgStepTitle" x="215" y="34" font-size="14" fill="#38BDF8" font-weight="bold" text-anchor="middle">步驟 ①：找最複雜的分子 C₃H₈，先設係數 a＝1</text>
+
+            <rect x="22" y="48" width="386" height="44" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+            <text id="svgEq" x="215" y="76" font-size="20" fill="#F8FAFC" font-weight="bold" text-anchor="middle">1 C₃H₈ ＋ b O₂ ➔ c CO₂ ＋ d H₂O</text>
+
+            <rect x="22" y="102" width="122" height="32" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+            <text id="svgC" x="83" y="122" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">C：左 3 ／ 右 c</text>
+
+            <rect x="154" y="102" width="122" height="32" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+            <text id="svgH" x="215" y="122" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">H：左 8 ／ 右 2d</text>
+
+            <rect x="286" y="102" width="122" height="32" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
+            <text id="svgO" x="347" y="122" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">O：左 2b ／ 右 2c＋d</text>
+
+            <rect x="22" y="142" width="386" height="28" rx="6" fill="#020617" stroke="#334155" stroke-width="1"/>
+            <text id="svgNote" x="215" y="160" font-size="12.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">技巧：含原子種類最多的 C₃H₈ 先定為 1，最不容易卡關！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          【步驟 ①】先選定最複雜的反應物 C₃H₈，令其係數 a＝1，再依「碳 → 氫 → 氧」順序逐一平衡！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const stepConfigs = {
+      1: {
+        title: "步驟 ①：找最複雜的分子 C₃H₈，先設係數 a＝1",
+        titleColor: "#38BDF8",
+        eq: "1 C₃H₈ ＋ b O₂ ➔ c CO₂ ＋ d H₂O",
+        c: "C：左 3 ／ 右 c",
+        h: "H：左 8 ／ 右 2d",
+        o: "O：左 2b ／ 右 2c＋d",
+        note: "技巧：含原子種類最多的 C₃H₈ 先定為 1，最不容易卡關！",
+        noteColor: "#FBBF24",
+        caption: "【步驟 ①】先選定最複雜的反應物 C₃H₈，令其係數 a＝1，再依「碳 → 氫 → 氧」順序逐一平衡！"
+      },
+      2: {
+        title: "步驟 ②：平衡碳（C）與氫（H）➔ 得 c＝3、d＝4",
+        titleColor: "#38BDF8",
+        eq: "1 C₃H₈ ＋ b O₂ ➔ 3 CO₂ ＋ 4 H₂O",
+        c: "C：左 3 ＝ 右 3 ✔",
+        h: "H：左 8 ＝ 右 8 ✔",
+        o: "O：左 2b ／ 右 6＋4＝10",
+        note: "右邊總氧原子＝3×2（CO₂）＋ 4×1（H₂O）＝ 10 個氧原子！",
+        noteColor: "#FBBF24",
+        caption: "【步驟 ②】左邊 3 個 C ➔ c＝3；左邊 8 個 H ➔ 2d＝8，所以 d＝4！"
+      },
+      3: {
+        title: "步驟 ③：最後平衡單質氧氣（O₂）➔ 2b＝10 ➔ b＝5",
+        titleColor: "#34D399",
+        eq: "1 C₃H₈ ＋ 5 O₂ ➔ 3 CO₂ ＋ 4 H₂O",
+        c: "C：3 ＝ 3 ✔",
+        h: "H：8 ＝ 8 ✔",
+        o: "O：10 ＝ 10 ✔",
+        note: "檢查最簡整數比：a：b：c：d ＝ 1：5：3：4（無法再約分）！",
+        noteColor: "#34D399",
+        caption: "【步驟 ③】右邊共 10 個 O 原子，左邊每個 O₂ 含 2 個 O，因此 b＝10÷2＝5，全部原子完全守恆！"
+      },
+      4: {
+        title: "步驟 ④：係數總和 a＋b＋c＋d ＝ 1＋5＋3＋4 ＝ 13！",
+        titleColor: "#34D399",
+        eq: "a＝1，b＝5，c＝3，d＝4 ➔ 總和＝13",
+        c: "a＝1（別忘記！）",
+        h: "b＝5，c＝3",
+        o: "d＝4 ➔ 共 13",
+        note: "注意：係數「1」在反應式中會省略，但算總和時一定要加進來！",
+        noteColor: "#34D399",
+        caption: "【步驟 ④】最簡整數係數為 1、5、3、4，總和 a＋b＋c＋d＝1＋5＋3＋4＝13，正解選 (C)！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "平衡口訣「先碳 → 再氫 → 最後氧」➔ 1＋5＋3＋4＝13！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「a、b、c、d 分別為整數，求總和最小值」 ➔ 先求反應式的<strong>最簡整數係數</strong>，再把四個係數相加</li>
+                <li>• 「有機物燃燒平衡順序」 ➔ 設最複雜的 C₃H₈ 為 1，依序平衡 <strong>C → H → O</strong></li>
+                <li>• 「容易漏掉的 1」 ➔ 反應式簡寫成 C₃H₈＋5O₂→3CO₂＋4H₂O 時，<strong>a＝1 也要算入總和</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">一步步原子守恆推導</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                ① 令 <strong>a＝1</strong>（1 個 C₃H₈ 含 3 個 C、8 個 H）<br>
+                ② 平衡 C：左邊 3 個 C ➔ <strong>c＝3</strong>（3CO₂）<br>
+                ③ 平衡 H：左邊 8 個 H ➔ 2d＝8 ➔ <strong>d＝4</strong>（4H₂O）<br>
+                ④ 平衡 O：右邊共 3×2＋4×1＝10 個 O ➔ 2b＝10 ➔ <strong>b＝5</strong>（5O₂）<br>
+                ⑤ 總和：a＋b＋c＋d ＝ 1＋5＋3＋4 ＝ <strong>13</strong>！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">係數代號</th>
+                    <th class="p-3 border border-gray-600/60 text-center">對應物質</th>
+                    <th class="p-3 border border-gray-600/60 text-center">最簡整數值</th>
+                    <th class="p-3 border border-gray-600/60 text-center">決定依據</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">a</td>
+                    <td class="p-3 border border-gray-600/60 text-center">C₃H₈</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-bold text-sky-400">1</td>
+                    <td class="p-3 border border-gray-600/60 text-center">先設最複雜分子為 1</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">b</td>
+                    <td class="p-3 border border-gray-600/60 text-center">O₂</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-bold text-sky-400">5</td>
+                    <td class="p-3 border border-gray-600/60 text-center">右邊共 10 個 O ➔ 10÷2＝5</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">c</td>
+                    <td class="p-3 border border-gray-600/60 text-center">CO₂</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-bold text-sky-400">3</td>
+                    <td class="p-3 border border-gray-600/60 text-center">左邊有 3 個 C</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">d</td>
+                    <td class="p-3 border border-gray-600/60 text-center">H₂O</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-bold text-sky-400">4</td>
+                    <td class="p-3 border border-gray-600/60 text-center">左邊有 8 個 H ➔ 8÷2＝4</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60" colspan="2">係數總和 a＋b＋c＋d</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">13</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解 (C)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 4【錯誤・沒平衡直接全部當 1】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若 a＝b＝c＝d＝1，左右兩邊的碳、氫、氧原子數完全不相等（左邊 3 個 C、8 個 H，右邊只有 1 個 C、2 個 H），違反原子不滅與質量守恆，根本沒有平衡！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看到「求最小值」就誤把每個未知數都當成最小正整數 1 相加（1＋1＋1＋1＝4），忽略了化學反應式必須先滿足「反應前後原子種類與數目相等」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 9【錯誤・氧原子數沒算完整】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                右邊 3CO₂ 含有 3×2＝6 個氧原子，4H₂O 含有 4×1＝4 個氧原子，加起來共有 <strong>10 個氧原子</strong>，所以 O₂ 的係數 b 必須是 5，而非 1！若 b 錯算成 1，總和就會誤得 1＋1＋3＋4＝9。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                平衡完 C 和 H 後忘記平衡 O₂，或是只算了其中一個產物的氧原子數，造成 b 值偏小。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 13【正確無誤・最簡整數係數總和】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                平衡後的化學反應式為 <strong>C₃H₈＋5O₂ → 3CO₂＋4H₂O</strong>。<br>
+                最簡整數係數分別為 a＝1、b＝5、c＝3、d＝4，無法再同時除以任何大於 1 的公因數，故最小整數總和為 <strong>1＋5＋3＋4＝13</strong>，選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">考場防錯提醒</span>
+              <p class="text-lg">如果題目改成 C₂H₆ 或 C₄H₁₀，平衡出分數（如 7/2 或 13/2）時，記得把<strong>全部係數同乘以 2</strong> 變成最簡整數再加總！</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) 17【錯誤・把 O₂ 當成單原子 O 或算錯 H₂O】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                右邊共有 10 個氧原子，但氧氣的化學式是雙原子分子 <strong>O₂</strong>，每個 O₂ 就有 2 個氧原子，因此 b＝10÷2＝5；若忘記除以 2 而誤填 b＝10，總和會爆增成 1＋10＋3＋4＝18（或混算 H₂O 係數為 8 而誤選接近的 17）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                忘記把右邊總氧原子數（10）除以 O₂ 的下標 2，或是忘記把 H 的 8 個原子除以 H₂O 的下標 2！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setStep(step) {
+      const cfg = stepConfigs[step];
+      const t = document.getElementById('svgStepTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleColor);
+      document.getElementById('svgEq').textContent = cfg.eq;
+      document.getElementById('svgC').textContent = cfg.c;
+      document.getElementById('svgH').textContent = cfg.h;
+      document.getElementById('svgO').textContent = cfg.o;
+      const n = document.getElementById('svgNote');
+      n.textContent = cfg.note;
+      n.setAttribute('fill', cfg.noteColor);
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      [1, 2, 3, 4].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === step
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      if (opt === 'A') setStep(1);
+      else if (opt === 'B') setStep(2);
+      else if (opt === 'C') setStep(4);
+      else setStep(3);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setStep(4);
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r08_m01.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setStep(4);
+    };
+  </script>
+</body>
+</html>

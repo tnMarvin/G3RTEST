@@ -1,0 +1,516 @@
+<!-- 功能：國中理化第 10 回基礎第 18 題互動教學看板（拆解濃硫酸與稀碳酸腐蝕性差異的兩項速率因素） | 產生時間：2026-12-16 15:21 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第18題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 18 題：濃硫酸與稀碳酸腐蝕性差異因素</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          18. 濃硫酸比稀碳酸的腐蝕性強，主要是因為影響反應速率的哪兩項因素？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">濃度與接觸面積</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">無固體表面積差異</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">反應物性質與濃度</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(本性＋濃度)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">濃度與溫度</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">未提溫度高低</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">催化劑與接觸面積</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">兩項皆未提及</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔍</span> 「濃硫酸 vs 稀碳酸」詞彙拆解沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setPairDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 濃度＋表面積</button>
+            <button onclick="setPairDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">(B) 本性＋濃度</button>
+            <button onclick="setPairDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 濃度＋溫度</button>
+            <button onclick="setPairDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(D) 催化＋表面積</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：文字拆解對照 -->
+            <rect x="14" y="12" width="186" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="107" y="32" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">題幹關鍵字雙因素拆解</text>
+
+            <rect x="24" y="44" width="166" height="46" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="107" y="63" font-size="12" fill="#FBBF24" font-weight="bold" text-anchor="middle">「濃」 vs 「稀」</text>
+            <text x="107" y="81" font-size="10.5" fill="#E2E8F0" text-anchor="middle">➔ 因素 1：溶液濃度高低</text>
+
+            <rect x="24" y="102" width="166" height="46" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="1.5"/>
+            <text x="107" y="121" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle">「硫酸」 vs 「碳酸」</text>
+            <text x="107" y="139" font-size="10.5" fill="#E2E8F0" text-anchor="middle">➔ 因素 2：反應物性質不同</text>
+
+            <text x="107" y="168" font-size="10" fill="#94A3B8" text-anchor="middle">強酸 H₂SO₄ vs 弱酸 H₂CO₃</text>
+
+            <!-- 右側：選項檢核卡 -->
+            <rect x="210" y="12" width="206" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="313" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(B) 反應物性質與濃度</text>
+
+            <rect x="220" y="48" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbItem1" x="313" y="68" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">第一項：反應物性質 ⭕ 符合</text>
+
+            <rect x="220" y="88" width="186" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbItem2" x="313" y="108" font-size="11" fill="#34D399" font-weight="bold" text-anchor="middle">第二項：濃度 ⭕ 符合</text>
+
+            <text id="sbVerdict" x="313" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">檢核結果：🏆 完全吻合（正解）</text>
+            <text id="sbTip" x="313" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">兩組關鍵詞剛好對應兩個變因</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (B) 把名詞拆開來看：「濃／稀」代表濃度，「硫酸（強酸）／碳酸（弱酸）」代表反應物性質不同，兩項完全符合！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const pairConfigs = {
+      A: {
+        title: "(A) 濃度與接觸面積",
+        titleCol: "#FB7185",
+        item1: "第一項：濃度 ⭕ 符合（濃 vs 稀）",
+        item2: "第二項：接觸面積 ❌ 未提及",
+        verdict: "檢核結果：❌ 少一項、錯一項",
+        verdictCol: "#FB7185",
+        tip: "兩者皆為水溶液，無顆粒粗細比較",
+        caption: "(A) 雖然有提到濃度，但題目比較的是兩種液態酸，並沒有提及固體粉末或塊狀等「接觸面積」差異。"
+      },
+      B: {
+        title: "(B) 反應物性質與濃度",
+        titleCol: "#34D399",
+        item1: "第一項：反應物性質 ⭕ 符合",
+        item2: "第二項：濃度 ⭕ 符合",
+        verdict: "檢核結果：🏆 完全吻合（正解）",
+        verdictCol: "#34D399",
+        tip: "兩組關鍵詞剛好對應兩個變因",
+        caption: "(B) 把名詞拆開來看：「濃／稀」代表濃度，「硫酸（強酸）／碳酸（弱酸）」代表反應物性質不同，兩項完全符合！"
+      },
+      C: {
+        title: "(C) 濃度與溫度",
+        titleCol: "#FB7185",
+        item1: "第一項：濃度 ⭕ 符合（濃 vs 稀）",
+        item2: "第二項：溫度 ❌ 未提及",
+        verdict: "檢核結果：❌ 題目沒說哪杯較熱",
+        verdictCol: "#FB7185",
+        tip: "未說明加熱或冷卻條件，不可腦補",
+        caption: "(C) 題目沒有提到硫酸和碳酸的溫度不同，反而明確指出是兩種不同的酸（性質不同）。"
+      },
+      D: {
+        title: "(D) 催化劑與接觸面積",
+        titleCol: "#FB7185",
+        item1: "第一項：催化劑 ❌ 未提及",
+        item2: "第二項：接觸面積 ❌ 未提及",
+        verdict: "檢核結果：❌ 兩項皆無關（不選）",
+        verdictCol: "#FB7185",
+        tip: "題幹完全沒有提到催化劑與顆粒大小",
+        caption: "(D) 濃硫酸與稀碳酸的比較中，既沒有加入催化劑，也沒有比較固體接觸面積，兩者皆無關。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "拆詞秒殺法：「濃 vs 稀」➔ 濃度；「硫酸 vs 碳酸」➔ 反應物性質",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「濃」與「稀」對比 ➔ 明確改變了<strong>反應物濃度</strong>（濃溶液粒子多、碰撞頻繁）</li>
+                <li>• 「硫酸」與「碳酸」對比 ➔ 換成不同種類的酸，屬於<strong>反應物性質</strong>（強酸腐蝕性遠強於弱酸）</li>
+                <li>• 未提溫度、顆粒大小或催化劑 ➔ 排除無關選項</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                碰到「同時比較兩種物質，要選出兩項影響因素」的題型，直接把名詞拆成「形容詞＋名詞」：<br>
+                • 形容詞（<strong>濃</strong> vs <strong>稀</strong>） ➔ <strong>濃度</strong><br>
+                • 名詞（<strong>硫酸</strong> vs <strong>碳酸</strong>） ➔ <strong>反應物性質</strong>（硫酸為強酸且具脫水性、腐蝕性強；碳酸為弱酸，溫和許多）。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項組合</th>
+                    <th class="p-3 border border-gray-600/60">題幹證據檢核</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 濃度與接觸面積</td>
+                    <td class="p-3 border border-gray-600/60">有濃度，但未改變接觸面積</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不選</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 反應物性質與濃度</td>
+                    <td class="p-3 border border-gray-600/60">硫酸≠碳酸（性質）；濃≠稀（濃度）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">🏆 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 濃度與溫度</td>
+                    <td class="p-3 border border-gray-600/60">有濃度，但題幹未提溫度高低</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不選</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 催化劑與接觸面積</td>
+                    <td class="p-3 border border-gray-600/60">兩者皆未出現在題幹比較中</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不選</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・缺乏表面積變因",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 濃度與接觸面積【錯誤・未比較接觸面積】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                雖然「濃」與「稀」確實對應到濃度因素，但題幹並未交代兩種酸是灑在粉狀還是塊狀固體上，沒有改變接觸面積（總表面積）。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                看見「硫酸、碳酸」漏掉物質種類本身不同，卻隨便搭了一個常見名詞「接觸面積」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 反應物性質與濃度【本題正解・雙重因素完全對應】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                題幹比較「濃硫酸」與「稀碳酸」：<br>
+                1. <strong>濃 vs 稀</strong> ➔ 代表溶液<strong>濃度</strong>不同，濃溶液單位體積內粒子較多。<br>
+                2. <strong>硫酸 vs 碳酸</strong> ➔ 代表<strong>反應物性質</strong>不同，硫酸是強酸且具強烈腐蝕性與脫水性，碳酸則是弱酸，兩者本性差異極大。<br>
+                因此主因為「反應物性質與濃度」，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">生活實例對照</span>
+              <p class="text-lg">碳酸就是汽水裡面的酸（可飲用），而濃硫酸會瞬間碳化紙張與皮膚，兩者即使同濃度，性質差異也非常懸殊！</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・缺乏溫度變因",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 濃度與溫度【錯誤・未比較溫度】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                題幹只說「濃硫酸比稀碳酸的腐蝕性強」，完全沒有說明是在高溫或低溫下比較，因此不包含「溫度」這項因素。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「濃度與溫度」是最常一起背的口訣，導致沒有仔細對應題幹中的「硫酸 vs 碳酸（反應物性質）」就誤選了 (C)。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・完全無關",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(D) 催化劑與接觸面積【錯誤・兩項皆未涉及】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                題幹沒有添加任何催化劑，也沒有討論固體顆粒大小（接觸面積），兩項因素都與本題情境無關。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                考試時只要先抓到「濃 vs 稀＝濃度」，就能直接刪掉沒有包含「濃度」的選項 (D)。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPairDemo(mode) {
+      const cfg = pairConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbItem1').textContent = cfg.item1;
+      document.getElementById('sbItem2').textContent = cfg.item2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'B'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setPairDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setPairDemo('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b18.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setPairDemo('B');
+    };
+  </script>
+</body>
+</html>

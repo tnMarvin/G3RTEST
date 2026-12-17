@@ -1,0 +1,548 @@
+<!-- 功能：國中理化第 10 回基礎第 7 題互動教學看板（直接觀察反應速率快慢的指標選擇） | 產生時間：2026-12-16 15:08 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第10回 基礎第7題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 10 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 7 題：直接觀察反應速率的現象判斷</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 9・反應速率與平衡</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          7. 若要直接觀察反應速率的快慢，下列何項變化<span class="text-rose-400 underline decoration-2 underline-offset-4">最不適合</span>直接觀察？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">酸鹼性變化的快慢</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(需儀器/試劑)</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">顏色變化的快慢</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">肉眼直接看</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">生成沉澱的快慢</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">肉眼直接看</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">產生氣泡的快慢</span>
+          </div>
+          <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">肉眼直接看</span>
+        </button>
+      </div>
+
+      <!-- 微觀實驗沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>👁️</span> 肉眼直接觀察反應現象檢核沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setObsDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-rose-600 text-white font-bold">酸鹼性</button>
+            <button onclick="setObsDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">變色</button>
+            <button onclick="setObsDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">沉澱</button>
+            <button onclick="setObsDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">氣泡</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側試管示意 -->
+            <rect x="14" y="12" width="150" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="89" y="30" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">燒杯內的現象</text>
+            <!-- 燒杯輪廓 -->
+            <path d="M52 54 L52 138 Q52 146 60 146 L118 146 Q126 146 126 138 L126 54" fill="none" stroke="#94A3B8" stroke-width="2.5"/>
+            <g id="svgBeakerLayer"></g>
+            <text id="sbBeakerTag" x="89" y="167" font-size="10.5" fill="#FB7185" font-weight="bold" text-anchor="middle">外觀透明無色・看不出 pH</text>
+
+            <!-- 右側判斷面板 -->
+            <rect x="176" y="12" width="240" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="296" y="36" font-size="13.5" fill="#FB7185" font-weight="bold" text-anchor="middle">(A) 酸鹼性變化的快慢</text>
+
+            <rect x="188" y="48" width="216" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbEye" x="296" y="68" font-size="11.5" fill="#FB7185" font-weight="bold" text-anchor="middle">肉眼可見度：✘ 看不出來！</text>
+
+            <rect x="188" y="88" width="216" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbTool" x="296" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">須搭配：酸鹼指示劑或 pH 計</text>
+
+            <text id="sbVerdict" x="296" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">最不適合「直接觀察」➔ 正解</text>
+            <text id="sbTip" x="296" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">酸水與鹼水通常都是透明無色液體</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (酸鹼性變化) 溶液的酸鹼性無法靠肉眼直接看穿，必須借助廣用試紙、指示劑變色或 pH 計才能間接測得。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const obsConfigs = {
+      A: {
+        beakerTag: "外觀透明無色・看不出酸鹼",
+        tagCol: "#FB7185",
+        title: "(A) 酸鹼性變化的快慢",
+        titleCol: "#FB7185",
+        eye: "肉眼可見度：✘ 看不出來！",
+        eyeCol: "#FB7185",
+        tool: "須搭配：酸鹼指示劑或 pH 計",
+        verdict: "最不適合「直接觀察」➔ 正解",
+        verdictCol: "#34D399",
+        tip: "酸液與鹼液大多為透明無色，無法用眼睛直接分辨",
+        caption: "(酸鹼性變化) 溶液的酸鹼性無法靠肉眼直接看穿，必須借助廣用試紙、指示劑變色或 pH 計才能間接測得。",
+        svg: `
+          <rect x="54" y="76" width="70" height="68" rx="4" fill="#38BDF8" opacity="0.18"/>
+          <text x="89" y="114" font-size="12" fill="#94A3B8" font-weight="bold" text-anchor="middle">pH = ?</text>
+        `
+      },
+      B: {
+        beakerTag: "溶液色澤明顯改變・一眼看出",
+        tagCol: "#34D399",
+        title: "(B) 顏色變化的快慢",
+        titleCol: "#38BDF8",
+        eye: "肉眼可見度：✅ 非常明顯！",
+        eyeCol: "#34D399",
+        tool: "觀察法：計時記錄變色所需秒數",
+        verdict: "適合直接觀察（不選）",
+        verdictCol: "#38BDF8",
+        tip: "例：氯化亞鈷或過錳酸鉀反應褪色",
+        caption: "(顏色變化) 只要物質本身反應前後有明顯顏色改變，用眼睛和碼錶就能直接比較反應快慢。",
+        svg: `
+          <rect x="54" y="76" width="70" height="68" rx="4" fill="#EC4899" opacity="0.55"/>
+          <text x="89" y="114" font-size="11.5" fill="#F8FAFC" font-weight="bold" text-anchor="middle">藍 ➔ 粉紅</text>
+        `
+      },
+      C: {
+        beakerTag: "白色／黃色固體沉於杯底",
+        tagCol: "#34D399",
+        title: "(C) 生成沉澱的快慢",
+        titleCol: "#38BDF8",
+        eye: "肉眼可見度：✅ 非常明顯！",
+        eyeCol: "#34D399",
+        tool: "觀察法：觀察混濁或遮住黑十字時間",
+        verdict: "適合直接觀察（不選）",
+        verdictCol: "#38BDF8",
+        tip: "例：硫代硫酸鈉與鹽酸生成黃色硫沉澱",
+        caption: "(生成沉澱) 原本澄清的溶液逐漸變得混濁並產生固體沉澱，肉眼極易直接判斷快慢。",
+        svg: `
+          <rect x="54" y="76" width="70" height="68" rx="4" fill="#FBBF24" opacity="0.22"/>
+          <circle cx="68" cy="134" r="5" fill="#FBBF24"/><circle cx="82" cy="137" r="6" fill="#FBBF24"/>
+          <circle cx="98" cy="135" r="5.5" fill="#FBBF24"/><circle cx="112" cy="136" r="5" fill="#FBBF24"/>
+          <circle cx="88" cy="126" r="4" fill="#FBBF24"/>
+        `
+      },
+      D: {
+        beakerTag: "氣泡冒出・可數每秒氣泡數",
+        tagCol: "#34D399",
+        title: "(D) 產生氣泡的快慢",
+        titleCol: "#38BDF8",
+        eye: "肉眼可見度：✅ 非常明顯！",
+        eyeCol: "#34D399",
+        tool: "觀察法：看冒泡劇烈程度或集氣速率",
+        verdict: "適合直接觀察（不選）",
+        verdictCol: "#38BDF8",
+        tip: "例：雙氧水加二氧化錳、大理石加鹽酸",
+        caption: "(產生氣泡) 反應產生大量氣泡冒出液面，可直接觀察冒泡的劇烈程度來比較速率。",
+        svg: `
+          <rect x="54" y="76" width="70" height="68" rx="4" fill="#38BDF8" opacity="0.25"/>
+          <circle cx="72" cy="126" r="4" fill="none" stroke="#E0F2FE" stroke-width="1.5"/>
+          <circle cx="94" cy="110" r="5" fill="none" stroke="#E0F2FE" stroke-width="1.5"/>
+          <circle cx="82" cy="90" r="4.5" fill="none" stroke="#E0F2FE" stroke-width="1.5"/>
+          <circle cx="104" cy="84" r="3.5" fill="none" stroke="#E0F2FE" stroke-width="1.5"/>
+        `
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "肉眼直接觀察 ➔ 找「看得見的外觀變化」（色變、沉澱、氣泡）",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「直接觀察」 ➔ 不靠儀器或額外試劑，只用<strong>肉眼</strong>就能看出來的變化</li>
+                <li>• 「最不適合直接觀察」 ➔ 找出外觀看不出來、必須靠<strong>試紙或儀器間接測量</strong>的項目</li>
+                <li>• 「酸鹼性」 ➔ 酸與鹼溶液大多為無色透明，肉眼根本看不出 pH 值高低</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                在實驗室中，<strong>顏色改變</strong>、<strong>生成沉澱（變混濁）</strong>、<strong>產生氣泡</strong>都能用眼睛直接觀察快慢；唯獨<strong>酸鹼性變化</strong>是無形的離子濃度改變，必須先加入指示劑或使用 pH 計才能測得，最不適合直接觀察！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">變化項目</th>
+                    <th class="p-3 border border-gray-600/60">肉眼是否可直接看見</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(A) 酸鹼性變化</td>
+                    <td class="p-3 border border-gray-600/60">無法直接看見，須靠指示劑或 pH 計</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 最不適合（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 顏色變化</td>
+                    <td class="p-3 border border-gray-600/60">肉眼可直接辨識深淺或變色</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">適合直接觀察</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 生成沉澱</td>
+                    <td class="p-3 border border-gray-600/60">肉眼可直接看到變混濁或沉澱物</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">適合直接觀察</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 產生氣泡</td>
+                    <td class="p-3 border border-gray-600/60">肉眼可直接觀察氣泡冒出劇烈程度</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-sky-400">適合直接觀察</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(A) 酸鹼性變化的快慢【本題正解・無法以肉眼直接觀察】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                溶液的酸鹼性取決於水溶液中 H⁺ 與 OH⁻ 的濃度大小，兩者本身都沒有顏色。因此無法只靠肉眼「直接觀察」酸鹼性的變化快慢，必須額外加入<strong>酸鹼指示劑</strong>（例如酚酞、石蕊）或使用 <strong>pH 計</strong>測量，故選 (A)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">延伸思考</span>
+              <p class="text-lg">切勿直接用嘴嚐或用手觸摸化學藥品的酸鹼性，必須使用指示劑或 pH 計間接測試！</p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・適合直接觀察",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(B) 顏色變化的快慢【錯誤・可用肉眼直接觀察】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                如果反應過程中出現明顯的顏色改變（例如有色溶液褪色、或無色變成紫紅色），我們可以直接用眼睛盯著燒杯並計時，非常直覺且方便。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                忽略題目問的是「最<strong>不</strong>適合直接觀察」，看到「顏色變化」覺得很熟就誤選。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・適合直接觀察",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(C) 生成沉澱的快慢【錯誤・可用肉眼直接觀察】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                生成沉澱會讓原本澄清的溶液迅速變混濁（例如課本必做的「硫代硫酸鈉＋鹽酸」生成黃色硫沉澱遮住瓶底黑十字實驗），只要肉眼往下看就能精準比較快慢。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為沉澱要等全部掉到杯底秤重才能比快慢；其實只要觀察「溶液開始變混濁、遮住記號的時間」就能直接比較！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・適合直接觀察",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "(D) 產生氣泡的快慢【錯誤・可用肉眼直接觀察】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
+              <h4 class="text-xl font-bold text-sky-400 mb-2">🔍 科學推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                反應時若產生氣體（如大理石加鹽酸產生 CO₂、雙氧水分解產生 O₂），可以直接用肉眼觀察液體中氣泡冒出的劇烈程度或氣泡數量，非常適合直接比較速率快慢。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                有些同學覺得無色氣體（如二氧化碳）看不見，其實氣體在液體中是以「氣泡」形式冒出，肉眼一看就非常清楚！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setObsDemo(mode) {
+      const cfg = obsConfigs[mode];
+      document.getElementById('svgBeakerLayer').innerHTML = cfg.svg;
+      const tag = document.getElementById('sbBeakerTag');
+      tag.textContent = cfg.beakerTag;
+      tag.setAttribute('fill', cfg.tagCol);
+
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+
+      const e = document.getElementById('sbEye');
+      e.textContent = cfg.eye;
+      e.setAttribute('fill', cfg.eyeCol);
+
+      document.getElementById('sbTool').textContent = cfg.tool;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        if (k === mode) {
+          b.className = k === 'A'
+            ? 'text-xs px-2 py-1 rounded bg-rose-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          b.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setObsDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setObsDemo('A');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r10_b07.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setObsDemo('A');
+    };
+  </script>
+</body>
+</html>
