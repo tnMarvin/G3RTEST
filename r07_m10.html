@@ -1,0 +1,488 @@
+<!-- 功能：國中理化第 7 回精熟第 10 題互動教學看板（凸透鏡虛像與實像用紙屏與眼睛觀看的差別） | 產生時間：2026-12-17 13:45 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第7回 精熟第10題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 7 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 10 題：虛像與實像的觀察方式（眼睛 vs. 紙屏）</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊（完整還原題組共用實驗數據） -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 4・光</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          10. 小華利用白色屏幕、燭火與未知焦距的凸透鏡操作實驗（已知焦距介於 10～13 cm 間），結果記錄如下：甲圖物距 10 cm，紙屏前後移動皆沒有成像；乙圖物距 14 cm，紙屏上成放大倒立實像；丙圖物距 26 cm，紙屏上成縮小倒立實像。如果將屏幕改成小華自己的眼睛，則小華將可以看見哪幾個燭火的像？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">只有甲乙</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">漏掉丙實像</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">只有甲丙</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">漏掉乙實像</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">只有乙丙</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">誤以為虛像看不到</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">甲乙丙</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(虛像＋實像都看見)</span>
+        </button>
+      </div>
+
+      <!-- 紙屏 vs 眼睛觀測沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>👁️</span> 白紙屏 vs. 眼睛直接觀看成像比較沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setViewDemo('screen')" id="sbScreen" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">用白紙屏接收</button>
+            <button onclick="setViewDemo('eye')" id="sbEye" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">改成眼睛觀看</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <text id="sbTitle" x="215" y="25" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">觀測工具：用「眼睛」在鏡後直接看 ➔ 甲乙丙全都能看見！</text>
+
+            <!-- 三張對照小卡 -->
+            <rect x="14" y="38" width="126" height="112" rx="8" fill="#1E293B" stroke="#A78BFA" stroke-width="1.5"/>
+            <text x="77" y="58" font-size="12" fill="#DDD6FE" font-weight="bold" text-anchor="middle">甲（物距 10 cm）</text>
+            <text x="77" y="78" font-size="11" fill="#C4B5FD" text-anchor="middle">f 內 ➔ 正立放大虛像</text>
+            <text x="77" y="96" font-size="10.5" fill="#94A3B8" text-anchor="middle">（就像用放大鏡看字）</text>
+            <rect x="26" y="108" width="102" height="30" rx="6" fill="#0F172A"/>
+            <text id="resA" x="77" y="128" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle">👁️ 眼睛：✅ 看得見！</text>
+
+            <rect x="152" y="38" width="126" height="112" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="215" y="58" font-size="12" fill="#BAE6FD" font-weight="bold" text-anchor="middle">乙（物距 14 cm）</text>
+            <text x="215" y="78" font-size="11" fill="#7DD3FC" text-anchor="middle">f～2f ➔ 倒立放大實像</text>
+            <text x="215" y="96" font-size="10.5" fill="#94A3B8" text-anchor="middle">（實際光線在後方會聚）</text>
+            <rect x="164" y="108" width="102" height="30" rx="6" fill="#0F172A"/>
+            <text id="resB" x="215" y="128" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle">👁️ 眼睛：✅ 看得見！</text>
+
+            <rect x="290" y="38" width="126" height="112" rx="8" fill="#1E293B" stroke="#34D399" stroke-width="1.5"/>
+            <text x="353" y="58" font-size="12" fill="#A7F3D0" font-weight="bold" text-anchor="middle">丙（物距 26 cm）</text>
+            <text x="353" y="78" font-size="11" fill="#6EE7B7" text-anchor="middle">2f 外 ➔ 倒立縮小實像</text>
+            <text x="353" y="96" font-size="10.5" fill="#94A3B8" text-anchor="middle">（實際光線在後方會聚）</text>
+            <rect x="302" y="108" width="102" height="30" rx="6" fill="#0F172A"/>
+            <text id="resC" x="353" y="128" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle">👁️ 眼睛：✅ 看得見！</text>
+
+            <text id="sbFooter" x="215" y="174" font-size="11.5" fill="#FDE047" font-weight="bold" text-anchor="middle">關鍵觀念：實像與虛像都能被「眼睛」看見；只有「實像」能呈現在白紙屏上！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (改成眼睛觀看) 虛像雖然無法投影在白色紙屏上，但折射光線進入小華的眼睛後，大腦仍能清楚看見正立放大虛像，故甲、乙、丙都看得到！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const viewConfigs = {
+      screen: {
+        title: "觀測工具：用「白色紙屏」接收 ➔ 僅乙、丙可成像",
+        titleCol: "#FBBF24",
+        resA: "📄 紙屏：❌ 沒成像", colA: "#FB7185",
+        resB: "📄 紙屏：✅ 放大實像", colB: "#34D399",
+        resC: "📄 紙屏：✅ 縮小實像", colC: "#34D399",
+        footer: "紙屏只能接收「實際光線會聚」的實像，無法顯示甲圖焦點內的虛像",
+        caption: "(用白紙屏) 白色紙屏只能接住實像（乙、丙），無法接收到同側發散折射光延伸形成的虛像（甲）。"
+      },
+      eye: {
+        title: "觀測工具：用「眼睛」在鏡後直接看 ➔ 甲乙丙全都能看見！",
+        titleCol: "#34D399",
+        resA: "👁️ 眼睛：✅ 看得見！", colA: "#34D399",
+        resB: "👁️ 眼睛：✅ 看得見！", colB: "#34D399",
+        resC: "👁️ 眼睛：✅ 看得見！", colC: "#34D399",
+        footer: "關鍵觀念：實像與虛像都能被「眼睛」看見；只有「實像」能呈現在白紙屏上！",
+        caption: "(改成眼睛觀看) 虛像雖然無法投影在白色紙屏上，但折射光線進入小華的眼睛後，大腦仍能清楚看見正立放大虛像，故甲、乙、丙都看得到！"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "實像與虛像「眼睛都看得到」；紙屏才只能接收實像",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「紙屏沒有成像（甲圖）」 ➔ 不是沒有像，而是焦點內形成<strong>正立放大虛像</strong>（紙屏接不到）</li>
+                <li>• 「改成小華的眼睛」 ➔ 眼睛本身也有水晶體可會聚發散光，只要有光線射入眼睛就能成像在視網膜上</li>
+                <li>• 「實像 vs. 虛像」 ➔ <strong>眼睛：實像、虛像都能看見</strong>；紙屏：只能呈現實像</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                想一想我們平常拿<strong>放大鏡（凸透鏡焦點內）</strong>看螞蟻、或是照<strong>平面鏡</strong>：紙屏上接不到任何像，但你的<strong>眼睛卻能看得一清二楚</strong>！<br>
+                因此甲的虛像看得到，乙與丙的實像（站在成像位置後方讓光射入眼睛）也都能看得到，故 <strong>甲、乙、丙全都可以看見</strong>！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">實驗圖別</th>
+                    <th class="p-3 border border-gray-600/60">像的性質</th>
+                    <th class="p-3 border border-gray-600/60 text-center">白紙屏</th>
+                    <th class="p-3 border border-gray-600/60 text-center">人眼觀看</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">甲（10 cm＜f）</td>
+                    <td class="p-3 border border-gray-600/60">正立放大<strong>虛像</strong></td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 看不到</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-emerald-400 font-bold">✅ 看得到</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">乙（f＜14＜2f）</td>
+                    <td class="p-3 border border-gray-600/60">倒立放大<strong>實像</strong></td>
+                    <td class="p-3 border border-gray-600/60 text-center text-emerald-400">✅ 看得到</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-emerald-400 font-bold">✅ 看得到</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">丙（26 cm＞2f）</td>
+                    <td class="p-3 border border-gray-600/60">倒立縮小<strong>實像</strong></td>
+                    <td class="p-3 border border-gray-600/60 text-center text-emerald-400">✅ 看得到</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-emerald-400 font-bold">✅ 看得到</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60" colspan="2">小華改用眼睛時可看見的總和</td>
+                    <td class="p-3 border border-gray-600/60 text-center" colspan="2">✅ 甲、乙、丙（選 D）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・遺漏丙圖",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 只有甲乙【錯誤・丙也是實像，眼睛一樣看得到】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                乙圖與丙圖都屬於實像，實像原本就能在白色紙屏上看到；當把紙屏拿掉，讓眼睛站在像的位置後方承接發散出來的光線，乙和丙的像同樣都可以看得到，沒有理由漏掉丙。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                誤以為「眼睛只能看到放大的像（甲和乙），不能看縮小的實像（丙）」，忽略只要光線進入瞳孔就能看到成像。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・遺漏乙圖",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 只有甲丙【錯誤・乙也是實像，眼睛一樣看得到】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                乙圖（14 cm）和丙圖（26 cm）都在白色紙屏上成功成像（都是實像），光線會先在像的位置實際交會後再繼續往前傳播進入眼睛，因此乙、丙都能被看見。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                混淆了實像與虛像的觀察方向，以為某一個實像無法用眼睛看到。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・最高頻迷思陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 只有乙丙【錯誤・誤以為虛像用眼睛也看不到】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「只有乙丙」是<strong>白色紙屏</strong>看到的結果！甲圖因為物體在焦點內，形成的是<strong>正立放大虛像</strong>（就像平常拿放大鏡看書本上的字），雖然紙屏接不到，但<strong>小華用眼睛透過透鏡看</strong>是完全看得到的！
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把「虛像無法呈現在紙屏上」錯背成「虛像是假的、連眼睛都看不到」！請記住：我們照鏡子、用放大鏡看到的全部都是「虛像」！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 甲乙丙【本題正解・實像與虛像眼睛全都能看見】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                • <strong>甲圖</strong>：物距在焦距內，經凸透鏡成<strong>正立放大虛像</strong>；虛像雖不能投影在白色紙屏上，但折射光線進入小華眼睛後依然能清楚看見。<br>
+                • <strong>乙圖、丙圖</strong>：分別形成倒立放大實像與倒立縮小實像，不僅紙屏接得到，移開紙屏後用眼睛在像的後方一樣看得到。<br>
+                因此甲、乙、丙三個燭火的像都能看見，故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">實像 vs. 虛像終極分辨口訣</span>
+              <p class="text-lg">紙屏只能接「實像」；眼睛則是「實像、虛像」統統看得到！（例外：只有物在焦點 f 上不成像）</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setViewDemo(mode) {
+      const cfg = viewConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+
+      const a = document.getElementById('resA'); a.textContent = cfg.resA; a.setAttribute('fill', cfg.colA);
+      const b = document.getElementById('resB'); b.textContent = cfg.resB; b.setAttribute('fill', cfg.colB);
+      const c = document.getElementById('resC'); c.textContent = cfg.resC; c.setAttribute('fill', cfg.colC);
+
+      document.getElementById('sbFooter').textContent = cfg.footer;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      document.getElementById('sbScreen').className = mode === 'screen'
+        ? 'text-xs px-2 py-1 rounded bg-amber-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      document.getElementById('sbEye').className = mode === 'eye'
+        ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+        : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setViewDemo(opt === 'C' ? 'screen' : 'eye');
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setViewDemo('eye');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r07_m10.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setViewDemo('eye');
+    };
+  </script>
+</body>
+</html>

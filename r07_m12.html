@@ -1,0 +1,558 @@
+<!-- 功能：國中理化第 7 回精熟第 12 題互動教學看板（聲音強度比較與波形振幅精密數格量測） | 產生時間：2026-12-17 13:45 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第7回 精熟第12題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 7 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 12 題：波形振幅數格與聲音強度比較</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊（完整還原題組共用波形情境） -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 3・波動與聲音</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          12. 如附圖為同一時間內，在同一介質中甲、乙、丙、丁四支音叉所發出的聲音之波形，圖中每一方格的邊長所代表的距離相同。哪兩支音叉所發出的聲音強度相同？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">甲乙</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">2 格 vs 1 格</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">乙丙</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(皆為 1 格)</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">丙丁</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">1 格 vs 1.5 格</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">甲丁</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">誘答陷阱(2 vs 1.5)</span>
+        </button>
+      </div>
+
+      <!-- 振幅量尺精密比對沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>📏</span> 波形振幅（中線到波峰格數）比對沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setAmpPair('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">甲 vs 乙</button>
+            <button onclick="setAmpPair('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">乙 vs 丙 (正解)</button>
+            <button onclick="setAmpPair('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">丙 vs 丁</button>
+            <button onclick="setAmpPair('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">甲 vs 丁 (陷阱)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-56 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 198" class="w-full h-full">
+            <!-- 左側四支音叉精確格線與振幅標註 -->
+            <g id="ampWaveGrids"></g>
+
+            <!-- 右側比對卡 -->
+            <rect x="246" y="10" width="172" height="178" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbTitle" x="332" y="34" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle">(B) 比較「乙」與「丙」</text>
+
+            <rect x="256" y="46" width="152" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbAmp1" x="332" y="67" font-size="11.5" fill="#FBBF24" font-weight="bold" text-anchor="middle">乙振幅 ＝ 1 格</text>
+
+            <rect x="256" y="88" width="152" height="34" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbAmp2" x="332" y="109" font-size="11.5" fill="#F472B6" font-weight="bold" text-anchor="middle">丙振幅 ＝ 1 格</text>
+
+            <text id="sbVerdict" x="332" y="144" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">✅ 振幅相等 ➔ 強度相同！</text>
+            <text id="sbTip" x="332" y="168" font-size="10.5" fill="#CBD5E1" text-anchor="middle">注意：丁只佔 1.5 格，沒頂到邊線！</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (乙 vs 丙) 振幅＝平衡位置（中線）到波峰的垂直格數：乙＝1 格、丙＝1 格，兩者振幅相等，故聲音強度相同！
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    function buildAmpWavesSvg(pair) {
+      const pairMap = { A: ['A', 'B'], B: ['B', 'C'], C: ['C', 'D'], D: ['A', 'D'] };
+      const activeSet = pairMap[pair] || ['B', 'C'];
+
+      const x0 = 32;
+      const cell = 11.5;
+      const rows = [
+        { id: 'A', label: '甲', ampText: '2格', yTop: 12, hCell: 4, ampCell: 2, wlCell: 4, type: 'sin', col: '#38BDF8' },
+        { id: 'B', label: '乙', ampText: '1格', yTop: 68, hCell: 2, ampCell: 1, wlCell: 2, type: 'sin', col: '#FBBF24' },
+        { id: 'C', label: '丙', ampText: '1格', yTop: 100, hCell: 2, ampCell: 1, wlCell: 6, type: 'tri', col: '#F472B6' },
+        { id: 'D', label: '丁', ampText: '1.5格', yTop: 132, hCell: 4, ampCell: 1.5, wlCell: 4, type: 'sin', col: '#A78BFA' }
+      ];
+
+      let out = '';
+      rows.forEach(r => {
+        const active = activeSet.includes(r.id);
+        const op = active ? '1' : '0.25';
+        const w = 15 * cell;
+        const h = r.hCell * cell;
+        const yMid = r.yTop + h / 2;
+
+        out += `<g opacity="${op}">`;
+        out += `<text x="15" y="${yMid + 4}" font-size="11.5" fill="${active ? r.col : '#94A3B8'}" font-weight="bold">${r.label}</text>`;
+        out += `<rect x="${x0}" y="${r.yTop}" width="${w}" height="${h}" fill="#0F172A" stroke="#334155" stroke-width="1"/>`;
+        for (let c = 1; c < 15; c++) {
+          const lx = x0 + c * cell;
+          out += `<line x1="${lx}" y1="${r.yTop}" x2="${lx}" y2="${r.yTop + h}" stroke="#1E293B" stroke-width="1"/>`;
+        }
+        for (let k = 1; k < r.hCell; k++) {
+          const ly = r.yTop + k * cell;
+          out += `<line x1="${x0}" y1="${ly}" x2="${x0 + w}" y2="${ly}" stroke="${k === r.hCell / 2 ? '#64748B' : '#1E293B'}" stroke-width="1"/>`;
+        }
+
+        if (r.type === 'sin') {
+          let pts = [];
+          for (let px = 0; px <= w; px += 2) {
+            const phase = (px / (r.wlCell * cell)) * 2 * Math.PI;
+            const y = yMid - Math.sin(phase) * (r.ampCell * cell);
+            pts.push(`${x0 + px},${y.toFixed(1)}`);
+          }
+          out += `<polyline points="${pts.join(' ')}" fill="none" stroke="${r.col}" stroke-width="2"/>`;
+        } else {
+          const stops = [0, 1.5, 4.5, 7.5, 10.5, 13.5, 15];
+          const vals =  [0,   1,  -1,   1,   -1,    1,    0];
+          const pts = stops.map((s, idx) => `${x0 + s * cell},${(yMid - vals[idx] * r.ampCell * cell).toFixed(1)}`);
+          out += `<polyline points="${pts.join(' ')}" fill="none" stroke="${r.col}" stroke-width="2"/>`;
+        }
+
+        // 右側振幅標籤（標在網格右緣）
+        out += `<text x="${x0 + w + 6}" y="${yMid + 4}" font-size="11" fill="${active ? r.col : '#64748B'}" font-weight="bold">${r.ampText}</text>`;
+        out += `</g>`;
+      });
+      return out;
+    }
+
+    const pairConfigs = {
+      A: {
+        title: "(A) 比較「甲」與「乙」",
+        titleCol: "#FB7185",
+        amp1: "甲振幅 ＝ 2 格",
+        amp2: "乙振幅 ＝ 1 格",
+        verdict: "❌ 振幅不等（甲強度大於乙）",
+        verdictCol: "#FB7185",
+        tip: "甲從中線往上 2 格，乙只有 1 格",
+        caption: "(甲 vs 乙) 甲振幅 2 格、乙振幅 1 格，兩者振幅明顯不同，強度不相等。"
+      },
+      B: {
+        title: "(B) 比較「乙」與「丙」",
+        titleCol: "#34D399",
+        amp1: "乙振幅 ＝ 1 格",
+        amp2: "丙振幅 ＝ 1 格",
+        verdict: "✅ 振幅相等 ➔ 強度相同！",
+        verdictCol: "#34D399",
+        tip: "注意：丁只佔 1.5 格，沒頂到邊線！",
+        caption: "(乙 vs 丙) 振幅＝平衡位置（中線）到波峰的垂直格數：乙＝1 格、丙＝1 格，兩者振幅相等，故聲音強度相同！"
+      },
+      C: {
+        title: "(C) 比較「丙」與「丁」",
+        titleCol: "#FB7185",
+        amp1: "丙振幅 ＝ 1 格",
+        amp2: "丁振幅 ＝ 1.5 格",
+        verdict: "❌ 振幅不等（丁大於丙）",
+        verdictCol: "#FB7185",
+        tip: "丁雖然沒頂到第 2 格，仍大於 1 格",
+        caption: "(丙 vs 丁) 丙振幅 1 格、丁振幅 1.5 格，兩者振幅不同，聲音強度不相等。"
+      },
+      D: {
+        title: "(D) 比較「甲」與「丁」（最大陷阱）",
+        titleCol: "#FBBF24",
+        amp1: "甲振幅 ＝ 2 格（頂到框線）",
+        amp2: "丁振幅 ＝ 1.5 格（留白半格！）",
+        verdict: "❌ 振幅不等！切勿只看波形長相",
+        verdictCol: "#FB7185",
+        tip: "甲和丁波長一樣（4格），但高度不同",
+        caption: "(甲 vs 丁) 許多同學只看甲和丁波寬一樣就誤選！仔細數中線往上格數：甲佔滿 2 格，丁僅 1.5 格（離邊線還差半格）。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "聲音強度＝看「振幅」（中線到波峰的垂直格數）➔ 乙、丙皆為 1 格",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「聲音強度（響度）」 ➔ 只與波的<strong>振幅</strong>（偏離平衡位置的最大垂直距離）有關</li>
+                <li>• 「每方格邊長相同」 ➔ 一定要<strong>實際數格子</strong>，不可被「圖框總格數」或「波長」誤導</li>
+                <li>• 「小心丁的視覺陷阱」 ➔ 丁雖然也畫在 4 格高框內，但波峰<strong>沒有頂到最上緣</strong>（僅 1.5 格）</li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                從每個波形的<strong>平衡位置（水平中線）往上數到最高點（波峰）</strong>：<br>
+                • 甲：從中線往上佔滿 <strong>2 格</strong><br>
+                • 乙：從中線往上剛好 <strong>1 格</strong> ✅<br>
+                • 丙：從中線往上剛好 <strong>1 格</strong> ✅<br>
+                • 丁：從中線往上只有 <strong>1.5 格</strong>（波峰離框線還差半格！）<br>
+                因此僅 <strong>乙與丙</strong> 振幅相等，聲音強度相同！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項組合</th>
+                    <th class="p-3 border border-gray-600/60">各自振幅格數（中線到波峰）</th>
+                    <th class="p-3 border border-gray-600/60 text-center">強度是否相同</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 甲乙</td>
+                    <td class="p-3 border border-gray-600/60">甲 2 格 vs. 乙 1 格</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不同</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(B) 乙丙</td>
+                    <td class="p-3 border border-gray-600/60">乙 1 格 vs. 丙 1 格</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 相同（正解）</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 丙丁</td>
+                    <td class="p-3 border border-gray-600/60">丙 1 格 vs. 丁 1.5 格</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 不同</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 甲丁</td>
+                    <td class="p-3 border border-gray-600/60">甲 2 格 vs. 丁 1.5 格（頻率相同但振幅不同）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 不同（高頻陷阱）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・振幅不等",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 甲乙【錯誤・甲振幅 2 格，乙振幅 1 格】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                甲波形的振幅是 <strong>2 格</strong>，乙波形的振幅只有 <strong>1 格</strong>，甲的振幅是乙的 2 倍，因此甲的聲音強度明顯大於乙，不可能相同。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                因為甲和乙都是標準正弦波、外型相似，卻沒注意到兩者的「垂直高度（振幅）」差了一倍。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(B) 乙丙【本題正解・振幅皆為 1 格，聲音強度相同】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                聲音的強度（響度）由波的<strong>振幅</strong>（偏離平衡位置的最大位移）決定。雖然乙是正弦波（波長 2 格）、丙是三角波（波長約 6 格），兩者音調與音色不同，但它們從平衡位置往上到波峰的高度都剛好是 <strong>1 格</strong>，所以聲音強度相等，故選 (B)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">考場防錯檢查法</span>
+              <p class="text-lg">算振幅永遠只量「<strong>中線到最高點</strong>」的格數，不要管波長寬度，也不要管它是圓弧波還是尖角波！</p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・振幅不等",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(C) 丙丁【錯誤・丙振幅 1 格，丁振幅 1.5 格】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                丙的振幅為 <strong>1 格</strong>，而丁雖然沒有頂到 4 格高的框線邊緣，但從平衡線往上數仍有 <strong>1.5 格</strong>，大於丙的 1 格，因此丁的聲音強度比丙大。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                目測錯覺：覺得乙丙框較矮、丙又是三角波，誤以為丁也沒很高而把丙丁配對。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・最大誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) 甲丁【錯誤・音調相同，但振幅 2 格 vs. 1.5 格不同】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                甲與丁的波長（4 格）與頻率（4 個波）相同，代表它們相同的是<strong>「音調（高低）」</strong>！若仔細觀察兩者高度：甲波峰頂到第 2 格邊線（振幅＝2 格），丁波峰卻只到第 1.5 格（上方還留半格空白），因此兩者振幅與強度<strong>並不相同</strong>。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                ① 看到甲、丁都畫在「4 格高的方格紙」內，就沒細看丁其實沒畫滿 2 格。<br>
+                ② 把「頻率相同（音調相同）」誤記成「強度相同」。
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setAmpPair(mode) {
+      document.getElementById('ampWaveGrids').innerHTML = buildAmpWavesSvg(mode);
+      const cfg = pairConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title;
+      t.setAttribute('fill', cfg.titleCol);
+      document.getElementById('sbAmp1').textContent = cfg.amp1;
+      document.getElementById('sbAmp2').textContent = cfg.amp2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const b = document.getElementById('sb' + k);
+        b.className = k === mode
+          ? (k === 'B' ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold' : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold')
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setAmpPair(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setAmpPair('B');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r07_m12.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setAmpPair('B');
+    };
+  </script>
+</body>
+</html>

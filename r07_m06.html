@@ -1,0 +1,512 @@
+<!-- 功能：國中理化第 7 回精熟第 6 題互動教學看板（凸透鏡兩倍焦距處出發光線的折射路徑） | 產生時間：2026-12-17 13:42 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第7回 精熟第6題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 7 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 6 題：凸透鏡 2f 處射出光線之折射路徑</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 4・光</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          6. 有一光線射向一凸透鏡，經凸透鏡折射之後，其路徑最可能為附圖中的何者？（光線由凸透鏡左側主軸上 2f 處出發，斜向右上方射向凸透鏡上半部）
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">甲</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">凹透鏡才發散</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">乙</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">應自左側 f 發出</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">丙</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(過右側 2f)</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">丁</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">應為平行光入射</span>
+        </button>
+      </div>
+
+      <!-- 幾何光路模擬沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>🔍</span> 凸透鏡折射光路互動模擬沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setRayDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">甲</button>
+            <button onclick="setRayDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">乙</button>
+            <button onclick="setRayDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">丙 (正解)</button>
+            <button onclick="setRayDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">丁</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-56 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 195" class="w-full h-full">
+            <!-- 主軸 -->
+            <line x1="20" y1="115" x2="410" y2="115" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- 凸透鏡 -->
+            <path d="M 215 24 Q 232 115 215 178 Q 198 115 215 24 Z" fill="#38BDF8" opacity="0.22" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="215" y1="22" x2="215" y2="180" stroke="#7DD3FC" stroke-width="1" stroke-dasharray="2,2"/>
+
+            <!-- 焦點與兩倍焦距刻度 -->
+            <circle cx="55" cy="115" r="3.5" fill="#FBBF24"/>
+            <text x="55" y="133" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">2f</text>
+            <circle cx="135" cy="115" r="3.5" fill="#94A3B8"/>
+            <text x="135" y="133" font-size="11" fill="#94A3B8" text-anchor="middle">f</text>
+            <circle cx="295" cy="115" r="3.5" fill="#94A3B8"/>
+            <text x="295" y="133" font-size="11" fill="#94A3B8" text-anchor="middle">f</text>
+            <circle cx="375" cy="115" r="3.5" fill="#FBBF24"/>
+            <text x="375" y="133" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">2f</text>
+
+            <!-- 入射光 (左 2f -> 透鏡上半部 y=55) -->
+            <line x1="55" y1="115" x2="215" y2="55" stroke="#F8FAFC" stroke-width="2.5"/>
+            <polygon points="140,83 130,81 134,90" fill="#F8FAFC"/>
+            <text x="112" y="75" font-size="10.5" fill="#E2E8F0" font-weight="bold">入射光</text>
+
+            <!-- 四條候選折射光 -->
+            <!-- 甲：發散向上 -->
+            <line id="rayA" x1="215" y1="55" x2="365" y2="28" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <text id="lblA" x="372" y="32" font-size="11.5" fill="#94A3B8" font-weight="bold">甲</text>
+
+            <!-- 乙：平行主軸 -->
+            <line id="rayB" x1="215" y1="55" x2="385" y2="55" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <text id="lblB" x="392" y="59" font-size="11.5" fill="#94A3B8" font-weight="bold">乙</text>
+
+            <!-- 丙：過右側 2f (x=375, y=115) -->
+            <line id="rayC" x1="215" y1="55" x2="395" y2="122.5" stroke="#34D399" stroke-width="3"/>
+            <text id="lblC" x="398" y="136" font-size="12" fill="#34D399" font-weight="bold">丙</text>
+
+            <!-- 丁：過右側 f (x=295, y=115) -->
+            <line id="rayD" x1="215" y1="55" x2="332" y2="143" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <text id="lblD" x="336" y="153" font-size="11.5" fill="#94A3B8" font-weight="bold">丁</text>
+
+            <!-- 底部說明條 -->
+            <rect x="16" y="156" width="398" height="30" rx="6" fill="#1E293B" stroke="#334155"/>
+            <text id="sbInfo" x="215" y="175" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">物距 p＝2f ➔ 光線折射後必匯聚於另一側 2f 處（路徑丙）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (路徑丙) 自左側兩倍焦距（2f）發出的光線，經凸透鏡會聚折射後，必定通過右側兩倍焦距（2f）處。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const rayConfigs = {
+      A: {
+        info: "甲向右上偏折（發散），只有「凹透鏡」才會讓光線發散！",
+        infoColor: "#FB7185",
+        caption: "(路徑甲) 光線穿過凸透鏡後會向主軸方向偏折會聚，不可能繼續往上發散成甲。"
+      },
+      B: {
+        info: "乙為平行主軸射出 ➔ 入射光必須從左側「焦點 f」發出才成立",
+        infoColor: "#FBBF24",
+        caption: "(路徑乙) 只有從「焦點 f」發出的光線，折射後才會平行主軸；從 2f 發出會匯聚更近。"
+      },
+      C: {
+        info: "物距＝2f ➔ 光線折射後必匯聚於另一側 2f 處（路徑丙・正解！）",
+        infoColor: "#34D399",
+        caption: "(路徑丙) 自左側兩倍焦距（2f）發出的光線，經凸透鏡會聚折射後，必定通過右側兩倍焦距（2f）處。"
+      },
+      D: {
+        info: "丁通過右側焦點 f ➔ 入射光必須「平行主軸」射入才成立",
+        infoColor: "#FBBF24",
+        caption: "(路徑丁) 只有「平行主軸」的入射光折射後才會通過焦點 f；從 2f 射出的發散光會聚點比 f 更遠。"
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "凸透鏡對稱成像秒殺律：左側 2f 出發的光 ➔ 必過右側 2f",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「光線從主軸 2f 處發出」 ➔ 把出發點想成物體放在 <strong>2 倍焦距上</strong></li>
+                <li>• 「凸透鏡會聚特性」 ➔ 實物位於 2f 上時，成像必在<strong>另一側 2f 上</strong>（等大倒立實像）</li>
+                <li>• 「對比 3 條特殊光線」 ➔ 平行光過 f、過 f 變平行、<strong>過 2f 必過對側 2f</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                遇到非三條標準作圖光線（不是平行主軸、沒過 f、也沒過鏡心）時，直接套用<strong>「物像共軛（成像位置對應）」</strong>：<br>
+                把入射光起點當作主軸上的發光點！起點在左側 <strong>2f</strong> ➔ 經凸透鏡折射後，所有從該點發出的光都會匯聚到右側 <strong>2f</strong>（路徑丙）！
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">路徑選項</th>
+                    <th class="p-3 border border-gray-600/60">光路特徵與對應的正確入射條件</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 甲</td>
+                    <td class="p-3 border border-gray-600/60">光線向上發散，屬於凹透鏡或錯誤畫法</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 乙</td>
+                    <td class="p-3 border border-gray-600/60">平行主軸射出，需自左側「焦點 f」發出</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 誤當成 f</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(C) 丙</td>
+                    <td class="p-3 border border-gray-600/60">通過右側兩倍焦距 2f 處</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(D) 丁</td>
+                    <td class="p-3 border border-gray-600/60">通過右側焦點 f 處，需「平行主軸」入射</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 誤用平行光</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・透鏡性質誤判",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(A) 甲【錯誤・凸透鏡為會聚透鏡，不會向上發散】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                凸透鏡（中央較厚、邊緣較薄）對光線具有<strong>會聚</strong>作用，光線通過上半部時必定會向下方（主軸方向）偏折，不可能像路徑甲一樣繼續往上方遠離主軸。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把凸透鏡與凹透鏡的折射方向記反，或是誤以為「光線只會微幅彎折、不會往主軸方向折過去」。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・特殊光線混淆",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(B) 乙【錯誤・從 f 發出的光才會平行主軸】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「經折射後平行主軸」是從左側<strong>焦點 f</strong> 發出之光線的特徵。本題光線從更遠的 <strong>2f</strong> 出發，相較於從 f 出發的光線角度較平緩，因此凸透鏡能將它更往下拉向主軸，最後必定會穿過主軸。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                沒看清楚入射起點寫的是 <strong>2f</strong> 而非 f，直接套用「過焦點的光折射後平行主軸」而誤選乙！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(C) 丙【本題正解・2f 發出光線必過對側 2f】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                根據凸透鏡的對稱成像規律，當發光點（物體）位於左側兩倍焦距 <strong>2f</strong> 上時，折射後所有光線必定匯聚於右側兩倍焦距 <strong>2f</strong> 上（形成等大倒立實像的位置）。圖中只有路徑<strong>丙</strong>正好通過右側 2f，故選 (C)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">匯聚點位置對照口訣</span>
+              <p class="text-lg">入射自無窮遠（平行光）➔ 匯聚於 f；入射自 2f（對稱點）➔ 匯聚於 2f；入射自 f ➔ 平行射出！</p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "選項剖析・高頻誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(D) 丁【錯誤・只有平行主軸的光才會過 f】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                只有「平行主軸」射入凸透鏡的光線，折射後才會剛好通過右側焦點 <strong>f</strong>。本題光線是由左側 2f 斜向上發散射來，發散角度比平行光更大，凸透鏡會聚之後的落點一定會在 <strong>f 之外</strong>（即落在 2f 處），不會折到 f 那麼近。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                死背「凸透鏡折射一定過焦點 f」，卻忘記「過 f」的前提是入射光必須<strong>平行主軸</strong>！
+              </p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setRayDemo(mode) {
+      const cfg = rayConfigs[mode];
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        const line = document.getElementById('ray' + k);
+        const lbl = document.getElementById('lbl' + k);
+        const btn = document.getElementById('sb' + k);
+        if (k === mode) {
+          const col = k === 'C' ? '#34D399' : (k === 'A' ? '#FB7185' : '#FBBF24');
+          line.setAttribute('stroke', col);
+          line.setAttribute('stroke-width', '3.2');
+          line.removeAttribute('stroke-dasharray');
+          lbl.setAttribute('fill', col);
+          btn.className = k === 'C'
+            ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold'
+            : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold';
+        } else {
+          line.setAttribute('stroke', '#475569');
+          line.setAttribute('stroke-width', '1.6');
+          line.setAttribute('stroke-dasharray', '4,3');
+          lbl.setAttribute('fill', '#64748B');
+          btn.className = 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+        }
+      });
+
+      const infoEl = document.getElementById('sbInfo');
+      infoEl.textContent = cfg.info;
+      infoEl.setAttribute('fill', cfg.infoColor);
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setRayDemo(opt);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setRayDemo('C');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r07_m06.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setRayDemo('C');
+    };
+  </script>
+</body>
+</html>

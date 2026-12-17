@@ -1,0 +1,522 @@
+<!-- 功能：國中理化第 7 回精熟第 8 題互動教學看板（元素中文命名部首「鉈」推斷常溫常壓三態特性） | 產生時間：2026-12-17 13:42 -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第7回 精熟第8題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+    .dark-mode .opt-item { background-color: rgba(31, 41, 55, 0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30, 41, 59, 0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag,
+    .spoiler-hidden .correct-badge,
+    .spoiler-hidden .spoiler-content {
+      filter: blur(8px);
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+
+  <!-- 頂部工具列 -->
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">第 7 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 8 題：元素命名部首「鉈」與三態性質</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">
+        快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯
+      </span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition">
+        <span id="themeIcon">☀️</span> <span id="themeText">講義模式</span>
+      </button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition">
+        <span>👁️</span> <span id="spoilerText">防劇透：開</span>
+      </button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition">
+        <span>✏️</span> <span id="editText">編輯內容</span>
+      </button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition">
+        <span>💾</span> 匯出 HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- 主版面：左 5 欄、右 7 欄 -->
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- 左側欄位 (佔 5 欄) -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- 題幹區塊 -->
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 6・探索物質組成</span>
+          </div>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
+          8. 某金屬的中文名稱為「鉈」，則關於此金屬在常溫常壓下的敘述，何者正確？
+        </p>
+      </div>
+
+      <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">形狀會隨著容器不同而改變，體積則不會</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">液態特徵</span>
+        </button>
+
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">體積會隨著容器不同而改變，形狀則不會</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">不存在此態</span>
+        </button>
+
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">體積與形狀均會隨著容器不同而改變</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">氣態特徵</span>
+        </button>
+
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">體積與形狀均不會隨著容器不同而改變</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(固態特徵)</span>
+        </button>
+      </div>
+
+      <!-- 元素部首與三態沙盒 -->
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5">
+            <span>⚗️</span> 元素中文部首與常溫三態比較沙盒
+          </span>
+          <div class="flex gap-1">
+            <button onclick="setStateDemo('solid')" id="sbSolid" class="text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold">金/石部(鉈)</button>
+            <button onclick="setStateDemo('liquid')" id="sbLiquid" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">水部(汞/溴)</button>
+            <button onclick="setStateDemo('gas')" id="sbGas" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">氣字頭(氧/氖)</button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <!-- 左側：容器比較 -->
+            <rect x="14" y="12" width="166" height="166" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbLeftTitle" x="97" y="32" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">固態物質：「鉈」（金字旁）</text>
+            <!-- 容器框 -->
+            <path d="M 48 56 L 48 136 Q 48 144 56 144 L 138 144 Q 146 144 146 136 L 146 56" fill="none" stroke="#94A3B8" stroke-width="2"/>
+            <g id="svgMatterLayer"></g>
+            <text id="sbLeftTag" x="97" y="166" font-size="10.5" fill="#34D399" font-weight="bold" text-anchor="middle">體積固定・形狀固定</text>
+
+            <!-- 右側：性質卡片 -->
+            <rect x="192" y="12" width="224" height="166" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbRightTitle" x="304" y="36" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">部首「金」➔ 常溫為固態金屬</text>
+
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbExamples" x="304" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">同類：鉈、鐵、銅、鋁（固體）</text>
+
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbRule" x="304" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle">換裝到任何容器，形狀與體積不變</text>
+
+            <text id="sbVerdict" x="304" y="142" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">對應選項 (D) ➔ 本題正解！</text>
+            <text id="sbTip" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle">唯一例外液態金屬：「汞」（水銀）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">
+          (固態・鉈) 「鉈」的部首是「金」，代表常溫常壓下屬於固態金屬；固態物質體積與形狀皆固定，不隨容器改變。
+        </p>
+      </div>
+
+    </div>
+
+    <!-- 右側主舞台 (佔 7 欄) -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5">
+            <span>📋</span> 返回關鍵解析 (Esc)
+          </button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const matterConfigs = {
+      solid: {
+        leftTitle: "固態物質：「鉈」（金字旁）",
+        leftTag: "體積固定・形狀固定",
+        tagCol: "#34D399",
+        rightTitle: "部首「金」➔ 常溫為固態金屬",
+        titleCol: "#34D399",
+        examples: "同類：鉈、鐵、銅、鋁（固體）",
+        rule: "換裝到任何容器，形狀與體積不變",
+        verdict: "對應選項 (D) ➔ 本題正解！",
+        verdictCol: "#34D399",
+        tip: "唯一例外液態金屬：「汞」（水銀）",
+        caption: "(固態・鉈) 「鉈」的部首是「金」，代表常溫常壓下屬於固態金屬；固態物質體積與形狀皆固定，不隨容器改變。",
+        svg: `<rect x="70" y="88" width="54" height="54" rx="4" fill="#94A3B8" stroke="#E2E8F0" stroke-width="2"/><text x="97" y="120" font-size="14" fill="#0F172A" font-weight="bold" text-anchor="middle">鉈</text>`
+      },
+      liquid: {
+        leftTitle: "液態物質：「汞」與「溴」（水/氵部）",
+        leftTag: "體積固定・形狀隨容器改變",
+        tagCol: "#38BDF8",
+        rightTitle: "部首「水／氵」➔ 常溫為液態",
+        titleCol: "#38BDF8",
+        examples: "代表元素：汞（金屬）、溴（非金屬）",
+        rule: "會流動貼合杯底形狀，但體積不變",
+        verdict: "對應選項 (A)（非本題「鉈」）",
+        verdictCol: "#FBBF24",
+        tip: "常溫常壓唯二的液態元素就是汞和溴",
+        caption: "(液態・汞/溴) 液體體積固定但形狀會隨容器改變，對應選項 (A)，但不符合「鉈」的部首特徵。",
+        svg: `<path d="M50 102 Q72 95 97 102 Q122 109 144 102 L144 136 Q144 142 138 142 L56 142 Q50 142 50 136 Z" fill="#38BDF8" opacity="0.65"/><text x="97" y="128" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">液面水平</text>`
+      },
+      gas: {
+        leftTitle: "氣態物質：「氧、氮、氯」（氣字頭）",
+        leftTag: "體積與形狀皆隨容器改變",
+        tagCol: "#FBBF24",
+        rightTitle: "部首「氣字頭」➔ 常溫為氣態非金屬",
+        titleCol: "#FBBF24",
+        examples: "代表元素：氫、氧、氮、氯、氦",
+        rule: "分子自由擴散，填滿整個密閉容器",
+        verdict: "對應選項 (C)（非本題「鉈」）",
+        verdictCol: "#FBBF24",
+        tip: "常溫常壓下沒有氣態的金屬元素",
+        caption: "(氣態・氣字頭) 氣體體積與形狀都會隨著容器而改變（會充滿整個空間），對應選項 (C)。",
+        svg: `
+          <circle cx="68" cy="76" r="7" fill="#FBBF24"/><circle cx="122" cy="80" r="7" fill="#FBBF24"/>
+          <circle cx="96" cy="104" r="7" fill="#FBBF24"/><circle cx="72" cy="126" r="7" fill="#FBBF24"/>
+          <circle cx="126" cy="122" r="7" fill="#FBBF24"/>
+        `
+      }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "「鉈」從金部 ➔ 常溫常壓必為固態 ➔ 體積與形狀均固定不變",
+        bodyHtml: `
+          <div class="space-y-5">
+            <!-- 破題關鍵語意 -->
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5">
+                <span>🔑</span> 破題關鍵語意
+              </h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「中文名稱為鉈」 ➔ 即使沒背過這種元素，看部首<strong>「金」</strong>就知道常溫下為<strong>固態金屬</strong></li>
+                <li>• 「常溫常壓」 ➔ 中文元素命名規律正是依照 25℃、1 atm 下的狀態分類（僅「汞」為液態）</li>
+                <li>• 「固態特性」 ➔ 粒子排列緊密固定，因此<strong>體積與形狀都不隨容器改變</strong></li>
+              </ul>
+            </div>
+
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                元素中文命名四大部首秒殺表：<br>
+                • <strong>「金」部</strong>（如鉈、鐵、銅）：常溫固態金屬（唯「汞」為液態）➔ <strong>體積固定、形狀固定</strong>。<br>
+                • <strong>「石」部</strong>（如碳、硫、矽）：常溫固態非金屬。<br>
+                • <strong>「水／氵」部</strong>（汞、溴）：常溫液態 ➔ 體積固定、形狀隨容器改變。<br>
+                • <strong>「氣字頭」</strong>（氧、氫、氦）：常溫氣態 ➔ 體積、形狀皆隨容器改變。
+              </p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項敘述</th>
+                    <th class="p-3 border border-gray-600/60">對應物質狀態</th>
+                    <th class="p-3 border border-gray-600/60 text-center">是否符合「鉈」</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(A) 形狀變、體積不變</td>
+                    <td class="p-3 border border-gray-600/60">液態（如汞、溴、水）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 不符</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(B) 體積變、形狀不變</td>
+                    <td class="p-3 border border-gray-600/60">自然界無此狀態</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤概念</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 border border-gray-600/60 font-bold">(C) 體積與形狀均變</td>
+                    <td class="p-3 border border-gray-600/60">氣態（如氧、氮、氯）</td>
+                    <td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 不符</td>
+                  </tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold">
+                    <td class="p-3 border border-gray-600/60">(D) 體積與形狀均不變</td>
+                    <td class="p-3 border border-gray-600/60">固態（如鉈、鐵、銅）</td>
+                    <td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      A: {
+        badge: "選項剖析・液態特徵",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(A) 形狀會隨著容器不同而改變，體積則不會【錯誤・此為液態特徵】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「形狀隨容器改變、體積固定」是<strong>液態物質</strong>（如水銀「汞」、液溴）的特性。而「鉈」屬於金字旁，在常溫常壓下是<strong>固態</strong>金屬，並不會像液體一樣流動變形。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                把沒見過的元素「鉈」誤以為和「汞」一樣在常溫下是液態金屬；記住常溫液態金屬只有「汞」（水銀）這一個特例！
+              </p>
+            </div>
+          </div>
+        `
+      },
+      B: {
+        badge: "選項剖析・物理常識錯誤",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "(B) 體積會隨著容器不同而改變，形狀則不會【錯誤・無此物質狀態】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                若物質能保持固定形狀不變，代表粒子位置被鎖住，體積就一定也是固定的；不存在「形狀不變但體積卻跟著容器放大縮小」的物質狀態。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                閱讀選項太快，不小心把「形狀」和「體積」兩個詞對調看錯。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      C: {
+        badge: "選項剖析・氣態特徵",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "(C) 體積與形狀均會隨著容器不同而改變【錯誤・此為氣態特徵】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「體積與形狀均隨容器改變」是<strong>氣態物質</strong>（例如氧氣、氮氣、氦氣等「氣字頭」元素）的特性。常溫常壓下沒有氣態金屬，「鉈」為固態金屬，不會充滿整個容器。
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                對不熟悉的元素「鉈（Tl）」產生未知恐懼，卻忘了國中會考常直接考「部首辨態」這項核心技能。
+              </p>
+            </div>
+          </div>
+        `
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "(D) 體積與形狀均不會隨著容器不同而改變【本題正解・固態金屬特性】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">
+                「鉈」的中文部首為「<strong>金</strong>」部，根據中文元素命名原則，代表它在常溫常壓（25℃、1 atm）下為<strong>固態金屬</strong>。凡屬於固態的物質，具有<strong>固定的體積與固定的形狀</strong>，放入不同容器中都不會改變，故選 (D)。
+              </p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">素養題考法提醒</span>
+              <p class="text-lg">會考常故意出冷門元素（如「鉝、鉍、鉈、鎵、氡、砈」），考驗學生能否利用<strong>部首（金、石、水、氣字頭）</strong>推論常溫常壓下的物態與性質！</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      const container = document.getElementById('stageContent');
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span>
+          </div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">
+            ${data.bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setStateDemo(mode) {
+      const cfg = matterConfigs[mode];
+      document.getElementById('svgMatterLayer').innerHTML = cfg.svg;
+      const lt = document.getElementById('sbLeftTitle');
+      lt.textContent = cfg.leftTitle;
+      lt.setAttribute('fill', cfg.titleCol);
+
+      const tag = document.getElementById('sbLeftTag');
+      tag.textContent = cfg.leftTag;
+      tag.setAttribute('fill', cfg.tagCol);
+
+      const rt = document.getElementById('sbRightTitle');
+      rt.textContent = cfg.rightTitle;
+      rt.setAttribute('fill', cfg.titleCol);
+
+      document.getElementById('sbExamples').textContent = cfg.examples;
+      document.getElementById('sbRule').textContent = cfg.rule;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.verdictCol);
+
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      const map = { solid: 'sbSolid', liquid: 'sbLiquid', gas: 'sbGas' };
+      Object.keys(map).forEach(k => {
+        const b = document.getElementById(map[k]);
+        b.className = k === mode
+          ? (k === 'solid' ? 'text-xs px-2 py-1 rounded bg-emerald-600 text-white font-bold' : 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold')
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      document.getElementById('btn' + opt).classList.add('active');
+      setStateDemo(opt === 'A' ? 'liquid' : (opt === 'C' ? 'gas' : 'solid'));
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A', 'B', 'C', 'D'].forEach(k => {
+        document.getElementById('btn' + k).classList.remove('active');
+      });
+      setStateDemo('solid');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light';
+        body.classList.remove('dark-mode');
+        body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙';
+        document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark';
+        body.classList.remove('light-mode');
+        body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) {
+        body.classList.remove('spoiler-hidden');
+        btn.textContent = '防劇透：開';
+      } else {
+        body.classList.add('spoiler-hidden');
+        btn.textContent = '防劇透：遮蔽中';
+      }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r07_m08.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        selectOption(key);
+      } else if (e.key === 'Escape') {
+        resetToKeyAnalysis();
+      } else if (key === 'E') {
+        toggleEdit();
+      }
+    });
+
+    window.onload = () => {
+      renderStage('default');
+      setStateDemo('solid');
+    };
+  </script>
+</body>
+</html>
