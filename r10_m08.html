@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 10 回精熟第 8 題互動教學看板（貝殼與鹽酸影響反應速率綜合比較：面積、濃度與溫度） | 產生時間：2026-12-17 15:35 -->
+<!-- 功能：國中理化第 10 回精熟第 8 題互動教學看板（貝殼與鹽酸影響反應速率綜合比較：面積、濃度與溫度） | 產生時間：2026-12-17 15:40 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -80,9 +80,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed mb-3" id="questionText" contenteditable="false">
-          8. 根據上表的實驗條件，試判斷各個實驗產生氣泡的速率，何者最快？（題組情境：小英想利用實驗研究各因素影響反應速率的情形，以 10 公克貝殼與 10 毫升鹽酸設計甲～丁四組條件進行比較，如下表。）
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 10 回・精熟第 8 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「根據上表的……」</p>
+          </div>
+        </div>
 
         <!-- 題幹實驗條件表 -->
         <div class="overflow-x-auto rounded-xl border border-slate-600/70">
@@ -128,7 +134,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">甲</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">粉末・1M・30℃</span>
         </button>
@@ -136,7 +142,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">乙</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">最慢(碎片・1M・30℃)</span>
         </button>
@@ -144,7 +150,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">丙</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">粉末・2M・30℃</span>
         </button>
@@ -152,7 +158,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
-            <span class="text-base md:text-lg font-bold">丁</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (D) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(最快・全面優勢)</span>
         </button>
@@ -352,7 +358,7 @@
       A: {
         badge: "選項剖析・條件比較",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(A) 甲【非最快・濃度與溫度皆偏低】",
+        title: "選項 (A) 剖析【非最快・濃度與溫度皆偏低】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -373,7 +379,7 @@
       B: {
         badge: "選項剖析・條件比較",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(B) 乙【非最快・實為四組最慢】",
+        title: "選項 (B) 剖析【非最快・實為四組最慢】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -394,7 +400,7 @@
       C: {
         badge: "選項剖析・條件比較",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(C) 丙【非最快・溫度低於丁】",
+        title: "選項 (C) 剖析【非最快・溫度低於丁】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -415,7 +421,7 @@
       D: {
         badge: "正解精析・三因素綜合比較",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(D) 丁【本題正解・接觸面積×濃度×溫度全面最優】",
+        title: "選項 (D) 剖析【本題正解・接觸面積×濃度×溫度全面最優】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">

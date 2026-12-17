@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 10 回基礎第 9 題互動教學看板（硫代硫酸鈉與鹽酸反應的肉眼觀察指標） | 產生時間：2026-12-16 15:08 -->
+<!-- 功能：國中理化第 10 回基礎第 9 題互動教學看板（硫代硫酸鈉與鹽酸反應的肉眼觀察指標） | 產生時間：2026-12-17 15:40 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -79,9 +79,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          9. 硫代硫酸鈉與鹽酸的反應為「Na₂S₂O₃ ＋ 2HCl → 2NaCl ＋ H₂O ＋ SO₂ ＋ S」，若要以肉眼觀察比較反應速率快慢，則選擇觀察下列何者較為方便？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 10 回・基礎第 9 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「硫代硫酸鈉……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -89,7 +95,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">Na₂S₂O₃的消耗量</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">無色難觀察</span>
         </button>
@@ -97,7 +103,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">HCl的消耗量</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">無色難觀察</span>
         </button>
@@ -105,7 +111,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
-            <span class="text-base md:text-lg font-bold">S的生成量</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (C) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(黃色沉澱)</span>
         </button>
@@ -113,7 +119,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
-            <span class="text-base md:text-lg font-semibold">H₂O的生成量</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">混在水中難測</span>
         </button>
@@ -276,7 +282,7 @@
       A: {
         badge: "選項剖析・無色難測量",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(A) Na₂S₂O₃ 的消耗量【錯誤・無色溶液無法肉眼看出消耗】",
+        title: "選項 (A) 剖析【錯誤・無色溶液無法肉眼看出消耗】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -297,7 +303,7 @@
       B: {
         badge: "選項剖析・無色難測量",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(B) HCl 的消耗量【錯誤・無色酸液無法肉眼判斷】",
+        title: "選項 (B) 剖析【錯誤・無色酸液無法肉眼判斷】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -318,7 +324,7 @@
       C: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(C) S 的生成量【本題正解・黃色硫沉澱肉眼極易觀察】",
+        title: "選項 (C) 剖析【本題正解・黃色硫沉澱肉眼極易觀察】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -337,7 +343,7 @@
       D: {
         badge: "選項剖析・無法分辨",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(D) H₂O 的生成量【錯誤・水混在溶液中看不出增量】",
+        title: "選項 (D) 剖析【錯誤・水混在溶液中看不出增量】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">

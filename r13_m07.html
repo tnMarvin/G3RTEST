@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 13 回精熟第 7 題互動教學看板（裝滿水杯放入浮體溢出後杯底水壓比較） | 產生時間：2026-12-12 15:03 -->
+<!-- 功能：國中理化第 13 回精熟第 7 題互動教學看板（裝滿水杯放入浮體溢出後杯底水壓比較） | 產生時間：2026-12-17 15:40 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -77,9 +77,15 @@
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">單元 11・力與壓力</span>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          7. 甲、乙、丙是三個完全相同的杯子，都<span class="text-sky-400 underline decoration-2 underline-offset-4">裝滿水</span>後，在乙杯放入一個木塊，在丙杯放入一個保麗龍塊，則哪一個杯底所受水壓力最大？（木塊質量＞保麗龍塊質量，且兩者都浮於水面）
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 13 回・精熟第 7 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「甲、乙、丙……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -87,7 +93,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-lg md:text-xl font-semibold">甲</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">水深與另兩杯相同</span>
         </button>
@@ -95,7 +101,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-lg md:text-xl font-semibold">乙</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">常見誘答(木塊較重)</span>
         </button>
@@ -103,7 +109,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-lg md:text-xl font-semibold">丙</span>
+            <span class="text-lg md:text-xl font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">水深與另兩杯相同</span>
         </button>
@@ -111,7 +117,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
-            <span class="text-lg md:text-xl font-bold">一樣大</span>
+            <span class="text-lg md:text-xl font-bold">檢視選項 (D) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
         </button>
@@ -235,7 +241,7 @@
       A: {
         badge: "選項剖析・常見迷思",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(A) 甲杯【錯誤・水量多不代表水壓大】",
+        title: "選項 (A) 剖析【錯誤・水量多不代表水壓大】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -256,7 +262,7 @@
       B: {
         badge: "選項剖析・常見誘答陷阱",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(B) 乙杯【錯誤・木塊較重只是溢出較多水】",
+        title: "選項 (B) 剖析【錯誤・木塊較重只是溢出較多水】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -277,7 +283,7 @@
       C: {
         badge: "選項剖析・水深相同",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(C) 丙杯【錯誤・三杯水深完全相等】",
+        title: "選項 (C) 剖析【錯誤・三杯水深完全相等】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -298,7 +304,7 @@
       D: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(D) 一樣大【正確無誤・正解】",
+        title: "選項 (D) 剖析【正確無誤・正解】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">

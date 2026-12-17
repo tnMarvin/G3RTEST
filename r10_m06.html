@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 10 回精熟第 6 題互動教學看板（密閉容器內大理岩與鹽酸生成氣泡之速率－時間圖） | 產生時間：2026-12-17 15:35 -->
+<!-- 功能：國中理化第 10 回精熟第 6 題互動教學看板（密閉容器內大理岩與鹽酸生成氣泡之速率－時間圖） | 產生時間：2026-12-17 15:40 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -80,9 +80,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          6. 如圖，在密閉的瓶子裡置入大理岩與鹽酸，發現有氣泡生成，一段時間後，仍有大理岩碎塊殘留，但氣泡不再產生。若將生成氣泡的速率記錄下來，最可能是下列何者？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 10 回・精熟第 6 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「如圖，在密……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -90,7 +96,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">圖(A)：速率從 0 開始隨時間直線上升</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">越來越大不合</span>
         </button>
@@ -98,7 +104,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">圖(B)：速率維持固定大於 0 的水平線</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">與停止產生矛盾</span>
         </button>
@@ -106,7 +112,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
-            <span class="text-base md:text-lg font-bold">圖(C)：速率由高漸降為 0 後維持在橫軸</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (C) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(達平衡)</span>
         </button>
@@ -114,7 +120,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
-            <span class="text-base md:text-lg font-semibold">圖(D)：速率從接近 0 隨時間向上加速上升</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">越來越快不合</span>
         </button>
@@ -307,7 +313,7 @@
       A: {
         badge: "選項剖析・圖形判讀",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(A) 圖(A)：速率從 0 開始隨時間直線上升【錯誤】",
+        title: "選項 (A) 剖析【錯誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -328,7 +334,7 @@
       B: {
         badge: "選項剖析・圖形判讀",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(B) 圖(B)：速率維持固定大於 0 的水平線【錯誤】",
+        title: "選項 (B) 剖析【錯誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -349,7 +355,7 @@
       C: {
         badge: "正解精析・速率遞減歸零",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(C) 圖(C)：速率由高漸降為 0 後維持在橫軸【本題正解】",
+        title: "選項 (C) 剖析【本題正解】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -368,7 +374,7 @@
       D: {
         badge: "選項剖析・圖形判讀",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(D) 圖(D)：速率從接近 0 隨時間向上加速上升【錯誤】",
+        title: "選項 (D) 剖析【錯誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">

@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 10 回精熟第 3 題互動教學看板（溫度對硫代硫酸鈉與鹽酸反應速率之影響） | 產生時間：2026-12-17 15:32 -->
+<!-- 功能：國中理化第 10 回精熟第 3 題互動教學看板（溫度對硫代硫酸鈉與鹽酸反應速率之影響） | 產生時間：2026-12-17 15:40 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -80,9 +80,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          3. 小英在30℃的反應條件下，將鹽酸加入硫代硫酸鈉溶液中，5分鐘後，秤得所生成的固體質量為10公克（稱為反應甲）。接下來，小英調整反應溫度，重複同樣的操作，5分鐘後秤得固體質量為8公克（稱為反應乙），則下列敘述何者正確？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 10 回・精熟第 3 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「小英在30……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -90,7 +96,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
-            <span class="text-base md:text-lg font-bold">生成的固體顏色為黃色</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (A) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(硫沉澱)</span>
         </button>
@@ -98,7 +104,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">乙在單位時間內消耗的硫代硫酸鈉較多</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">乙速率較慢</span>
         </button>
@@ -106,7 +112,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">反應乙可能是在40℃的條件下進行反應</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">溫度應＜30℃</span>
         </button>
@@ -114,7 +120,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
-            <span class="text-base md:text-lg font-semibold">若要生成同樣質量的固體，甲所需的時間較長</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">速率快耗時短</span>
         </button>
@@ -311,7 +317,7 @@
       A: {
         badge: "正解精析・實驗產物",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(A) 生成的固體顏色為黃色【本題正解】",
+        title: "選項 (A) 剖析【本題正解】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -330,7 +336,7 @@
       B: {
         badge: "選項剖析・速率與消耗量",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(B) 乙在單位時間內消耗的硫代硫酸鈉較多【錯誤】",
+        title: "選項 (B) 剖析【錯誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -351,7 +357,7 @@
       C: {
         badge: "選項剖析・溫度高低推斷",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(C) 反應乙可能是在40℃的條件下進行反應【錯誤】",
+        title: "選項 (C) 剖析【錯誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -372,7 +378,7 @@
       D: {
         badge: "選項剖析・速率與時間反比",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(D) 若要生成同樣質量的固體，甲所需的時間較長【錯誤】",
+        title: "選項 (D) 剖析【錯誤】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">

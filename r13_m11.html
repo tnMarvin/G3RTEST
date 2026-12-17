@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 13 回精熟第 11 題互動教學看板（密閉寶特瓶稀鹽酸與大理岩反應速率減慢原因分析） | 產生時間：2026-12-12 15:07 -->
+<!-- 功能：國中理化第 13 回精熟第 11 題互動教學看板（密閉寶特瓶稀鹽酸與大理岩反應速率減慢原因分析） | 產生時間：2026-12-17 15:40 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -80,9 +80,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          11. 將大理岩與稀鹽酸置於寶特瓶中（試管裝稀鹽酸，瓶底裝水與大理岩），小心不讓兩者碰觸，將寶特瓶蓋子旋緊後，傾倒寶特瓶使兩者混合，此時發現溶液中有大量氣泡冒出，一段時間後，<span class="text-sky-400 underline decoration-2 underline-offset-4">氣泡生成的速率漸緩</span>。瓶內氣泡生成速率漸漸減慢的原因，最可能是下列何者？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 13 回・精熟第 11 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「將大理岩與……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -90,7 +96,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
-            <span class="text-base md:text-lg font-bold">鹽酸濃度逐漸變小</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (A) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
         </button>
@@ -98,7 +104,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">水量逐漸減少</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">產物水應增加</span>
         </button>
@@ -106,7 +112,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">壓力逐漸變小</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">密閉壓力應變大</span>
         </button>
@@ -114,7 +120,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
-            <span class="text-base md:text-lg font-semibold">氣泡溶於水而使鹽酸被中和</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">常見誘答(酸不能中和酸)</span>
         </button>
@@ -277,7 +283,7 @@
       A: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(A) 鹽酸濃度逐漸變小【正確無誤・正解】",
+        title: "選項 (A) 剖析【正確無誤・正解】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -292,7 +298,7 @@
       B: {
         badge: "選項剖析・產物方向錯誤",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(B) 水量逐漸減少【錯誤・反應會生成水】",
+        title: "選項 (B) 剖析【錯誤・反應會生成水】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -307,7 +313,7 @@
       C: {
         badge: "選項剖析・密閉系統壓力誤判",
         badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
-        title: "(C) 壓力逐漸變小【錯誤・瓶內氣體增加使壓力變大】",
+        title: "選項 (C) 剖析【錯誤・瓶內氣體增加使壓力變大】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -322,7 +328,7 @@
       D: {
         badge: "選項剖析・常見誘答陷阱",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(D) 氣泡溶於水而使鹽酸被中和【錯誤・碳酸是酸性！】",
+        title: "選項 (D) 剖析【錯誤・碳酸是酸性！】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
