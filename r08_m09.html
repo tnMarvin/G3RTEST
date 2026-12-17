@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 8 回精熟第 9 題互動教學看板（四種物質燃燒化學反應式是否平衡之檢驗） | 產生時間：2026-12-14 21:28 -->
+<!-- 功能：國中理化第 8 回精熟第 9 題互動教學看板（四種物質燃燒化學反應式是否平衡之檢驗） | 產生時間：2026-12-17 15:40 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -79,9 +79,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          9. 此四種物質燃燒的化學反應式如下，則何者尚未平衡？<br><span class="text-sm md:text-base font-normal text-sky-400">【共用情境：小華分別將點燃的鎂帶、鈉粒、硫粉及碳粉放入裝有純氧的廣口瓶中燃燒。】</span>
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 8 回・精熟第 9 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「此四種物質……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -89,7 +95,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">鈉粒：4Na＋O₂→2Na₂O</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">已平衡</span>
         </button>
@@ -97,7 +103,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
-            <span class="text-base md:text-lg font-bold">鎂帶：Mg＋O₂→2MgO</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (B) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解（Mg 未平衡）</span>
         </button>
@@ -105,7 +111,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">碳粉：C＋O₂→CO₂</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">已平衡</span>
         </button>
@@ -113,7 +119,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
-            <span class="text-base md:text-lg font-semibold">硫粉：S＋O₂→SO₂</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-sky-400 px-2 py-0.5 bg-sky-500/10 rounded shrink-0">已平衡</span>
         </button>
@@ -281,7 +287,7 @@
       A: {
         badge: "選項剖析・已平衡排除",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(A) 4Na＋O₂→2Na₂O【已平衡・非本題答案】",
+        title: "選項 (A) 剖析【已平衡・非本題答案】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -302,7 +308,7 @@
       B: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(B) Mg＋O₂→2MgO【正確無誤・Mg 原子尚未平衡】",
+        title: "選項 (B) 剖析【正確無誤・Mg 原子尚未平衡】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
@@ -321,7 +327,7 @@
       C: {
         badge: "選項剖析・已平衡排除",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(C) C＋O₂→CO₂【已平衡・非本題答案】",
+        title: "選項 (C) 剖析【已平衡・非本題答案】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
@@ -336,7 +342,7 @@
       D: {
         badge: "選項剖析・已平衡排除",
         badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
-        title: "(D) S＋O₂→SO₂【已平衡・非本題答案】",
+        title: "選項 (D) 剖析【已平衡・非本題答案】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-sky-950/30 border border-sky-500/30">
