@@ -1,4 +1,4 @@
-<!-- 功能：國中理化第 7 回精熟第 11 題互動教學看板（相同介質中不同音叉聲波的傳播速率相同） | 產生時間：2026-12-17 13:45 -->
+<!-- 功能：國中理化第 7 回精熟第 11 題互動教學看板（相同介質中不同音叉聲波的傳播速率相同） | 產生時間：2026-12-17 13:46 (公開去題幹版) -->
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -79,9 +79,15 @@
           </div>
           <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
         </div>
-        <p class="text-lg md:text-xl font-bold leading-relaxed" id="questionText" contenteditable="false">
-          11. 如附圖為同一時間內，在同一介質中甲、乙、丙、丁四支音叉所發出的聲音之波形，圖中每一方格的邊長所代表的距離相同。四支音叉中，何者所發出的聲音之速率最快？
-        </p>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 7 回・精熟第 11 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「如附圖為同……」</p>
+          </div>
+        </div>
       </div>
 
       <!-- 四大選項按鈕 (嚴格依 A -> B -> C -> D) -->
@@ -89,7 +95,7 @@
         <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
-            <span class="text-base md:text-lg font-semibold">甲</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">振幅大≠波速快</span>
         </button>
@@ -97,7 +103,7 @@
         <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
-            <span class="text-base md:text-lg font-semibold">乙</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">頻率高≠波速快</span>
         </button>
@@ -105,7 +111,7 @@
         <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
-            <span class="text-base md:text-lg font-semibold">丙</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
           </div>
           <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">波長大≠波速快</span>
         </button>
@@ -113,7 +119,7 @@
         <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
-            <span class="text-base md:text-lg font-bold">甲乙丙一樣快</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (D) 剖析</span>
           </div>
           <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解(同介質等速)</span>
         </button>
@@ -338,7 +344,7 @@
       A: {
         badge: "選項剖析・響度與波速混淆",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(A) 甲【錯誤・振幅大代表聲音大聲，不代表跑得快】",
+        title: "選項 (A) 剖析【錯誤・振幅大代表聲音大聲，不代表跑得快】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -359,7 +365,7 @@
       B: {
         badge: "選項剖析・頻率與波速混淆",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(B) 乙【錯誤・頻率高代表音調高，不代表波速快】",
+        title: "選項 (B) 剖析【錯誤・頻率高代表音調高，不代表波速快】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -380,7 +386,7 @@
       C: {
         badge: "選項剖析・波長／波形與波速混淆",
         badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        title: "(C) 丙【錯誤・波長大代表音調低，不代表波速快】",
+        title: "選項 (C) 剖析【錯誤・波長大代表音調低，不代表波速快】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
@@ -401,7 +407,7 @@
       D: {
         badge: "正解精析・科學推導",
         badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-        title: "(D) 甲乙丙一樣快【本題正解・相同介質聲速相同】",
+        title: "選項 (D) 剖析【本題正解・相同介質聲速相同】",
         bodyHtml: `
           <div class="space-y-6">
             <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
