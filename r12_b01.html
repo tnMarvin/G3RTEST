@@ -1,0 +1,330 @@
+<!-- 功能：國中理化第 12 回基礎第 1 題互動教學看板（影響最大靜摩擦力的因素：接觸面性質（光滑度）與正向力，與接觸面積無關） | 產生時間：2026-12-17 22:08 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第12回 基礎第1題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .dark-mode .opt-item { background-color: rgba(31,41,55,0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30,41,59,0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag, .spoiler-hidden .correct-badge, .spoiler-hidden .spoiler-content {
+      filter: blur(8px); user-select: none; pointer-events: none; transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 12 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 1 題：乾溼肥皂抓握與接觸面光滑度對摩擦力的影響</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯</span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition"><span id="themeIcon">☀️</span> <span id="themeText">講義模式</span></button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition"><span>👁️</span> <span id="spoilerText">防劇透：開</span></button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition"><span>✏️</span> <span id="editText">編輯內容</span></button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition"><span>💾</span> 匯出 HTML</button>
+    </div>
+  </header>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 11・力與壓力</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 12 回・基礎第 1 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「以手抓住乾……」</p>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded shrink-0">手捏的力可自行控制</span>
+        </button>
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded shrink-0">微量水重並非主因</span>
+        </button>
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded shrink-0">摩擦力與面積無關</span>
+        </button>
+      </div>
+
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5"><span>🧼</span> 影響最大靜摩擦力因素沙盒</span>
+          <div class="flex gap-1 flex-wrap">
+            <button onclick="setDemo('wet')" id="sbwet" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">溼肥皂（光滑）</button>
+            <button onclick="setDemo('dry')" id="sbdry" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">乾肥皂（粗糙）</button>
+            <button onclick="setDemo('area')" id="sbarea" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">接觸面積迷思</button>
+          </div>
+        </div>
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="14" y="14" width="166" height="162" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbLeftTitle" x="97" y="34" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="26" y="54" width="142" height="66" rx="10" id="sbVisualBox" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+            <text id="sbVisualMain" x="97" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVisualSub" x="97" y="106" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+            <text x="97" y="156" font-size="10" fill="#94A3B8" text-anchor="middle">點選上方按鈕切換檢視</text>
+            <rect x="192" y="14" width="224" height="162" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbRightTitle" x="304" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="304" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="304" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVerdict" x="304" y="144" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbTip" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">(摩擦力因素) 溼肥皂表面因水膜與肥皂液潤滑變得較光滑，最大靜摩擦力大幅減小，因此容易滑落！</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5"><span>📋</span> 返回關鍵解析 (Esc)</button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const defaultMode = "wet";
+    const optToDemo = {"A": "dry", "B": "dry", "C": "wet", "D": "area"};
+    const demoConfigs = {"wet": {"lt": "溼的肥皂表面", "vm": "水膜潤滑 ➔ 較光滑", "vs": "最大靜摩擦力大幅變小", "color": "#34D399", "rt": "接觸面材質／光滑度改變", "l1": "最大靜摩擦力 ＜ 肥皂重力時即滑落", "l2": "水與肥皂液扮演潤滑角色使接觸面變光滑", "vd": "選項 (C) 最合理 ➔ 正解 ✅", "tip": "改變接觸面粗糙度可改變最大靜摩擦力", "cap": "(溼肥皂) 沾水後的肥皂接觸面變光滑，最大靜摩擦力變小而不易抓住，故選 (C)。"}, "dry": {"lt": "乾的肥皂表面", "vm": "接觸面較粗糙", "vs": "最大靜摩擦力較大", "color": "#38BDF8", "rt": "容易提供足夠向上的靜摩擦力", "l1": "同樣握力下，乾肥皂最大靜摩擦力較大", "l2": "能輕鬆抵消重力而不滑落", "vd": "乾比溼好抓的主因是「光滑度差異」", "tip": "與肥皂重量增減無關", "cap": "(乾肥皂) 接觸面較粗糙，相同握力可產生較大的最大靜摩擦力，容易抓牢。"}, "area": {"lt": "必考經典迷思：接觸面積", "vm": "摩擦力與面積無關！", "vs": "只與「正向力」與「接觸面性質」有關", "color": "#FBBF24", "rt": "直接刪除選項 (D)", "l1": "國中國考鐵律：摩擦力與接觸面積無關", "l2": "手抓乾溼肥皂時面積並未決定滑落", "vd": "選項 (D) 違反摩擦力基本定律 ❌", "tip": "看到摩擦力選項寫「面積」先打問號！", "cap": "(面積迷思) 最大靜摩擦力與接觸面積大小無關，僅與正向力及接觸面性質有關。"}};
+    function setDemo(mode) {
+      const cfg = demoConfigs[mode];
+      document.getElementById('sbLeftTitle').textContent = cfg.lt;
+      document.getElementById('sbVisualMain').textContent = cfg.vm;
+      document.getElementById('sbVisualSub').textContent = cfg.vs;
+      document.getElementById('sbVisualBox').setAttribute('stroke', cfg.color);
+      const rt = document.getElementById('sbRightTitle');
+      rt.textContent = cfg.rt; rt.setAttribute('fill', cfg.color);
+      document.getElementById('sbLine1').textContent = cfg.l1;
+      document.getElementById('sbLine2').textContent = cfg.l2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.vd; v.setAttribute('fill', cfg.color);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.cap;
+      const map = {"wet": "sbwet", "dry": "sbdry", "area": "sbarea"};
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        if (el) el.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "摩擦力兩大影響因素：「接觸面性質（光滑度）」與「正向力」，與接觸面積無關！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5"><span>🔑</span> 破題關鍵語意</h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「乾肥皂 vs. 溼肥皂」 ➔ 溼肥皂表面形成潤滑水膜 ➔ <strong>接觸面較光滑</strong> ➔ 最大靜摩擦力大幅下降</li>
+                <li>• 「摩擦力與接觸面積無關」 ➔ 直接淘汰 (D)</li>
+              </ul>
+            </div>
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">影響最大靜摩擦力的兩大關鍵只有：<strong>① 接觸面性質（粗糙／光滑程度）</strong>與 <strong>② 正向力大小</strong>。溼肥皂因表面沾水潤滑變得較光滑，最大靜摩擦力變小，因此比乾肥皂更難抓牢，故選 (C)。</p>
+            </div>
+          </div>`
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (A) 剖析【錯誤・握力可自行施力】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">垂直作用在接觸面上的正向力來自手的握力，抓溼肥皂時即使同樣用力握，依然容易滑掉，主因不在握力變小。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">沒區分「外加握力」和「接觸面性質改變」。</p>
+            </div>
+          </div>`
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (B) 剖析【錯誤・水重極微非主因】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">肥皂沾上薄薄一層水，增加的重量微乎其微，絕不是造成滑溜抓不住的主因。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">忽略了肥皂遇水產生潤滑的關鍵物理變化。</p>
+            </div>
+          </div>`
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (C) 剖析【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border-emerald-500/30 border">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">溼肥皂表面沾水與肥皂液形成潤滑層，使接觸面變得<strong>較光滑</strong>，導致最大靜摩擦力大幅減小而不易抓住，故選 (C)。</p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">解題快篩口訣</span>
+              <p class="text-lg">口訣：潤滑油、水膜、輪子都是用來「減小摩擦力」的！</p>
+            </div>
+          </div>`
+      },
+      D: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (D) 剖析【錯誤・摩擦力與面積無關】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">在國中物理範圍內，摩擦力大小與<strong>接觸面積無關</strong>，僅與正向力與接觸面性質有關。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">直覺以為「接觸面積越大、摩擦力越大」，這是摩擦力單元最常見的迷思！</p>
+            </div>
+          </div>`
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      document.getElementById('stageContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2"><span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span></div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">${data.bodyHtml}</div>
+        </div>`;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      document.getElementById('btn' + opt).classList.add('active');
+      if (typeof optToDemo !== 'undefined' && optToDemo[opt]) setDemo(optToDemo[opt]);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      if (typeof defaultMode !== 'undefined') setDemo(defaultMode);
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light'; body.classList.remove('dark-mode'); body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙'; document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark'; body.classList.remove('light-mode'); body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️'; document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) { body.classList.remove('spoiler-hidden'); btn.textContent = '防劇透：開'; }
+      else { body.classList.add('spoiler-hidden'); btn.textContent = '防劇透：遮蔽中'; }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r12_b01.html";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(key)) selectOption(key);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (key === 'E') toggleEdit();
+    });
+
+    window.onload = () => { renderStage('default'); if (typeof defaultMode !== 'undefined') setDemo(defaultMode); };
+  </script>
+</body>
+</html>

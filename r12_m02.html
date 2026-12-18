@@ -1,0 +1,331 @@
+<!-- 功能：國中理化第 12 回精熟第 2 題互動教學看板（三腳茶几（20 kgw）加花瓶（10 kgw）總重 30 kgw 由三支腳（各 20 cm²）均分，壓力＝500 gw/cm²） | 產生時間：2026-12-17 22:08 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第12回 精熟第2題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .dark-mode .opt-item { background-color: rgba(31,41,55,0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30,41,59,0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag, .spoiler-hidden .correct-badge, .spoiler-hidden .spoiler-content {
+      filter: blur(8px); user-select: none; pointer-events: none; transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 12 回・精熟題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">精熟第 2 題：三腳茶几與花瓶總重的壓力計算與單位換算</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯</span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition"><span id="themeIcon">☀️</span> <span id="themeText">講義模式</span></button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition"><span>👁️</span> <span id="spoilerText">防劇透：開</span></button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition"><span>✏️</span> <span id="editText">編輯內容</span></button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition"><span>💾</span> 匯出 HTML</button>
+    </div>
+  </header>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 11・力與壓力</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(C)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 12 回・精熟第 2 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「質地均勻的……」</p>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded shrink-0">忘記 kgw 換 gw（差 1000 倍）</span>
+        </button>
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded shrink-0">漏算三支腳且忘換單位</span>
+        </button>
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">C</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded shrink-0">忘記三支腳均分重量！</span>
+        </button>
+      </div>
+
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5"><span>🏺</span> 三腳茶几壓力雙重防呆計算機</span>
+          <div class="flex gap-1 flex-wrap">
+            <button onclick="setDemo('right')" id="sbright" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">正確算式（500）</button>
+            <button onclick="setDemo('trap1')" id="sbtrap1" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">陷阱一：漏除 3 支腳</button>
+            <button onclick="setDemo('trap2')" id="sbtrap2" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">陷阱二：忘換 gw</button>
+          </div>
+        </div>
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="14" y="14" width="166" height="162" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbLeftTitle" x="97" y="34" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="26" y="54" width="142" height="66" rx="10" id="sbVisualBox" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+            <text id="sbVisualMain" x="97" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVisualSub" x="97" y="106" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+            <text x="97" y="156" font-size="10" fill="#94A3B8" text-anchor="middle">點選上方按鈕切換檢視</text>
+            <rect x="192" y="14" width="224" height="162" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbRightTitle" x="304" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="304" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="304" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVerdict" x="304" y="144" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbTip" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">(三腳茶几) 總重 30 kgw＝30000 gw 由「3 支腳」均分（總面積 20×3＝60 cm²）➔ P＝30000÷60＝500 gw/cm²！</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5"><span>📋</span> 返回關鍵解析 (Esc)</button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const defaultMode = "right";
+    const optToDemo = {"A": "trap2", "B": "trap2", "C": "right", "D": "trap1"};
+    const demoConfigs = {"right": {"lt": "三支腳均分總重", "vm": "F總＝30000 gw｜A總＝60 cm²", "vs": "每支腳分擔 10000 gw ÷ 20 cm²", "color": "#34D399", "rt": "P ＝ F總 ÷ A總 ＝ 500 gw/cm²", "l1": "總重量 F ＝ (20 ＋ 10) kgw ＝ 30000 gw", "l2": "三支腳總面積 A ＝ 20 × 3 ＝ 60 cm²", "vd": "P ＝ 30000 ÷ 60 ＝ 500 gw/cm² ➔ (C) ✅", "tip": "每支腳對地面的壓力＝整個茶几對地面的平均壓力", "cap": "(正確算法) 總重 30000 gw 除以總面積 60 cm² 得 500 gw/cm²，故選 (C)。"}, "trap1": {"lt": "陷阱一：只除 20 cm²（忘乘 3）", "vm": "30000 ÷ 20 ＝ 1500 ❌", "vs": "錯把整個 30 kgw 全壓在一支腳上！", "color": "#FBBF24", "rt": "題目問「每一支腳」對地面的壓力", "l1": "三支腳均分 30 kgw ➔ 每支腳只分擔 10 kgw", "l2": "10000 gw ÷ 20 cm² ＝ 500 gw/cm²（非 1500！）", "vd": "選項 (D) 1500 忘了除以 3 支腳 ❌", "tip": "看清楚有「幾支腳」在撐地！", "cap": "(漏除三支腳) 30 kgw 是由 3 支腳共同分擔，每支腳只承受 10 kgw，不是 30 kgw！"}, "trap2": {"lt": "陷阱二：忘記 kgw 換 gw", "vm": "30 ÷ 60 ＝ 0.5 kgw/cm²", "vs": "但選項寫的是「gw/cm²」！", "color": "#FB7185", "rt": "0.5 kgw/cm² ＝ 500 gw/cm²", "l1": "選項 (A) 0.5 gw/cm² 少了 1000 倍！", "l2": "務必先將 30 kgw 換成 30000 gw", "vd": "選項 (A) 是單位陷阱 ❌", "tip": "雙重陷阱題：腳數 × 單位換算一次到位！", "cap": "(單位陷阱) 0.5 的單位是 kgw/cm²，換算成 gw/cm² 須乘以 1000 得 500 gw/cm²。"}};
+    function setDemo(mode) {
+      const cfg = demoConfigs[mode];
+      document.getElementById('sbLeftTitle').textContent = cfg.lt;
+      document.getElementById('sbVisualMain').textContent = cfg.vm;
+      document.getElementById('sbVisualSub').textContent = cfg.vs;
+      document.getElementById('sbVisualBox').setAttribute('stroke', cfg.color);
+      const rt = document.getElementById('sbRightTitle');
+      rt.textContent = cfg.rt; rt.setAttribute('fill', cfg.color);
+      document.getElementById('sbLine1').textContent = cfg.l1;
+      document.getElementById('sbLine2').textContent = cfg.l2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.vd; v.setAttribute('fill', cfg.color);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.cap;
+      const map = {"right": "sbright", "trap1": "sbtrap1", "trap2": "sbtrap2"};
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        if (el) el.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "壓力雙重陷阱題：先「三支腳均分（A＝20×3＝60 cm²）」，再把「kgw 換成 gw（×1000）」！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5"><span>🔑</span> 破題關鍵語意</h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「茶几重 20 kgw ＋ 花瓶重 10 kgw」 ➔ 總重力 F ＝ 30 kgw ＝ <strong>30000 gw</strong></li>
+                <li>• 「三腳茶几、每支腳底面積 20 cm²」 ➔ 三支腳均分重量 ➔ 總接觸面積 A ＝ 20 × 3 ＝ <strong>60 cm²</strong>（或單腳受力 10000 gw ÷ 20 cm²）</li>
+                <li>• 「壓力計算」 ➔ P ＝ 30000 ÷ 60 ＝ <strong>500 gw/cm²</strong> ✅</li>
+              </ul>
+            </div>
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">茶几與花瓶總重為 20 ＋ 10 ＝ 30 kgw ＝ <strong>30000 gw</strong>，由<strong>三支桌腳均分承受</strong>（每支腳分擔 10000 gw，底面積 20 cm²），因此每支腳對地面的壓力為：<br><strong>P ＝ 10000 gw ÷ 20 cm² ＝ 500 gw/cm²</strong>，故選 (C)。</p>
+            </div>
+          </div>`
+      },
+      A: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (A) 剖析【單位陷阱・應為 0.5 kgw/cm²】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">30 kgw ÷ 60 cm² ＝ 0.5 的單位是 <strong>kgw/cm²</strong>，換算成 gw/cm² 必須乘以 1000 等於 500 gw/cm²。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">算出 0.5 就開心地選了 (A)，漏看後面單位是 gw/cm² 不是 kgw/cm²！</p>
+            </div>
+          </div>`
+      },
+      B: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (B) 剖析【錯誤・漏除 3 且忘換單位】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">30 ÷ 20 ＝ 1.5 既忘了三支腳均分，又忘了把 kgw 換成 gw。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">同時踩中「腳數」與「單位」兩個陷阱。</p>
+            </div>
+          </div>`
+      },
+      C: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (C) 剖析【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border-emerald-500/30 border">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">30000 gw ÷ (20 × 3 cm²) ＝ <strong>500 gw/cm²</strong>，故選 (C)。</p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">解題快篩口訣</span>
+              <p class="text-lg">多腳家具算壓力口訣：「總重除總面積，kgw 換 gw 乘 1000」！</p>
+            </div>
+          </div>`
+      },
+      D: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (D) 剖析【常見陷阱・忘記三支腳均分】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">30000 ÷ 20 ＝ 1500 是把全部 30 kgw 都壓在「單一支腳」上算出來的，但茶几有三支腳共同分擔重量！</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">看到題目問「每一支腳」就直接除以單支腳面積 20，忘了把重量也除以 3！</p>
+            </div>
+          </div>`
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      document.getElementById('stageContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2"><span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span></div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">${data.bodyHtml}</div>
+        </div>`;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      document.getElementById('btn' + opt).classList.add('active');
+      if (typeof optToDemo !== 'undefined' && optToDemo[opt]) setDemo(optToDemo[opt]);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      if (typeof defaultMode !== 'undefined') setDemo(defaultMode);
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light'; body.classList.remove('dark-mode'); body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙'; document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark'; body.classList.remove('light-mode'); body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️'; document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) { body.classList.remove('spoiler-hidden'); btn.textContent = '防劇透：開'; }
+      else { body.classList.add('spoiler-hidden'); btn.textContent = '防劇透：遮蔽中'; }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r12_m02.html";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(key)) selectOption(key);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (key === 'E') toggleEdit();
+    });
+
+    window.onload = () => { renderStage('default'); if (typeof defaultMode !== 'undefined') setDemo(defaultMode); };
+  </script>
+</body>
+</html>

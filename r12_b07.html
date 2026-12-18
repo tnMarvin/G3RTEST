@@ -1,0 +1,331 @@
+<!-- 功能：國中理化第 12 回基礎第 7 題互動教學看板（靜止物體所受靜摩擦力＝水平施力，與物體重量無關（比較 2、5、4、6 kgw）） | 產生時間：2026-12-17 22:08 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第12回 基礎第7題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .dark-mode .opt-item { background-color: rgba(31,41,55,0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30,41,59,0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag, .spoiler-hidden .correct-badge, .spoiler-hidden .spoiler-content {
+      filter: blur(8px); user-select: none; pointer-events: none; transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 12 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 7 題：靜止物體摩擦力比較——只看水平施力、無視物重！</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯</span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition"><span id="themeIcon">☀️</span> <span id="themeText">講義模式</span></button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition"><span>👁️</span> <span id="spoilerText">防劇透：開</span></button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition"><span>✏️</span> <span id="editText">編輯內容</span></button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition"><span>💾</span> 匯出 HTML</button>
+    </div>
+  </header>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 11・力與壓力</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(D)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 12 回・基礎第 7 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「下列四個物……」</p>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded shrink-0">靜摩擦力＝2 kgw</span>
+        </button>
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded shrink-0">靜摩擦力＝5 kgw</span>
+        </button>
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded shrink-0">靜摩擦力＝4 kgw</span>
+        </button>
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">D</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+      </div>
+
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5"><span>⚖️</span> 靜止物體靜摩擦力快篩儀</span>
+          <div class="flex gap-1 flex-wrap">
+            <button onclick="setDemo('A')" id="sbA" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(A) 施力 2</button>
+            <button onclick="setDemo('B')" id="sbB" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(B) 施力 5</button>
+            <button onclick="setDemo('C')" id="sbC" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">(C) 施力 4</button>
+            <button onclick="setDemo('D')" id="sbD" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">(D) 施力 6</button>
+          </div>
+        </div>
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="14" y="14" width="166" height="162" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbLeftTitle" x="97" y="34" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="26" y="54" width="142" height="66" rx="10" id="sbVisualBox" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+            <text id="sbVisualMain" x="97" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVisualSub" x="97" y="106" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+            <text x="97" y="156" font-size="10" fill="#94A3B8" text-anchor="middle">點選上方按鈕切換檢視</text>
+            <rect x="192" y="14" width="224" height="162" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbRightTitle" x="304" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="304" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="304" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVerdict" x="304" y="144" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbTip" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">(靜止鐵律) 四個物體都「維持靜止」➔ 合力皆為零 ➔ 靜摩擦力直接等於水平施力（6 ＞ 5 ＞ 4 ＞ 2），選 (D)！</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5"><span>📋</span> 返回關鍵解析 (Esc)</button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const defaultMode = "D";
+    const optToDemo = {"A": "A", "B": "B", "C": "C", "D": "D"};
+    const demoConfigs = {"A": {"lt": "選項 (A)：靜止中", "vm": "水平施力 ＝ 2 kgw", "vs": "物重 10 gw（不影響靜摩擦力）", "color": "#FB7185", "rt": "靜止 ➔ 靜摩擦力 ＝ 2 kgw", "l1": "合力＝0 ➔ 摩擦力直接等於水平施力", "l2": "數值：2 kgw（四者最小）", "vd": "並非最大 ❌", "tip": "別被物重單位 gw／kgw 混淆！", "cap": "(A) 維持靜止，故靜摩擦力＝水平施力＝2 kgw。"}, "B": {"lt": "選項 (B)：靜止中", "vm": "水平施力 ＝ 5 kgw", "vs": "物重 40 gw（不影響靜摩擦力）", "color": "#FBBF24", "rt": "靜止 ➔ 靜摩擦力 ＝ 5 kgw", "l1": "合力＝0 ➔ 摩擦力直接等於水平施力", "l2": "數值：5 kgw（第二大）", "vd": "小於 (D) 的 6 kgw ❌", "tip": "只要還在靜止，靜摩擦力就等於水平施力", "cap": "(B) 維持靜止，故靜摩擦力＝水平施力＝5 kgw。"}, "C": {"lt": "選項 (C)：靜止中", "vm": "水平施力 ＝ 4 kgw", "vs": "物重 50 gw（最常騙人的數字）", "color": "#FB7185", "rt": "靜止 ➔ 靜摩擦力 ＝ 4 kgw", "l1": "雖然 50 看起來很大，但水平只拉 4 kgw", "l2": "靜摩擦力＝4 kgw（而非看物重）", "vd": "並非最大 ❌", "tip": "重量影響「最大靜摩擦力」，不是「靜摩擦力」！", "cap": "(C) 維持靜止，故靜摩擦力＝水平施力＝4 kgw。"}, "D": {"lt": "選項 (D)：靜止中", "vm": "水平施力 ＝ 6 kgw", "vs": "靜摩擦力 ＝ 6 kgw（最大！）", "color": "#34D399", "rt": "水平施力最大 ➔ 靜摩擦力最大", "l1": "四者靜摩擦力依序為：2、5、4、6 kgw", "l2": "6 kgw ＞ 5 kgw ＞ 4 kgw ＞ 2 kgw", "vd": "選項 (D) 摩擦力最大 ➔ 正解 ✅", "tip": "看到「維持靜止」就只比「水平施力」！", "cap": "(D) 維持靜止，故靜摩擦力＝水平施力＝6 kgw，為四者最大，選 (D)。"}};
+    function setDemo(mode) {
+      const cfg = demoConfigs[mode];
+      document.getElementById('sbLeftTitle').textContent = cfg.lt;
+      document.getElementById('sbVisualMain').textContent = cfg.vm;
+      document.getElementById('sbVisualSub').textContent = cfg.vs;
+      document.getElementById('sbVisualBox').setAttribute('stroke', cfg.color);
+      const rt = document.getElementById('sbRightTitle');
+      rt.textContent = cfg.rt; rt.setAttribute('fill', cfg.color);
+      document.getElementById('sbLine1').textContent = cfg.l1;
+      document.getElementById('sbLine2').textContent = cfg.l2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.vd; v.setAttribute('fill', cfg.color);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.cap;
+      const map = {"A": "sbA", "B": "sbB", "C": "sbC", "D": "sbD"};
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        if (el) el.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "靜摩擦力秒殺心法：看到「維持靜止」，直接比「水平施力」大小！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5"><span>🔑</span> 破題關鍵語意</h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「仍維持靜止」 ➔ 物體合力為 <strong>0</strong> ➔ <strong>靜摩擦力 ＝ 水平施力</strong></li>
+                <li>• 「四者比較」 ➔ (A) 2 kgw、(B) 5 kgw、(C) 4 kgw、(D) <strong>6 kgw</strong> ➔ (D) 最大 ✅</li>
+              </ul>
+            </div>
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">四個物體都處於「<strong>靜止</strong>」狀態，代表水平方向合力皆為零，因此靜摩擦力大小直接等於水平施力：(A) 2 kgw、(B) 5 kgw、(C) 4 kgw、(D) <strong>6 kgw</strong>，故 (D) 最大！</p>
+            </div>
+          </div>`
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (A) 剖析【錯誤・最小】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">物體靜止，靜摩擦力等於水平施力 2 kgw，為四者最小。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">未比較四個選項的水平施力。</p>
+            </div>
+          </div>`
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (B) 剖析【錯誤・第二大】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">物體靜止，靜摩擦力等於水平施力 5 kgw，仍小於 (D) 的 6 kgw。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">漏看 (D) 的水平施力是 6 kgw。</p>
+            </div>
+          </div>`
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (C) 剖析【錯誤・別只看 50 gw】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">水平施力為 4 kgw 且靜止，故靜摩擦力為 4 kgw。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">誤把「物體重量數字 50」當成摩擦力最大依據。</p>
+            </div>
+          </div>`
+      },
+      D: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (D) 剖析【正確無誤・四者最大】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border-emerald-500/30 border">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">物體受 6 kgw 水平施力仍維持靜止，靜摩擦力必為 <strong>6 kgw</strong>，大於 2、5、4 kgw，故選 (D)。</p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">解題快篩口訣</span>
+              <p class="text-lg">靜止比摩擦力＝比水平施力，一秒定勝負！</p>
+            </div>
+          </div>`
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      document.getElementById('stageContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2"><span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span></div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">${data.bodyHtml}</div>
+        </div>`;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      document.getElementById('btn' + opt).classList.add('active');
+      if (typeof optToDemo !== 'undefined' && optToDemo[opt]) setDemo(optToDemo[opt]);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      if (typeof defaultMode !== 'undefined') setDemo(defaultMode);
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light'; body.classList.remove('dark-mode'); body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙'; document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark'; body.classList.remove('light-mode'); body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️'; document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) { body.classList.remove('spoiler-hidden'); btn.textContent = '防劇透：開'; }
+      else { body.classList.add('spoiler-hidden'); btn.textContent = '防劇透：遮蔽中'; }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r12_b07.html";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(key)) selectOption(key);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (key === 'E') toggleEdit();
+    });
+
+    window.onload = () => { renderStage('default'); if (typeof defaultMode !== 'undefined') setDemo(defaultMode); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!-- 功能：國中理化第 12 回基礎第 12 題互動教學看板（質量（天平，不隨地點改變）與重量（彈簧秤，隨重力場改變：地球為月球 6 倍）） | 產生時間：2026-12-17 22:08 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第12回 基礎第12題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .dark-mode .opt-item { background-color: rgba(31,41,55,0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30,41,59,0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag, .spoiler-hidden .correct-badge, .spoiler-hidden .spoiler-content {
+      filter: blur(8px); user-select: none; pointer-events: none; transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 12 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 12 題：地球與月球的「質量（天平）」與「重量（彈簧秤）」比較</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯</span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition"><span id="themeIcon">☀️</span> <span id="themeText">講義模式</span></button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition"><span>👁️</span> <span id="spoilerText">防劇透：開</span></button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition"><span>✏️</span> <span id="editText">編輯內容</span></button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition"><span>💾</span> 匯出 HTML</button>
+    </div>
+  </header>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 11・力與壓力</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 12 回・基礎第 12 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「已知地球重……」</p>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded shrink-0">重力不同重量不同</span>
+        </button>
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded shrink-0">質量重量顛倒</span>
+        </button>
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded shrink-0">質量不會變小</span>
+        </button>
+      </div>
+
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5"><span>🌕</span> 地球 vs. 月球：天平（質量）與彈簧秤（重量）沙盒</span>
+          <div class="flex gap-1 flex-wrap">
+            <button onclick="setDemo('mass')" id="sbmass" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">天平測「質量」</button>
+            <button onclick="setDemo('weight')" id="sbweight" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">彈簧秤測「重量」</button>
+          </div>
+        </div>
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="14" y="14" width="166" height="162" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbLeftTitle" x="97" y="34" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="26" y="54" width="142" height="66" rx="10" id="sbVisualBox" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+            <text id="sbVisualMain" x="97" y="84" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVisualSub" x="97" y="106" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+            <text x="97" y="156" font-size="10" fill="#94A3B8" text-anchor="middle">點選上方按鈕切換檢視</text>
+            <rect x="192" y="14" width="224" height="162" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text id="sbRightTitle" x="304" y="36" font-size="13" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="48" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine1" x="304" y="68" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle"></text>
+            <rect x="204" y="88" width="200" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbLine2" x="304" y="108" font-size="11" fill="#FBBF24" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbVerdict" x="304" y="144" font-size="12" fill="#34D399" font-weight="bold" text-anchor="middle"></text>
+            <text id="sbTip" x="304" y="164" font-size="10.5" fill="#CBD5E1" text-anchor="middle"></text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">(質量 vs. 重量) 質量代表物質的多少（天平測量，到哪都相等）；重量是萬有引力（彈簧秤測量，地球約為月球 6 倍）！</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5"><span>📋</span> 返回關鍵解析 (Esc)</button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const defaultMode = "weight";
+    const optToDemo = {"A": "mass", "B": "weight", "C": "mass", "D": "weight"};
+    const demoConfigs = {"mass": {"lt": "天平測量：質量 (g / kg)", "vm": "地球 ＝ 月球（相等！）", "vs": "左右兩盤重力同時變 1/6，依然平衡", "color": "#38BDF8", "rt": "質量不隨地點與重力改變", "l1": "質量是物體所含物質的多少", "l2": "例：60 kg 的太空人到月球仍是 60 kg", "vd": "地球與月球測得「質量相等」 ✅", "tip": "但注意：在完全無重力的太空站不能用天平！", "cap": "(天平測質量) 質量不因環境改變，地球與月球上以天平測得的質量相等。"}, "weight": {"lt": "彈簧秤測量：重量 (gw / kgw)", "vm": "地球 ＝ 月球 × 6 倍！", "vs": "地球引力大 ➔ 彈簧拉得更長", "color": "#34D399", "rt": "重量隨所在地的重力場改變", "l1": "重量 ＝ 物體所受的萬有引力大小", "l2": "地球重力為月球 6 倍 ➔ 地球重量較大", "vd": "質量相等、重量在地球較大 ➔ 選 (B) ✅", "tip": "例：60 kgw 在地球，上月球剩 10 kgw！", "cap": "(彈簧秤測重量) 地球重力大於月球重力，故彈簧秤在地球測得的重量較大，選 (B)。"}};
+    function setDemo(mode) {
+      const cfg = demoConfigs[mode];
+      document.getElementById('sbLeftTitle').textContent = cfg.lt;
+      document.getElementById('sbVisualMain').textContent = cfg.vm;
+      document.getElementById('sbVisualSub').textContent = cfg.vs;
+      document.getElementById('sbVisualBox').setAttribute('stroke', cfg.color);
+      const rt = document.getElementById('sbRightTitle');
+      rt.textContent = cfg.rt; rt.setAttribute('fill', cfg.color);
+      document.getElementById('sbLine1').textContent = cfg.l1;
+      document.getElementById('sbLine2').textContent = cfg.l2;
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.vd; v.setAttribute('fill', cfg.color);
+      document.getElementById('sbTip').textContent = cfg.tip;
+      document.getElementById('sandboxCaption').textContent = cfg.cap;
+      const map = {"mass": "sbmass", "weight": "sbweight"};
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        if (el) el.className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "質量 vs. 重量必考區分：天平測「質量」（處處相等）、彈簧秤測「重量」（地球較大）！",
+        bodyHtml: `
+          <div class="space-y-5">
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5"><span>🔑</span> 破題關鍵語意</h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「天平測質量」 ➔ 質量不隨地點改變 ➔ 地球與月球<strong>質量相等</strong></li>
+                <li>• 「彈簧秤測重量」 ➔ 重量即萬有引力，地球重力為月球 6 倍 ➔ <strong>重量在地球較大</strong></li>
+              </ul>
+            </div>
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">• <strong>質量（天平測量）</strong>：代表物質的多少，<strong>不隨地點改變</strong>，在地球與月球皆相等。<br>• <strong>重量（彈簧秤測量）</strong>：代表所受重力大小，因地球重力為月球 6 倍，故<strong>重量在地球較大</strong>。<br>故選 (B)。</p>
+            </div>
+          </div>`
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (A) 剖析【錯誤・重量會隨重力變】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">月球重力只有地球的 1/6，物體在月球上的重量也會變為地球上的 1/6，兩地重量並不相等。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">未區分質量與重量的物理意義。</p>
+            </div>
+          </div>`
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (B) 剖析【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border-emerald-500/30 border">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">天平測得的質量不隨重力改變（兩地相等）；彈簧秤測得的重量正比於當地重力，故在地球較大，選 (B)。</p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">解題快篩口訣</span>
+              <p class="text-lg">口訣：「天平質量到處平，彈簧重量看引力」！</p>
+            </div>
+          </div>`
+      },
+      C: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (C) 剖析【錯誤・兩者寫反】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">質量不會隨地點改變，會隨重力改變的是重量，本選項正好把兩者顛倒了。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">把「質量」和「重量」的定義記反。</p>
+            </div>
+          </div>`
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (D) 剖析【錯誤・質量不會變小】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border-rose-500/30 border">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">在月球上變小的是「重量」，物體的「質量」與在地球上完全一樣。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">以為去月球連質量也會變輕成 1/6。</p>
+            </div>
+          </div>`
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      document.getElementById('stageContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2"><span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span></div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">${data.bodyHtml}</div>
+        </div>`;
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      document.getElementById('btn' + opt).classList.add('active');
+      if (typeof optToDemo !== 'undefined' && optToDemo[opt]) setDemo(optToDemo[opt]);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      if (typeof defaultMode !== 'undefined') setDemo(defaultMode);
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light'; body.classList.remove('dark-mode'); body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙'; document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark'; body.classList.remove('light-mode'); body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️'; document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) { body.classList.remove('spoiler-hidden'); btn.textContent = '防劇透：開'; }
+      else { body.classList.add('spoiler-hidden'); btn.textContent = '防劇透：遮蔽中'; }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r12_b12.html";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(key)) selectOption(key);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (key === 'E') toggleEdit();
+    });
+
+    window.onload = () => { renderStage('default'); if (typeof defaultMode !== 'undefined') setDemo(defaultMode); };
+  </script>
+</body>
+</html>

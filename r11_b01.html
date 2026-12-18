@@ -1,0 +1,356 @@
+<!-- 功能：國中理化第 11 回基礎第 1 題互動教學看板（有機化合物與含碳無機化合物判別） | 產生時間：2026-12-17 22:08 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第11回 基礎第1題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .dark-mode .opt-item { background-color: rgba(31,41,55,0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30,41,59,0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag, .spoiler-hidden .correct-badge, .spoiler-hidden .spoiler-content {
+      filter: blur(8px); user-select: none; pointer-events: none; transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 11 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 1 題：有機化合物判別與含碳例外清單</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯</span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition"><span id="themeIcon">☀️</span> <span id="themeText">講義模式</span></button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition"><span>👁️</span> <span id="spoilerText">防劇透：開</span></button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition"><span>✏️</span> <span id="editText">編輯內容</span></button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition"><span>💾</span> 匯出 HTML</button>
+    </div>
+  </header>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 10・有機化合物</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(B)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 11 回・基礎第 1 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「試問下列何……」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">A</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">氰化物例外</span>
+        </button>
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">B</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">碳酸鹽例外</span>
+        </button>
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">碳氧化物例外</span>
+        </button>
+      </div>
+
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5"><span>🔬</span> 含碳化合物過篩分類機</span>
+          <div class="flex gap-1">
+            <button onclick="setDemo('KCN')" id="sbKCN" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">KCN</button>
+            <button onclick="setDemo('CCl4')" id="sbCCl4" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">CCl₄</button>
+            <button onclick="setDemo('NaHCO3')" id="sbNaHCO3" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">NaHCO₃</button>
+            <button onclick="setDemo('CO2')" id="sbCO2" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">CO₂</button>
+          </div>
+        </div>
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="14" y="14" width="150" height="162" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="89" y="36" font-size="11" fill="#7DD3FC" font-weight="bold" text-anchor="middle">受測物質化學式</text>
+            <circle cx="89" cy="94" r="40" id="sbCircle" fill="#34D399" opacity="0.2" stroke="#34D399" stroke-width="2.5"/>
+            <text id="sbFormula" x="89" y="99" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">CCl₄</text>
+            <text id="sbName" x="89" y="158" font-size="11.5" fill="#94A3B8" text-anchor="middle">四氯化碳</text>
+
+            <rect x="178" y="14" width="238" height="162" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+            <text x="297" y="36" font-size="12" fill="#E2E8F0" font-weight="bold" text-anchor="middle">兩階段過篩檢核結果</text>
+            <rect x="192" y="48" width="210" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbStep1" x="297" y="68" font-size="11.5" fill="#7DD3FC" font-weight="bold" text-anchor="middle">① 是否含碳元素：是（含 C）</text>
+            <rect x="192" y="88" width="210" height="32" rx="6" fill="#0F172A" stroke="#334155"/>
+            <text id="sbStep2" x="297" y="108" font-size="11.5" fill="#34D399" font-weight="bold" text-anchor="middle">② 是否屬於四大例外：否</text>
+            <text id="sbVerdict" x="297" y="146" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">判定：有機化合物 ✅</text>
+            <text id="sbNote" x="297" y="166" font-size="10.5" fill="#CBD5E1" text-anchor="middle">不含氫也屬有機物（氯原子取代甲烷的氫）</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">(CCl₄) 含碳且不屬於「碳氧化物、碳酸鹽、氰化物、碳化物」四大例外，故為有機化合物。</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5"><span>📋</span> 返回關鍵解析 (Esc)</button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const demoConfigs = {
+      KCN: { formula: "KCN", name: "氰化鉀", color: "#FB7185", step1: "① 是否含碳元素：是（含 C）", step2: "② 是否屬於例外：是（氰化物 CN⁻）", verdict: "判定：無機化合物 ❌", note: "含氰根 (CN⁻) 的氰化物歸類為無機物", caption: "(KCN) 雖含有碳元素，但屬於「氰化物」例外，故為無機化合物。" },
+      CCl4: { formula: "CCl₄", name: "四氯化碳", color: "#34D399", step1: "① 是否含碳元素：是（含 C）", step2: "② 是否屬於例外：否（非例外清單）", verdict: "判定：有機化合物 ✅", note: "不含氫也屬有機物（氯原子取代甲烷的氫）", caption: "(CCl₄) 含碳且不屬於四大含碳無機例外，故為有機化合物，選 (B)。" },
+      NaHCO3: { formula: "NaHCO₃", name: "碳酸氫鈉（小蘇打）", color: "#FBBF24", step1: "① 是否含碳元素：是（含 C）", step2: "② 是否屬於例外：是（碳酸氫鹽）", verdict: "判定：無機化合物 ❌", note: "碳酸鹽 (CO₃²⁻) 與碳酸氫鹽 (HCO₃⁻) 屬無機物", caption: "(NaHCO₃) 屬於碳酸氫鹽類（小蘇打），雖含碳與氫，仍為無機化合物。" },
+      CO2: { formula: "CO₂", name: "二氧化碳", color: "#FB7185", step1: "① 是否含碳元素：是（含 C）", step2: "② 是否屬於例外：是（碳的氧化物）", verdict: "判定：無機化合物 ❌", note: "CO、CO₂ 皆為碳的氧化物，屬於無機物", caption: "(CO₂) 屬於碳的氧化物，為最經典的含碳無機化合物。" }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "有機化合物判別兩步驟：先找碳 (C)，再扣掉「四大含碳無機例外」",
+        bodyHtml: `
+          <div class="space-y-5">
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5"><span>🔑</span> 破題關鍵語意</h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「有機化合物」 ➔ 必含<strong>碳元素 (C)</strong>，但不必一定含氫（如 CCl₄ 不含氫仍是有機物）</li>
+                <li>• 「必背含碳無機例外」 ➔ <strong>碳的氧化物</strong>（CO、CO₂）、<strong>碳酸鹽／碳酸氫鹽</strong>（CaCO₃、NaHCO₃）、<strong>氰化物</strong>（KCN、NaCN）</li>
+              </ul>
+            </div>
+            <div class="stage-box p-5 rounded-xl border">
+              <h4 class="text-base font-bold text-sky-400 mb-2">核心觀念與秒殺鐵律</h4>
+              <p class="text-lg md:text-xl leading-relaxed">
+                國中會考最愛把「四個都含碳的選項」擺在一起考！解題時不要被「有沒有氫 (H)」誤導，直接把 <strong>CO、CO₂、CO₃²⁻、HCO₃⁻、CN⁻</strong> 劃掉，剩下的含碳化合物就是有機化合物！
+              </p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項</th>
+                    <th class="p-3 border border-gray-600/60">物質名稱與類別</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="p-3 border border-gray-600/60 font-bold">(A) KCN</td><td class="p-3 border border-gray-600/60">氰化鉀（氰化物，含碳無機物）</td><td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 無機物</td></tr>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold"><td class="p-3 border border-gray-600/60">(B) CCl₄</td><td class="p-3 border border-gray-600/60">四氯化碳（非例外含碳化合物）</td><td class="p-3 border border-gray-600/60 text-center font-black">✅ 有機物</td></tr>
+                  <tr><td class="p-3 border border-gray-600/60 font-bold">(C) NaHCO₃</td><td class="p-3 border border-gray-600/60">碳酸氫鈉（碳酸氫鹽，含碳無機物）</td><td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 無機物</td></tr>
+                  <tr><td class="p-3 border border-gray-600/60 font-bold">(D) CO₂</td><td class="p-3 border border-gray-600/60">二氧化碳（碳的氧化物，含碳無機物）</td><td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 無機物</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`
+      },
+      A: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (A) 剖析【錯誤・為無機化合物】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">KCN（氰化鉀）雖然化學式中含有碳元素，但因為含有氰根（CN⁻），性質較接近無機鹽類，在化學分類上被列為<strong>無機化合物</strong>的例外項目。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">只背了 CO₂ 和 CaCO₃ 是例外，卻漏背了「氰化物（CN⁻）」也是含碳無機化合物，看到 KCN 不認識就誤選。</p>
+            </div>
+          </div>`
+      },
+      B: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (B) 剖析【正確無誤】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">CCl₄（四氯化碳）含有碳元素，且不屬於碳的氧化物、碳酸鹽類或氰化物等例外清單。它可視為甲烷（CH₄）中的四個氫原子全被氯原子取代而得，屬於標準的<strong>有機化合物</strong>，故選 (B)。</p>
+            </div>
+            <div class="stage-box p-4 rounded-xl border">
+              <span class="text-sm font-bold text-sky-400 block mb-1">觀念破除</span>
+              <p class="text-lg">有機化合物「必含碳」，但「不一定含氫」！CCl₄ 就是最常考的不含氫有機物代表。</p>
+            </div>
+          </div>`
+      },
+      C: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (C) 剖析【錯誤・為無機化合物】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">NaHCO₃（碳酸氫鈉，俗稱小蘇打）屬於<strong>碳酸鹽／碳酸氫鹽類</strong>，雖然同時含有 C 與 H，但在分類上屬於無機化合物。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">看到化學式裡「同時有 C 又有 H」就直覺以為是有機物，忘記碳酸氫鹽（HCO₃⁻）整個家族都屬於無機化合物！</p>
+            </div>
+          </div>`
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (D) 剖析【錯誤・為無機化合物】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">CO₂（二氧化碳）與 CO（一氧化碳）皆屬於<strong>碳的氧化物</strong>，是含碳無機化合物中最基本的例外項目。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">把「生物體會呼出二氧化碳」聯想成有機物，誤把生理產物當成有機化合物的分類標準。</p>
+            </div>
+          </div>`
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      document.getElementById('stageContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2"><span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span></div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">${data.bodyHtml}</div>
+        </div>`;
+    }
+
+    function setDemo(mode) {
+      const cfg = demoConfigs[mode];
+      document.getElementById('sbFormula').textContent = cfg.formula;
+      document.getElementById('sbName').textContent = cfg.name;
+      const circle = document.getElementById('sbCircle');
+      circle.setAttribute('fill', cfg.color);
+      circle.setAttribute('stroke', cfg.color);
+      document.getElementById('sbStep1').textContent = cfg.step1;
+      const s2 = document.getElementById('sbStep2');
+      s2.textContent = cfg.step2;
+      s2.setAttribute('fill', cfg.color);
+      const v = document.getElementById('sbVerdict');
+      v.textContent = cfg.verdict;
+      v.setAttribute('fill', cfg.color);
+      document.getElementById('sbNote').textContent = cfg.note;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      const map = { KCN: 'sbKCN', CCl4: 'sbCCl4', NaHCO3: 'sbNaHCO3', CO2: 'sbCO2' };
+      Object.keys(map).forEach(k => {
+        document.getElementById(map[k]).className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      document.getElementById('btn' + opt).classList.add('active');
+      const optMap = { A: 'KCN', B: 'CCl4', C: 'NaHCO3', D: 'CO2' };
+      setDemo(optMap[opt]);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      setDemo('CCl4');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light'; body.classList.remove('dark-mode'); body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙'; document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark'; body.classList.remove('light-mode'); body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️'; document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) { body.classList.remove('spoiler-hidden'); btn.textContent = '防劇透：開'; }
+      else { body.classList.add('spoiler-hidden'); btn.textContent = '防劇透：遮蔽中'; }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r11_b01.html";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(key)) selectOption(key);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (key === 'E') toggleEdit();
+    });
+
+    window.onload = () => { renderStage('default'); setDemo('CCl4'); };
+  </script>
+</body>
+</html>

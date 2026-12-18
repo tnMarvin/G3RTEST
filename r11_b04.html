@@ -1,0 +1,341 @@
+<!-- 功能：國中理化第 11 回基礎第 4 題互動教學看板（天然聚合物澱粉的單體分子：葡萄糖） | 產生時間：2026-12-17 22:08 (公開去題幹版) -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理化試題解析 - 第11回 基礎第4題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans TC', sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .dark-mode { background-color: #121826; color: #F3F4F6; }
+    .light-mode { background-color: #F8FAFC; color: #1E293B; }
+    .dark-mode .panel-card { background-color: #1F293D; border: 1px solid #374151; }
+    .light-mode .panel-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .dark-mode .opt-item { background-color: rgba(31,41,55,0.85); border-color: #374151; color: #F3F4F6; }
+    .light-mode .opt-item { background-color: #FFFFFF; border-color: #CBD5E1; color: #0F172A; }
+    .dark-mode .stage-title { color: #FFFFFF; }
+    .light-mode .stage-title { color: #0F172A; }
+    .dark-mode .stage-box { background-color: rgba(30,41,59,0.85); border-color: #334155; color: #E2E8F0; }
+    .light-mode .stage-box { background-color: #F8FAFC; border-color: #CBD5E1; color: #1E293B; }
+    .dark-mode .cue-box { background-color: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #FEF3C7; }
+    .light-mode .cue-box { background-color: #FFFBEB; border-color: #F59E0B; color: #78350F; }
+    .spoiler-hidden .solution-tag, .spoiler-hidden .correct-badge, .spoiler-hidden .spoiler-content {
+      filter: blur(8px); user-select: none; pointer-events: none; transition: filter 0.2s ease;
+    }
+    .option-btn { transition: all 0.2s ease; }
+    .option-btn:hover { transform: translateX(4px); }
+    .option-btn.active { border-color: #38BDF8 !important; box-shadow: 0 0 0 2px #38BDF8; }
+    [contenteditable="true"]:focus { outline: 2px dashed #38BDF8; outline-offset: 4px; border-radius: 4px; }
+  </style>
+</head>
+<body class="dark-mode min-h-screen flex flex-col p-4 md:p-6" id="appBody">
+  <header class="flex flex-wrap justify-between items-center gap-3 mb-4 pb-3 border-b border-gray-700/50">
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-lg text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">第 11 回・基礎題</span>
+      <h1 class="text-xl md:text-2xl font-bold tracking-wide" id="pageTitle" contenteditable="false">基礎第 4 題：天然聚合物與小分子單體配對</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="hidden lg:inline-block text-xs text-gray-400 mr-2 bg-gray-800/80 px-2 py-1 rounded border border-gray-700">快捷鍵: [A][B][C][D] 選項 | [Esc] 總覽 | [E] 編輯</span>
+      <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-gray-700 hover:bg-gray-600 text-white flex items-center gap-1 transition"><span id="themeIcon">☀️</span> <span id="themeText">講義模式</span></button>
+      <button onclick="toggleSpoiler()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1 transition"><span>👁️</span> <span id="spoilerText">防劇透：開</span></button>
+      <button onclick="toggleEdit()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 transition"><span>✏️</span> <span id="editText">編輯內容</span></button>
+      <button onclick="exportUpdatedHTML()" class="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 transition"><span>💾</span> 匯出 HTML</button>
+    </div>
+  </header>
+
+  <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <div class="panel-card p-5 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">單元 10・有機化合物</span>
+          <span class="solution-tag text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">正解：(A)</span>
+        </div>
+        <div id="questionText" contenteditable="false" class="space-y-2.5">
+          <p class="text-sm font-semibold text-amber-400 flex items-center gap-1.5">
+            <span>📄</span> 請翻開紙本考卷「第 11 回・基礎第 4 題」對照作答
+          </p>
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/80">
+            <span class="text-xs text-slate-400 block mb-1">題首 5 字核對（確認未開錯題）</span>
+            <p class="text-2xl font-black tracking-wider text-white">「天然聚合物……」</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5" id="optionsContainer">
+        <button onclick="selectOption('A')" id="btnA" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center border border-sky-500/30 shrink-0">A</span>
+            <span class="text-base md:text-lg font-bold">檢視選項 (A) 剖析</span>
+          </div>
+          <span class="correct-badge text-xs font-bold text-emerald-400 px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/20 shrink-0">正解</span>
+        </button>
+        <button onclick="selectOption('B')" id="btnB" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">B</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (B) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-amber-400 px-2 py-0.5 bg-amber-500/10 rounded shrink-0">本身已是聚合物</span>
+        </button>
+        <button onclick="selectOption('C')" id="btnC" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">C</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (C) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">蛋白質單體</span>
+        </button>
+        <button onclick="selectOption('D')" id="btnD" class="option-btn opt-item w-full p-4 rounded-xl text-left border hover:border-sky-500/80 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-gray-700 text-gray-300 font-bold flex items-center justify-center shrink-0">D</span>
+            <span class="text-base md:text-lg font-semibold">檢視選項 (D) 剖析</span>
+          </div>
+          <span class="text-xs font-semibold text-rose-400 px-2 py-0.5 bg-rose-500/10 rounded shrink-0">肥皂非聚合物</span>
+        </button>
+      </div>
+
+      <div class="panel-card p-4 rounded-2xl flex-grow flex flex-col justify-between">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+          <span class="text-sm font-bold text-sky-400 flex items-center gap-1.5"><span>🔗</span> 天然聚合物串珠微觀沙盒</span>
+          <div class="flex gap-1">
+            <button onclick="setDemo('starch')" id="sbStarch" class="text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold">澱粉</button>
+            <button onclick="setDemo('protein')" id="sbProtein" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">蛋白質</button>
+            <button onclick="setDemo('soap')" id="sbSoap" class="text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold">脂肪酸鈉</button>
+          </div>
+        </div>
+        <div class="relative w-full h-52 bg-slate-900 rounded-xl overflow-hidden border border-slate-700 flex items-center justify-center p-2">
+          <svg viewBox="0 0 430 190" class="w-full h-full">
+            <rect x="14" y="14" width="402" height="162" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <text id="sbTitle" x="215" y="38" font-size="13.5" fill="#34D399" font-weight="bold" text-anchor="middle">澱粉 ＝ 數千個「葡萄糖」小分子串聯聚合</text>
+            <g id="sbChainLayer"></g>
+            <text id="sbNote" x="215" y="142" font-size="12" fill="#E2E8F0" font-weight="bold" text-anchor="middle">單體：葡萄糖（C₆H₁₂O₆） ➔ 天然聚合物：澱粉 ✅</text>
+            <text id="sbSub" x="215" y="162" font-size="10.5" fill="#94A3B8" text-anchor="middle">澱粉與纖維素皆由葡萄糖聚合，差別在於排列方式不同</text>
+          </svg>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center" id="sandboxCaption">(澱粉) 由大量葡萄糖小分子脫水聚合形成，屬於天然聚合物，故選 (A)。</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="panel-card p-6 md:p-8 rounded-2xl flex-grow flex flex-col justify-between">
+        <div id="stageContent" class="spoiler-content"></div>
+        <div class="pt-5 mt-6 border-t border-gray-700/60 flex items-center justify-between">
+          <button onclick="resetToKeyAnalysis()" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition flex items-center gap-1.5"><span>📋</span> 返回關鍵解析 (Esc)</button>
+          <span class="text-xs text-gray-400">點選左側 (A)～(D) 檢視選項剖析</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentTheme = 'dark';
+    let isSpoiler = true;
+    let isEditing = false;
+    let currentSelectedOption = null;
+
+    const demoConfigs = {
+      starch: { title: "澱粉 ＝ 數千個「葡萄糖」小分子串聯聚合", color: "#34D399", label: "葡萄糖", count: 5, note: "單體：葡萄糖 ➔ 天然聚合物：澱粉 ✅", sub: "澱粉與纖維素皆由葡萄糖聚合，差別在於分子排列方式", caption: "(澱粉) 由大量葡萄糖小分子聚合形成，屬於天然聚合物，故選 (A)。" },
+      protein: { title: "蛋白質 ＝ 大量「胺基酸」串聯聚合", color: "#F59E0B", label: "胺基酸", count: 5, note: "單體：胺基酸 ➔ 天然聚合物：蛋白質（非澱粉）", sub: "肉類、蛋、豆類與動物纖維（蠶絲、羊毛）皆為蛋白質", caption: "(胺基酸) 是構成「蛋白質」的小分子單體，並非澱粉的單體。" },
+      soap: { title: "脂肪酸鈉（肥皂）＝ 獨立小分子，非聚合物！", color: "#FB7185", label: "肥皂", count: 1, note: "脂肪酸鈉是「小分子化合物」，並非聚合物 ❌", sub: "由油脂 ＋ 強鹼（NaOH）皂化反應製得", caption: "(脂肪酸鈉) 即為肥皂，分子量僅數百，既非聚合物也非澱粉的單體。" }
+    };
+
+    const analysisData = {
+      default: {
+        badge: "核心解題關鍵",
+        badgeColor: "bg-sky-500/20 text-sky-400 border-sky-500/30",
+        title: "天然聚合物「單體 ➔ 聚合物」必考配對表",
+        bodyHtml: `
+          <div class="space-y-5">
+            <div class="cue-box p-4 rounded-xl border">
+              <h4 class="text-base font-extrabold text-amber-400 mb-2 flex items-center gap-1.5"><span>🔑</span> 破題關鍵語意</h4>
+              <ul class="space-y-1.5 text-base md:text-lg leading-relaxed">
+                <li>• 「澱粉的單體」 ➔ <strong>葡萄糖</strong>（澱粉與纖維素的單體都是葡萄糖）</li>
+                <li>• 「蛋白質的單體」 ➔ <strong>胺基酸</strong></li>
+                <li>• 「肥皂（脂肪酸鈉）」 ➔ 屬於<strong>非聚合物</strong>（小分子有機物），常當誘答選項</li>
+              </ul>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse border border-gray-600/60 text-base">
+                <thead>
+                  <tr class="bg-slate-800 text-gray-100 font-bold">
+                    <th class="p-3 border border-gray-600/60">選項</th>
+                    <th class="p-3 border border-gray-600/60">定位與角色</th>
+                    <th class="p-3 border border-gray-600/60 text-center">判定</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-emerald-900/25 text-emerald-400 font-bold"><td class="p-3 border border-gray-600/60">(A) 葡萄糖</td><td class="p-3 border border-gray-600/60">澱粉與纖維素的小分子單體</td><td class="p-3 border border-gray-600/60 text-center font-black">✅ 正解</td></tr>
+                  <tr><td class="p-3 border border-gray-600/60 font-bold">(B) 纖維素</td><td class="p-3 border border-gray-600/60">本身已是天然聚合物（由葡萄糖聚合）</td><td class="p-3 border border-gray-600/60 text-center text-amber-400">❌ 錯誤</td></tr>
+                  <tr><td class="p-3 border border-gray-600/60 font-bold">(C) 胺基酸</td><td class="p-3 border border-gray-600/60">蛋白質的小分子單體</td><td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td></tr>
+                  <tr><td class="p-3 border border-gray-600/60 font-bold">(D) 脂肪酸鈉</td><td class="p-3 border border-gray-600/60">肥皂的主要成分（小分子，非聚合物）</td><td class="p-3 border border-gray-600/60 text-center text-rose-400">❌ 錯誤</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`
+      },
+      A: {
+        badge: "正解精析・科學推導",
+        badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        title: "選項 (A) 剖析【正確無誤・澱粉的組成單體】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-emerald-950/30 border border-emerald-500/30">
+              <h4 class="text-xl font-bold text-emerald-400 mb-2">💡 滿分邏輯推導</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">植物行光合作用製造出<strong>葡萄糖</strong>小分子，再將大量葡萄糖串聯聚合形成<strong>澱粉</strong>儲存起來（例如米飯、馬鈴薯）。因此澱粉是由葡萄糖聚合而成，故選 (A)。</p>
+            </div>
+          </div>`
+      },
+      B: {
+        badge: "選項剖析・常見誘答陷阱",
+        badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+        title: "選項 (B) 剖析【錯誤・本身也是大分子聚合物】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">纖維素和澱粉是「同輩兄弟」，兩者皆是由葡萄糖聚合而成的天然聚合物，並非由纖維素去聚合成澱粉。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">知道澱粉與纖維素常一起出現在碳水化合物章節，卻把「並列關係」誤當成「組成關係」。</p>
+            </div>
+          </div>`
+      },
+      C: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (C) 剖析【錯誤・為蛋白質的單體】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">胺基酸聚合後形成的是<strong>蛋白質</strong>，不是澱粉。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">將兩大必考天然聚合物的單體記反（記住口訣：蛋配胺基酸、澱配葡萄糖）。</p>
+            </div>
+          </div>`
+      },
+      D: {
+        badge: "選項剖析・常見迷思",
+        badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+        title: "選項 (D) 剖析【錯誤・肥皂的主要成分】",
+        bodyHtml: `
+          <div class="space-y-6">
+            <div class="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/30">
+              <h4 class="text-xl font-bold text-rose-400 mb-2">⚠️ 核心漏洞剖析</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">脂肪酸鈉就是<strong>肥皂</strong>，由油脂與氫氧化鈉進行皂化反應產生，屬於一般小分子有機物，與澱粉毫無關聯。</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/30">
+              <h4 class="text-xl font-bold text-amber-400 mb-2">【常見】直覺盲點</h4>
+              <p class="text-xl md:text-2xl font-medium leading-relaxed">看到名字很長就以為是高分子聚合物，忽略了肥皂與油脂都不屬於聚合物。</p>
+            </div>
+          </div>`
+      }
+    };
+
+    function renderStage(key) {
+      const data = analysisData[key] || analysisData.default;
+      document.getElementById('stageContent').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-2"><span class="text-xs font-bold px-3 py-1 rounded-full border ${data.badgeColor}">${data.badge}</span></div>
+          <h3 class="stage-title text-2xl md:text-3xl font-extrabold tracking-tight" contenteditable="${isEditing}">${data.title}</h3>
+          <div class="mt-4" contenteditable="${isEditing}">${data.bodyHtml}</div>
+        </div>`;
+    }
+
+    function setDemo(mode) {
+      const cfg = demoConfigs[mode];
+      const t = document.getElementById('sbTitle');
+      t.textContent = cfg.title; t.setAttribute('fill', cfg.color);
+      document.getElementById('sbNote').textContent = cfg.note;
+      document.getElementById('sbSub').textContent = cfg.sub;
+      document.getElementById('sandboxCaption').textContent = cfg.caption;
+
+      const layer = document.getElementById('sbChainLayer');
+      if (cfg.count === 5) {
+        let html = '<line x1="65" y1="88" x2="365" y2="88" stroke="#64748B" stroke-width="4"/>';
+        [65, 140, 215, 290, 365].forEach(x => {
+          html += `<circle cx="${x}" cy="88" r="24" fill="${cfg.color}" opacity="0.22" stroke="${cfg.color}" stroke-width="2"/>`;
+          html += `<text x="${x}" y="92" font-size="11.5" fill="#F8FAFC" font-weight="bold" text-anchor="middle">${cfg.label}</text>`;
+        });
+        layer.innerHTML = html;
+      } else {
+        layer.innerHTML = `
+          <rect x="135" y="66" width="160" height="42" rx="21" fill="${cfg.color}" opacity="0.22" stroke="${cfg.color}" stroke-width="2"/>
+          <text x="215" y="92" font-size="13" fill="#F8FAFC" font-weight="bold" text-anchor="middle">脂肪酸鈉（獨立小分子）</text>`;
+      }
+
+      const map = { starch: 'sbStarch', protein: 'sbProtein', soap: 'sbSoap' };
+      Object.keys(map).forEach(k => {
+        document.getElementById(map[k]).className = k === mode
+          ? 'text-xs px-2 py-1 rounded bg-sky-600 text-white font-bold'
+          : 'text-xs px-2 py-1 rounded bg-gray-700 text-white hover:bg-gray-600 font-bold';
+      });
+    }
+
+    function selectOption(opt) {
+      currentSelectedOption = opt;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      document.getElementById('btn' + opt).classList.add('active');
+      const optMap = { A: 'starch', B: 'starch', C: 'protein', D: 'soap' };
+      setDemo(optMap[opt]);
+      renderStage(opt);
+    }
+
+    function resetToKeyAnalysis() {
+      currentSelectedOption = null;
+      ['A','B','C','D'].forEach(k => document.getElementById('btn' + k).classList.remove('active'));
+      setDemo('starch');
+      renderStage('default');
+    }
+
+    function toggleTheme() {
+      const body = document.getElementById('appBody');
+      if (currentTheme === 'dark') {
+        currentTheme = 'light'; body.classList.remove('dark-mode'); body.classList.add('light-mode');
+        document.getElementById('themeIcon').textContent = '🌙'; document.getElementById('themeText').textContent = '黑板投影';
+      } else {
+        currentTheme = 'dark'; body.classList.remove('light-mode'); body.classList.add('dark-mode');
+        document.getElementById('themeIcon').textContent = '☀️'; document.getElementById('themeText').textContent = '講義模式';
+      }
+    }
+
+    function toggleSpoiler() {
+      isSpoiler = !isSpoiler;
+      const body = document.getElementById('appBody');
+      const btn = document.getElementById('spoilerText');
+      if (isSpoiler) { body.classList.remove('spoiler-hidden'); btn.textContent = '防劇透：開'; }
+      else { body.classList.add('spoiler-hidden'); btn.textContent = '防劇透：遮蔽中'; }
+    }
+
+    function toggleEdit() {
+      isEditing = !isEditing;
+      document.getElementById('questionText').contentEditable = isEditing;
+      document.getElementById('pageTitle').contentEditable = isEditing;
+      document.getElementById('editText').textContent = isEditing ? '完成編輯' : '編輯內容';
+      renderStage(currentSelectedOption || 'default');
+    }
+
+    function exportUpdatedHTML() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "r11_b04.html";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isEditing) return;
+      const key = e.key.toUpperCase();
+      if (['A','B','C','D'].includes(key)) selectOption(key);
+      else if (e.key === 'Escape') resetToKeyAnalysis();
+      else if (key === 'E') toggleEdit();
+    });
+
+    window.onload = () => { renderStage('default'); setDemo('starch'); };
+  </script>
+</body>
+</html>
